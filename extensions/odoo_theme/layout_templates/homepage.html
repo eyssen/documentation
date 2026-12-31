@@ -1,90 +1,228 @@
 <div id="o_content" class="o_homepage">
-    {# ─── HERO SECTION ─── #}
-    <section class="o_hero">
-        <div class="o_hero_label">{{ _("eYssen Documentation") }}</div>
-        <h1>{{ _("Master") }} <span class="o_hero_accent">{{ _("every") }}</span> {{ _("feature") }}<br>{{ _("of your platform") }}</h1>
-        <p>{{ _("Guides to help you install, configure, and use eYssen.") }}</p>
-    </section>
-
-    {# ─── RED LINE CONTENT ─── #}
-    <div class="o_redline_wrapper">
-        <div class="o_redline_content">
-
-            {# ─── QUICK START ─── #}
-            <div class="o_section_label">{{ _("Quick Start") }}</div>
-            <div class="o_quick_links">
-                <a href="{{ pathto('applications/essentials') }}" class="o_quick_link">
-                    <div class="o_ql_icon">&#9889;</div>
-                    <div>
-                        <div class="o_ql_text">{{ _("Getting Started") }}</div>
-                        <div class="o_ql_desc">{{ _("Learn step-by-step") }}</div>
-                    </div>
+    <section class="ey-hero ey-max">
+        <div class="ey-question">
+            <div class="ey-caption">{{ _("eYssen Documentation") }}</div>
+            <h1>{{ _('What would you like to') }} <em>{{ _('do today?') }}</em></h1>
+            {% include "layout_templates/searchbox.html" %}
+            <div class="ey-hints">
+                <a class="d-inline-flex align-items-center gap-2" href="https://www.eyssen.com/{% if language|lower != 'en' %}{{ language|lower }}{% endif %}" target="_blank" rel="noopener noreferrer">
+                    <i class="fa fa-globe fa-lg" aria-hidden="true"></i>eyssen.com
                 </a>
-                <a href="{{ pathto('administration/eyssen_cloud') }}" class="o_quick_link">
-                    <div class="o_ql_icon">&#9729;</div>
-                    <div>
-                        <div class="o_ql_text">{{ _("eYssen Cloud") }}</div>
-                        <div class="o_ql_desc">{{ _("Shared and private hosting") }}</div>
-                    </div>
-                </a>
-                <a href="{{ pathto('administration/on_premise') }}" class="o_quick_link">
-                    <div class="o_ql_icon">&#128640;</div>
-                    <div>
-                        <div class="o_ql_text">{{ _("Installation") }}</div>
-                        <div class="o_ql_desc">{{ _("Run it on your own server") }}</div>
-                    </div>
-                </a>
-                <a href="{{ pathto('administration/on_premise/update') }}" class="o_quick_link">
-                    <div class="o_ql_icon">&#128260;</div>
-                    <div>
-                        <div class="o_ql_text">{{ _("Bugfix Updates") }}</div>
-                        <div class="o_ql_desc">{{ _("Keep your server up to date") }}</div>
-                    </div>
+                <a class="d-inline-flex align-items-center gap-2" href="https://github.com/eyssen/eyssen" target="_blank" rel="noopener noreferrer">
+                    <i class="fa fa-github fa-lg" aria-hidden="true"></i>GitHub
                 </a>
             </div>
-
-            {# ─── BROWSE BY CATEGORY ─── #}
-            <div class="o_section_label">{{ _("Browse by Category") }}</div>
-            <div class="o_cards_grid">
-                <a href="{{ pathto('applications') }}" class="o_doc_card">
-                    <div class="o_doc_card_header">
-                        <div class="o_doc_card_icon o_icon_apps">&#128218;</div>
-                        <h3>{{ _("User Docs") }}</h3>
-                    </div>
-                    <p>{{ _("Configure and use all platform applications. Step-by-step guides organized by module.") }}</p>
-                    <div class="o_doc_card_tags">
-                        <span class="o_doc_tag">{{ _("Accounting") }}</span>
-                        <span class="o_doc_tag">{{ _("Inventory") }}</span>
-                        <span class="o_doc_tag">{{ _("Manufacturing") }}</span>
-                        <span class="o_doc_tag">{{ _("Point of Sale") }}</span>
-                        <span class="o_doc_tag">{{ _("CRM") }}</span>
-                    </div>
-                </a>
-
-                <a href="{{ pathto('administration') }}" class="o_doc_card">
-                    <div class="o_doc_card_header">
-                        <div class="o_doc_card_icon o_icon_admin">&#9881;</div>
-                        <h3>{{ _("Install & Maintain") }}</h3>
-                    </div>
-                    <p>{{ _("Deploy, configure, and update your instance. On-premise, Docker, and cloud options covered.") }}</p>
-                    <div class="o_doc_card_tags">
-                        <span class="o_doc_tag">{{ _("Installing") }}</span>
-                        <span class="o_doc_tag">{{ _("Bugfix Updates") }}</span>
-                        <span class="o_doc_tag">{{ _("eYssen Cloud") }}</span>
-                    </div>
-                </a>
-            </div>
-
-            {# ─── CTA BANNER ─── #}
-            <div class="o_cta_banner">
-                <div class="o_cta_content">
-                    <h3>{{ _("Need help getting started?") }}</h3>
-                    <p>{{ _("Browse our tutorials or reach out to the community for support.") }}</p>
-                </div>
-                <a href="{{ pathto('applications') }}" class="o_cta_btn">{{ _("Browse Tutorials") }}</a>
-            </div>
-
         </div>
+        <div class="ey-scene">
+            <img class="o-no-modal" src="{{ pathto('_static/img/eyssen-market.jpg', 1) }}" alt="" width="750" height="500" fetchpriority="high">
+            <a class="ey-pin" href="{{ pathto('applications/finance') }}"><svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>{{ _('Finance') }}</a>
+            <a class="ey-pin" href="{{ pathto('applications/inventory_and_mrp/inventory') }}"><svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>{{ _('Warehouse') }}</a>
+            <a class="ey-pin" href="{{ pathto('applications/sales/sales') }}"><svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg>{{ _('Sales') }}</a>
+        </div>
+    </section>
+    <div class="bg-light">
+        <section id="ey-topics" class="ey-max ey-topics">
+            <h2>{{ _('Browse by topic') }}</h2>
+            {% macro topic_link(page, label) -%}
+                <a href="{{ pathto(page.split('#')[0]) }}{% if '#' in page %}#{{ page.split('#')[1] }}{% endif %}">
+                    {{ label }} <i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+            {%- endmacro %}
+            <div class="ey-topic-grid">
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/essentials') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                            {{ _('First steps') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/essentials/contacts#contact-form', _('Add a contact')) }}
+                    {{ topic_link('applications/essentials/export_import_data#import-data-into-eyssen', _('Import data')) }}
+                    {{ topic_link('applications/essentials/search', _('Search and filter')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/finance') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg>
+                            {{ _('Finance and accounting') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/finance/accounting/customer_invoices#invoice-creation', _('Create a customer invoice')) }}
+                    {{ topic_link('applications/finance/accounting/vendor_bills#bill-creation', _('Record a vendor bill')) }}
+                    {{ topic_link('applications/finance/accounting/bank/reconciliation', _('Bank reconciliation')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/sales') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg>
+                            {{ _('Sales and CRM') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/sales/crm/acquire_leads/convert', _('Convert a lead to an opportunity')) }}
+                    {{ topic_link('applications/sales/sales/sales_quotations/create_quotations#create-quotation', _('Create a quotation')) }}
+                    {{ topic_link('applications/sales/sales/invoicing/down_payment', _('Invoice a down payment')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/inventory_and_mrp') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3"/><path d="m17 16.5 4.74-2.85"/><path d="M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg>
+                            {{ _('Inventory and manufacturing') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products', _('Record an inventory count')) }}
+                    {{ topic_link('applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules', _('Set up replenishment rules')) }}
+                    {{ topic_link('applications/inventory_and_mrp/manufacturing/basic_setup/bill_configuration', _('Create a bill of materials')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/productivity/ai') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg>
+                            {{ _('AI assistants') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/productivity/ai/getting_started', _('Set up your first AI assistant')) }}
+                    {{ topic_link('applications/productivity/ai/knowledge_sources', _('Add knowledge sources')) }}
+                    {{ topic_link('applications/productivity/ai/search_and_commands', _('Search with AI')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/websites') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></svg>
+                            {{ _('Websites and eCommerce') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/websites/website/structure/pages#page-creation', _('Create a web page')) }}
+                    {{ topic_link('applications/websites/ecommerce/products#add-products', _('Add products to your store')) }}
+                    {{ topic_link('applications/websites/ecommerce/payments', _('Set up online payments')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/hr') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+                            {{ _('Human resources') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/hr/employees/new_employee', _('Add an employee')) }}
+                    {{ topic_link('applications/hr/time_off/request_time_off', _('Request time off')) }}
+                    {{ topic_link('applications/hr/attendances', _('Track attendance')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/services') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                            {{ _('Projects and services') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/services/project/tasks/task_creation', _('Create a task')) }}
+                    {{ topic_link('applications/services/project/gantt_planning', _('Schedule tasks in Gantt view')) }}
+                    {{ topic_link('applications/services/timesheets/logging_time', _('Log time')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/marketing') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+                            {{ _('Marketing') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/marketing/email_marketing#send-schedule-test', _('Send and schedule newsletters')) }}
+                    {{ topic_link('applications/marketing/events#create-events', _('Create an event')) }}
+                    {{ topic_link('applications/marketing/surveys#create-surveys', _('Create a survey')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/productivity') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></svg>
+                            {{ _('Documents and collaboration') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/productivity/documents#share-a-document', _('Share a document')) }}
+                    {{ topic_link('applications/productivity/sign#request-signatures', _('Request an electronic signature')) }}
+                    {{ topic_link('applications/productivity/knowledge#create-and-organize-pages', _('Create a knowledge base page')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('applications/general') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+                            {{ _('General settings') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('applications/general/users#add-individual-users', _('Add a user')) }}
+                    {{ topic_link('applications/general/users/access_rights', _('Set access rights')) }}
+                    {{ topic_link('applications/general/companies', _('Enter company details')) }}
+                </article>
+                <article class="ey-topic">
+                    <h3>
+                        <a href="{{ pathto('administration') }}">
+                            <svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+                            {{ _('Installation and maintenance') }}
+                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </h3>
+                    {{ topic_link('administration/eyssen_cloud', _('eYssen Cloud')) }}
+                    {{ topic_link('administration/on_premise/source', _('Install from source')) }}
+                    {{ topic_link('administration/on_premise/update', _('Apply bug fixes')) }}
+                </article>
+            </div>
+        </section>
     </div>
-
+    <section class="ey-featured bg-white">
+        <div class="ey-max">
+            <h2>{{ _('Featured guides') }}</h2>
+            {% macro country_guide(code, country, title, chapters) -%}
+                {% set root = 'applications/finance/fiscal_localizations/' + country %}
+                <div class="col-lg-4">
+                    <article class="ey-guide d-block">
+                        <h3 class="mb-3">
+                            <a class="d-flex align-items-center gap-2" href="{{ pathto(root) }}">
+                                <img class="o-no-modal p-0 border-0 rounded-1 flex-shrink-0" alt="" width="32" src="{{ pathto('_static/img/flag-' + code + '.png', 1) }}">
+                                {{ title }}
+                                <i class="fa fa-arrow-right ms-auto small text-primary" aria-hidden="true"></i>
+                            </a>
+                        </h3>
+                        <ul class="list-unstyled mb-0">
+                            {% for page, label in chapters %}
+                            <li class="border-top">
+                                <a class="d-flex justify-content-between align-items-center gap-2 py-2" href="{{ pathto(root + page.split('#')[0]) }}{% if '#' in page %}#{{ page.split('#')[1] }}{% endif %}">
+                                    {{ label }}
+                                    <i class="fa fa-angle-right text-muted" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                </div>
+            {%- endmacro %}
+            <div class="row g-3">
+                {{ country_guide('hu', 'hungary', _('Hungarian accounting'), [
+                    ('/nav_online_invoice', _('NAV Online Invoice')),
+                    ('/vat_return', _('VAT return with ÁNYK')),
+                    ('/financial_statements', _('Financial statements')),
+                    ('/year_closing', _('Year-end closing')),
+                ]) }}
+                {{ country_guide('es', 'spain', _('Spanish accounting'), [
+                    ('#company-setup-wizard', _('Company setup wizard')),
+                    ('#veri-factu', _('Set up VeriFactu')),
+                    ('/sii', _('VAT reporting via SII')),
+                    ('/aeat_declarations', _('AEAT tax returns')),
+                ]) }}
+                {{ country_guide('ro', 'romania', _('Romanian accounting'), [
+                    ('/e_factura', _('RO e-Factura invoicing')),
+                    ('/declarations', _('ANAF tax returns')),
+                    ('/saft_d406', _('SAF-T report (D406)')),
+                    ('/financial_statements', _('Financial statements')),
+                ]) }}
+            </div>
+        </div>
+    </section>
 </div>

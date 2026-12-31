@@ -1,10 +1,10 @@
-{# NOTE: the 'searchbox' id is used to hook the "Hide Search Matches" button #}
-<div id="searchbox" class="o_search_wrapper d-flex flex-grow-1" role="search">
-    <form class="o_search" action="{{ pathto('search') }}" method="get">
-        <input type="text" name="q" id="q" class="form-control rounded-pill" placeholder="{{ _('What are you looking for?') }}">
-        <input type="hidden" name="area" value="default">
-        <input type="hidden" name="check_keywords" value="yes">
-        <button type="submit" class="btn"><i class="i-search"></i></button>
+<div id="searchbox" class="o_search_wrapper" role="search">
+    <form class="o_search" action="{{ pathto('search') }}" method="get" autocomplete="off">
+        <i class="i-search" aria-hidden="true"></i>
+        <input type="search" name="q" id="q" placeholder="{{ (_('Search finance guides') if pagename == 'applications/finance' else _('Search this topic')) if chapter else _('Search the guides') }}"
+            aria-label="{{ _('Search the guides') }}" aria-controls="ey-suggestions" aria-expanded="false"
+            role="combobox" aria-autocomplete="list" enterkeyhint="search">
+        <button type="submit" class="btn btn-primary rounded-circle" aria-label="{{ _('Search the guides') }}"><i class="i-arrow-right" aria-hidden="true"></i></button>
     </form>
+    <div id="ey-suggestions" role="listbox" aria-label="{{ _('Suggested guides') }}" hidden></div>
 </div>
-<script type="text/javascript">$('.o_search_wrapper').show(0);</script>

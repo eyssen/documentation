@@ -1,0 +1,42 @@
+<div id="o_content" class="ey-chapter" data-ey-chapter>
+    <div class="ey-max ey-chapter-title">
+        {% set title_parts = chapter.name.split(' ', 1) %}
+        <h1>{{ title_parts[0] }}{% if title_parts|length > 1 %} <em>{{ title_parts[1] }}</em>{% endif %}</h1>
+        <a href="#ey-full" class="ey-all"><i class="fa fa-book" aria-hidden="true"></i>{{ _('Full table of contents') }}</a>
+    </div>
+    <div class="bg-light">
+        <div class="ey-max ey-topic-grid">
+            {% for icon, doc, label, tasks in chapter.cards %}
+            <article id="ey-{{ icon }}" class="ey-topic">
+                <h2><a href="{{ pathto(doc) }}"><i class="fa fa-{{ icon }}" aria-hidden="true"></i>{{ label }}<i class="fa fa-arrow-right" aria-hidden="true"></i></a></h2>
+                {% for path, task in tasks %}
+                <a href="{{ pathto(path.split('#')[0]) }}{% if '#' in path %}#{{ path.split('#')[1] }}{% endif %}">
+                    {% if 'productivity/ai/' in path and pagename != 'applications/productivity/ai' %}<svg class="ey-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10 3 12.5 10 20 12.5 12.5 15 10 22 7.5 15 1 12.5 7.5 10Z M19 1v7 M15.5 4.5h7"/></svg>{% endif %}
+                    {{ task }}<i class="fa fa-angle-right" aria-hidden="true"></i>
+                </a>
+                {% endfor %}
+            </article>
+            {% endfor %}
+            <p class="ey-no-cards" role="status" hidden>{{ _('No matching cards. Press Enter to search all guides.') }}</p>
+        </div>
+    </div>
+    {% if pagename == 'applications/finance' %}
+    <div id="ey-countries" class="ey-max">
+        <div class="ey-country-heading">
+            <h2>{{ _('Accounting by country') }}</h2>
+            <a class="ey-all" href="{{ pathto('applications/finance/fiscal_localizations') }}">{{ _('All countries') }} <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="ey-places">
+            {% for code, slug, name in [('hu','hungary',_('Hungary')), ('es','spain',_('Spain')), ('ro','romania',_('Romania'))] %}
+            <a href="{{ pathto('applications/finance/fiscal_localizations/' + slug) }}"><img class="o-no-modal border-0 p-0 rounded-1" src="{{ pathto('_static/img/flag-' + code + '.png', 1) }}" width="30" alt="">{{ name }}<i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    <div class="ey-max">
+        <details id="ey-full">
+            <summary>{{ _('Full table of contents') }}</summary>
+            <article class="doc-body" role="main">{{ body|replace('<h1>', '<h2>')|replace('</h1>', '</h2>') }}</article>
+        </details>
+    </div>
+</div>

@@ -1,8 +1,11 @@
 {%- extends "basic/layout.html" %}
 {%- set html5_doctype = True %}
+{%- from "layout_templates/chapter_data.html" import chapter with context %}
 
 {%- block css %}
     {{ super() }}
+    <link rel="stylesheet" href="{{ pathto('_static/css/chapters.css', 1) }}">
+    <link rel="preload" href="{{ pathto('_static/fonts/Manrope-latin.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
     {%- if 'custom-css' in meta %} {# Allow custom css style import for specific pages #}
         {%- set css_files = meta['custom-css'].split(',') %}
         {%- for css_file in css_files %}
@@ -38,6 +41,10 @@
 {%- endblock %}
 
 {%- block extrahead %}
+    {% if image_areas and not chapter %}
+    <link rel="stylesheet" href="{{ pathto('_static/css/image_fields.css', 1) }}?v=1">
+    <script defer id="ey-image-fields" src="{{ pathto('_static/js/image_fields.js', 1) }}?v=1" data-areas="{{ image_areas|e }}"></script>
+    {% endif %}
     {{ super() }}
 <!-- Privacy-friendly analytics by Plausible -->
 <script async src="https://plausible.eyssen.io/js/pa-8NGqHHUXiVEkDRLHooJTT.js"></script>
@@ -66,26 +73,28 @@
 {%- endblock %}
 
 {%- block header %}
-    <noscript>
-        <nav class="o_side_nav border-end">
-            {%- include "layout_templates/menu.html" %}
-        </nav>
-    </noscript>
-    {# Shown when the JS has properly set all the classes on the TOC elements #}
-    <nav id="o_menu" class="o_side_nav">
-        <div class="o_mobile-overlay" data-bs-toggle="collapse" data-bs-target="#o_menu"></div>
-        <div class="o_side_nav-inner border-end">
-            {%- if 'hide-page-toc' not in meta %}
-                {# Shown when the JS has properly set all the classes on the TOC elements #}
-                <aside id="o_page_toc_in_nav" class="o_page_toc o_in_nav_toc border-bottom pt-3 pb-3" hidden>
-                    {%- include "layout_templates/page_toc.html" %}
-                </aside>
-            {%- endif %}
-            <div id="o_main_toctree" class="o_main_toc mt-3" hidden>
+    <details id="o_menu" class="ey-menu">
+        <summary aria-controls="ey-nav-panel"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10M4 10v9h4M4 12h4M12 12h9M12 19h9"/></svg>{{ _('Contents') }}</summary>
+        <nav id="ey-nav-panel" class="o_side_nav" aria-label="{{ _('Browse all topics') }}">
+            <div class="ey-panel-title">{{ _('Table of contents') }}
+                <button type="button" class="ey-dismiss" aria-label="{{ _('Close menu') }}"><i class="fa fa-times" aria-hidden="true"></i></button>
+            </div>
+            {% if chapter %}
+            <div class="ey-local-nav">
+                <a class="current" href="#o_content"><i class="fa fa-book" aria-hidden="true"></i>{{ chapter.name }}</a>
+                {% for icon, doc, label, tasks in chapter.cards %}
+                <a href="{{ pathto(doc) }}"><i class="fa fa-{{ icon }}" aria-hidden="true"></i>{{ label }}</a>
+                {% endfor %}
+                {% if pagename == 'applications/finance' %}<a href="#ey-countries"><i class="fa fa-globe" aria-hidden="true"></i>{{ _('Accounting by country') }}</a>{% endif %}
+                <a href="#ey-full"><i class="fa fa-list" aria-hidden="true"></i>{{ _('Full table of contents') }}</a>
+            </div>
+            {% endif %}
+            <a class="ey-menu-home" href="{{ pathto(master_doc) if pagename != master_doc else "" }}#ey-topics"><i class="fa fa-th-large" aria-hidden="true"></i> {{ _('All topics') }}</a>
+            <div id="o_main_toctree" class="o_main_toc"{% if chapter %} hidden{% endif %}>
                 {%- include "layout_templates/menu.html" %}
             </div>
-        </div>
-    </nav>
+        </nav>
+    </details>
     <header class="o_headers">
         {%- include "layout_templates/header.html" %}
     </header>
@@ -95,7 +104,7 @@
     <div id="wrap">
         {%- include "layout_templates/assets.html" %}
         {%- set main_classes = [] %}
-        {%- if pagename == master_doc %}  {# The current page is the homepage #}
+        {%- if pagename == master_doc or chapter %}  {# The current page is the homepage #}
             {%- set main_classes = main_classes + ['o_index'] %}
         {%- endif %}
 
@@ -115,10 +124,28 @@
             {%- set main_classes = main_classes + ['o_fullwidth_page'] %}
         {%- endif %}
 
+        {%- set has_outline = not chapter and pagename != master_doc and 'hide-page-toc' not in meta and toc and toc.count('<a ') > 1 %}
+        {%- if pagename != master_doc %}
+            <nav class="ey-crumbs{% if chapter %} ey-max ey-trail{% endif %}" aria-label="{{ _('Navigation') }}">
+                <a href="{{ pathto(master_doc) }}">{{ _('Documentation') }}</a>
+                {%- for parent in parents %}
+                    {%- if parent.link and parent.link != pathto(master_doc) %}
+                        <i class="i-chevron-right" aria-hidden="true"></i><a href="{{ parent.link|e }}">{{ parent.title }}</a>
+                    {%- endif %}
+                {%- endfor %}
+            </nav>
+        {%- endif %}
+        {%- if has_outline %}
+            <aside id="o_page_toc" class="o_page_toc">
+                {%- include "layout_templates/page_toc.html" %}
+            </aside>
+        {%- endif %}
         <main class="container-fluid {{ ' '.join(main_classes) }}">
             {%- if pagename == master_doc %}
                 {# Custom landing page on the root of the documentation #}
                 {%- include "layout_templates/homepage.html" %}
+            {%- elif chapter %}
+                {%- include "layout_templates/chapter.html" %}
             {%- elif pagename == 'legal' %}
                 {%- include "layout_templates/legal.html" %}
             {%- else %}
@@ -135,12 +162,6 @@
                 </article>
             {%- endif %}
         </main>
-        {%- if 'hide-page-toc' not in meta %}
-            {# Shown when the JS has properly set all the classes on the TOC elements #}
-            <aside id="o_page_toc" class="o_page_toc" hidden>
-                {%- include "layout_templates/page_toc.html" %}
-            </aside>
-        {%- endif %}
     </div>
     <footer>
         {%- include "layout_templates/footer.html" %}

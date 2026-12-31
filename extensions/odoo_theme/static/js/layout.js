@@ -3,6 +3,14 @@
     document.addEventListener('DOMContentLoaded', function () {
         const content = document.getElementById('o_content');
 
+        // Keep wide reference tables scrollable without widening the article.
+        content.querySelectorAll('table').forEach(table => {
+            if (table.closest('.table-responsive, .ey-scroll, table table')) return;
+            const wrapper = document.createElement('div');
+            wrapper.className = 'ey-scroll';
+            table.before(wrapper);
+            wrapper.append(table);
+        });
         let imageModalId = 0;
         content.querySelectorAll('img').forEach(image => {
             // Enforce the presence of the `img-fluid` class on all images.

@@ -13,6 +13,19 @@
      */
     const _prepareSwitchersFallbacks = () => {
         document.querySelectorAll('a.o_switcher_item').forEach(element => {
+            // Each language has the same document routes. Keep section IDs
+            // and search terms when changing language, including new tabs.
+            if (element.hasAttribute('hreflang')) {
+                const update = () => {
+                    const url = new URL(element.href, location.href);
+                    url.hash = location.hash;
+                    if (location.pathname.endsWith('/search.html')) url.search = location.search;
+                    element.href = url.href;
+                };
+                update();
+                window.addEventListener('hashchange', update);
+                return;
+            }
             element.addEventListener('click', async event => {
                 if (element.hasAttribute('href')) {
                     const targetUrl = element.getAttribute('href');

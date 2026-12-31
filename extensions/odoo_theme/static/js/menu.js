@@ -1,116 +1,212 @@
-/* global _prepareAccordion */ //see utils.js
-(function ($) {
+document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.getElementById('o_menu');
+    const languages = document.querySelector('.o_languages');
+    const tree = document.getElementById('o_main_toctree');
+    const input = document.getElementById('q');
+    const list = document.getElementById('ey-suggestions');
+    const wrapper = document.getElementById('searchbox');
+    if (!tree || !input || !list) return;
 
-    document.addEventListener('DOMContentLoaded', () => {
-        const navigationMenu = document.getElementById('o_main_toctree');
+    // Share the translated Sphinx navigation with type-ahead. Keep full-text
+    // search as the native GET form, including queries with no title matches.
+    const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const entries = new Map();
+    function add(href, title, section = '') {
+        if (!href || href === '#' || entries.has(href)) return;
+        entries.set(href, {href, title, section, key: normalize(title), group: normalize(section)});
+    }
+    const suggestions = [...document.querySelectorAll('.ey-guide')];
+    for (const link of suggestions) add(link.href, link.querySelector('h3').textContent);
+    for (const a of tree.querySelectorAll('a[href]')) {
+        const path = a.getAttribute('href');
+        if (!path || path === '#') continue;
+        const parent = a.parentElement.parentElement.parentElement.querySelector(':scope > a');
+        add(a.href, a.textContent.trim(), parent?.textContent.trim());
+        if (path.endsWith('fiscal_localizations/spain.html')) {
+            add(a.href + '#veri-factu', 'VeriFactu', a.textContent.trim());
+        }
+    }
 
-        // Allow to automatically collapse and expand TOC entries
-        _prepareAccordion(navigationMenu);
+    // Build the tree on demand, so a first visit only lays out the article.
+    function prepareTree() {
+        for (const [index, sub] of [...tree.querySelectorAll('li > ul')].entries()) {
+            const link = sub.previousElementSibling;
+            if (!link || link.tagName !== 'A') continue;
+            const row = document.createElement('div');
+            row.className = 'ey-branch';
+            const button = document.createElement('button');
+            button.type = 'button';
+            sub.id = 'ey-branch-' + index;
+            button.setAttribute('aria-controls', sub.id);
+            button.setAttribute('aria-label', link.textContent.trim());
+            button.innerHTML = '<i class="i-chevron-right" aria-hidden="true"></i>';
+            const expand = show => {
+                button.setAttribute('aria-expanded', String(show));
+                sub.hidden = !show;
+            };
+            expand(sub.parentElement.classList.contains('current') ||
+                   sub.parentElement.classList.contains('toctree-l1'));
+            button.addEventListener('click', () => expand(sub.hidden));
+            if (link.getAttribute('href') === '#') {
+                link.addEventListener('click', event => {event.preventDefault(); button.click();});
+            }
+            link.before(row);
+            row.append(button, link);
+        }
+    }
+    menu.querySelector('.ey-menu-home')?.addEventListener('click', () => { menu.open = false; });
+    const chapter = document.querySelector('[data-ey-chapter]');
+    const full = document.getElementById('ey-full');
+    menu.querySelector('.ey-dismiss')?.addEventListener('click', () => {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+    });
+    if (chapter && full) {
+        const cards = [...chapter.querySelectorAll('.ey-topic')];
+        const countries = [...chapter.querySelectorAll('.ey-places a')];
+        const localItems = [...cards, ...countries];
+        const empty = chapter.querySelector('.ey-no-cards');
+        const places = chapter.querySelector('#ey-countries');
+        const grid = chapter.querySelector('.ey-topic-grid');
+        const filter = () => {
+            const words = normalize(input.value).split(/\s+/);
+            for (const tile of localItems) {
+                const text = normalize(tile.textContent);
+                tile.hidden = !words.every(word => text.includes(word));
+            }
+            if (places) places.hidden = countries.every(a => a.hidden);
+            empty.hidden = localItems.some(a => !a.hidden);
+            grid.hidden = empty.hidden && cards.every(a => a.hidden);
+        };
+        input.addEventListener('input', filter);
+        input.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                input.value = '';
+                filter();
+            }
+        });
+        const reveal = () => {
+            let id;
+            try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+            const target = document.getElementById(id);
+            if (target && full.contains(target)) {
+                full.open = true;
+                requestAnimationFrame(() => target.scrollIntoView());
+            }
+        };
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link) return;
+            if (menu.contains(link)) {
+                menu.open = false;
+                input.value = '';
+                filter();
+            }
+            if (link.hash === '#ey-full') full.open = true;
+        });
+        window.addEventListener('hashchange', reveal);
+        reveal();
+    }
 
-        // Allow to respectively highlight and expand the TOC entries and their related TOC entry
-        // list whose page is displayed.
-        const deepestActiveTocEntries = _flagActiveTocEntriesAndLists(navigationMenu);
-
-        // Expand the top-level menu items.
-        _expandTopMenus(navigationMenu);
-
-        // Show hidden menu when the css classes have been properly specified
-        navigationMenu.removeAttribute('hidden');
-
-        // Scroll the menu to the deepest active TOC entry.
-        _scrollToDeepestActiveTocEntry(deepestActiveTocEntries);
+    let prepared = false;
+    menu.addEventListener('toggle', () => {
+        if (menu.open && !tree.hidden && !prepared) {
+            prepareTree();
+            prepared = true;
+            const activeLink = tree.querySelector('a.current');
+            const panel = tree.parentElement;
+            if (activeLink) panel.scrollTop = activeLink.offsetTop - panel.clientHeight / 3;
+        }
     });
 
-    /**
-     * Add the relevant classes on the TOC entries (and lists) whose page is displayed.
-     *
-     * TOC entries (<li> elements) that are on the path of the displayed page receive the
-     * `o_active_toc_entry` class, and their related (parent) TOC entry list (<ul> elements) receive
-     * the `show` (Bootstrap) class. Also, the deepest active TOC entries of their respective branch
-     * receive the `o_deepest_active_toc_entry` class, and their child TOC entry lists receive the
-     * `show` class.
-     *
-     * @param {HTMLElement} navigationMenu - The navigation menu.
-     * @return {Array} - The deepest active TOC entries of their respective branch.
-     */
-    const _flagActiveTocEntriesAndLists = navigationMenu => {
-        const regexLayer = /\btoctree-l(?<layer>\d+)\b/;
-        let lastLayer = undefined;
-        let lastTocEntry = undefined;
-        const deepestActiveTocEntries = [];
-        navigationMenu.querySelectorAll('.current').forEach(element => {
-            if (element.tagName === 'UL') {
-                element.classList.add('show'); // Expand all related <ul>
-            } else if (element.tagName === 'LI') {
-                element.classList.add('o_active_toc_entry'); // Highlight all active <li>
-                let match = regexLayer.exec(element.className);
-                let currentLayer = parseInt(match.groups.layer, 10);
-                if (lastLayer && currentLayer <= lastLayer) { // Multiple lists are open.
-                    // Flag the last active TOC entry as the deepest of its branch before moving to
-                    // the next active branch.
-                    deepestActiveTocEntries.push(lastTocEntry);
-                }
-                lastLayer = currentLayer;
-                lastTocEntry = element;
-            }
-        });
-        if (lastTocEntry) {
-            // The last active TOC entry is the deepest of its branch.
-            deepestActiveTocEntries.push(lastTocEntry);
+    let active = -1;
+    function select(index) {
+        active = index;
+        Array.from(list.children).forEach((a, i) => a.setAttribute('aria-selected', String(i === index)));
+        if (index < 0) input.removeAttribute('aria-activedescendant');
+        else {
+            const item = list.children[index];
+            input.setAttribute('aria-activedescendant', item.id);
+            item.scrollIntoView({block: 'nearest'});
         }
-        deepestActiveTocEntries.forEach(deepestTocEntry => {
-            const childTocEntryList = deepestTocEntry.querySelector('ul');
-            if (childTocEntryList) {  // The TOC entry has an associated TOC entry list.
-                childTocEntryList.classList.add('show');
-            }
-            deepestTocEntry.classList.add('o_deepest_active_toc_entry');
-        });
-        return deepestActiveTocEntries;
-    };
-
-    /**
-     * Add the `show` class on top-level menus.
-     *
-     * @param {HTMLElement} navigationMenu - The navigation menu.
-     */
-    const _expandTopMenus = navigationMenu => {
-        navigationMenu.querySelectorAll('.toctree-l1').forEach(tocEntry => {
-            const childTocEntryList = tocEntry.querySelector('ul');
-            if (childTocEntryList) {  // The TOC entry has an associated TOC entry list.
-                childTocEntryList.classList.add('show'); // Expand the top-level menus.
-            }
-        });
-    };
-
-    /**
-     * Scroll the active TOC entry into view.
-     *
-     * Note: this method must be called *after* the `_expandTopMenus` method and showing the menu.
-     *
-     * @param {Array} deepestActiveTocEntries - The deepest active TOC entries of their respective
-     *                                          branch.
-     */
-    const _scrollToDeepestActiveTocEntry = deepestActiveTocEntries => {
-        if (deepestActiveTocEntries.length > 0) {
-            deepestActiveTocEntries[0].scrollIntoView({block: 'center'});
+    }
+    function hide() {
+        select(-1);
+        list.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+    }
+    function complete() {
+        const term = normalize(input.value);
+        if (!term || chapter) return hide();
+        const words = term.split(' ');
+        const matches = [];
+        for (const entry of entries.values()) {
+            const {key, group} = entry;
+            if (!words.every(word => key.includes(word) || group.includes(word))) continue;
+            const score = key === term ? 0 : key.startsWith(term) ? 1 : key.includes(term) ? 2 : 3;
+            matches.push({entry, score});
         }
+        matches.sort((a, b) => a.score - b.score || a.entry.title.length - b.entry.title.length);
+        list.replaceChildren();
+        active = -1;
+        input.removeAttribute('aria-activedescendant');
+        if (!matches.length) return hide();
+        for (const {entry} of matches.slice(0, 6)) {
+            const item = document.createElement('a');
+            item.id = 'ey-hit-' + list.childElementCount;
+            item.href = entry.href;
+            item.setAttribute('role', 'option');
+            item.setAttribute('aria-selected', 'false');
+            item.textContent = entry.title;
+            if (entry.section) {
+                const group = document.createElement('small');
+                group.textContent = entry.section;
+                item.append(group);
+            }
+            list.append(item);
+        }
+        list.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+    }
+    input.addEventListener('input', complete);
+    input.addEventListener('focus', complete);
+    list.addEventListener('click', hide);
+    input.addEventListener('keydown', event => {
+        if (event.isComposing || list.hidden) return;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const count = list.childElementCount;
+            select(event.key === 'ArrowDown' ? (active + 1) % count :
+                (active <= 0 ? count - 1 : active - 1));
+        } else if (event.key === 'Enter' && active >= 0) {
+            event.preventDefault();
+            list.children[active].click();
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            hide();
+        }
+    });
+    document.querySelector('.ey-search-link')?.addEventListener('click', event => {
+        event.preventDefault();
+        input.scrollIntoView({block: 'center'});
+        input.focus({preventScroll: true});
+    });
+    const outside = event => {
+        if (!menu.contains(event.target)) menu.open = false;
+        if (languages && !languages.contains(event.target)) languages.open = false;
+        if (!wrapper.contains(event.target)) hide();
     };
-
-     document.addEventListener('scroll', () => {
-         // Allow to hide the searchbar when the page is scrolled in mobile.
-         _flagHeaderWithScrollPosition();
-     });
-
-    /**
-     * Add/Remove the class `o_header_scrolled` on the header according to the scroll position.
-     */
-     const _flagHeaderWithScrollPosition = () => {
-         const header = document.querySelector('.o_main_header');
-         if (this.scrollY > 0) {
-             header.classList.add('o_header_scrolled');
-         } else {
-             header.classList.remove('o_header_scrolled');
-         }
-     };
-
-})();
+    document.addEventListener('click', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        for (const details of [menu, languages]) {
+            if (details?.open) {
+                details.open = false;
+                details.querySelector('summary').focus();
+            }
+        }
+        hide();
+    });
+});

@@ -3,26 +3,29 @@
 //
 /* $enable-responsive-font-sizes:              true; */
 
+// A deep link into a long guide should arrive without scrolling through the whole chapter.
+$enable-smooth-scroll: false;
+
 // Colors — eYssen brand palette (from eyssen.com)
 $white: #FFFFFF;
-$gray-100: #FAFAF8 !default;      // Page background
-$gray-200: #F7F5F2 !default;      // Warm background
-$gray-300: #E2E0DC !default;      // Borders
+$gray-100: #F6F6F8 !default;      // Page background
+$gray-200: #F1F1F4 !default;      // Warm background
+$gray-300: #DEDFE5 !default;      // Borders
 $gray-400: #D5D5D5 !default;
 $gray-500: #ADB5BD !default;
 $gray-600: #6B6B7B !default;      // Faint text
 $gray-700: #5A5A6B !default;      // Muted text
-$gray-800: #1A1A2E !default;      // Dark (headings)
-$gray-900: #1A1A2E !default;      // Dark
+$gray-800: #191A1D !default;      // Dark (headings)
+$gray-900: #191A1D !default;      // Dark
 
 $blue: #77b5d1;
-$purple: #C8102E;                  // eYssen red (brand)
+$purple: #D71926;                  // eYssen red (brand)
 $cyan: #0dcaf0;
-$red: #C8102E;                     // eYssen red
+$red: #D71926;                     // eYssen red
 $red-hover: #9B0A20;              // eYssen red hover
 $orange: #f39c1e;
 $green: #1B6B3A;                   // eYssen green (from eyssen.com)
-$teal: #1A1A2E;                    // Now using dark as primary structural color
+$teal: #191A1D;                    // Now using dark as primary structural color
 
 $primary: $red;                    // Primary is now eYssen red
 $secondary: $gray-800;            // Secondary is dark
@@ -35,8 +38,8 @@ $danger: $red;
 
 // Fonts
 // Font, line-height, and color for body text, headings, and more.
-$font-family-sans-serif: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
-$font-family-serif: "Playfair Display", Georgia, "Times New Roman", Times, serif !default;
+$font-family-sans-serif: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-family-serif: $font-family-sans-serif !default;
 
 // Change scale from Major Third to Major Second (ref: https://type-scale.com/)
 $font-size-base: 1rem;

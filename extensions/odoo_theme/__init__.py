@@ -3,13 +3,39 @@ from docutils.parsers.rst import roles
 from sphinx import addnodes
 from sphinx.environment.adapters import toctree
 
-from . import pygments_override, translator
+from . import image_fields, pygments_override, translator
+
+
+# Change the asset revision whenever a release changes the theme or search index.
+# Register before Sphinx creates its css_tag and js_tag template helpers.
+ASSET_REVISION = '20261230'
+VERSIONED_ASSETS = {
+    '_static/style.css', '_static/js/layout.js', '_static/js/menu.js',
+    '_static/js/page_toc.js', '_static/js/switchers.js', '_static/js/utils.js',
+    'searchindex.js',
+}
+
+
+def version_asset_urls(app, pagename, templatename, context, doctree):
+    pathto = context.get('pathto')
+    if not pathto:
+        return
+
+    def versioned_path(target, resource=False, **kwargs):
+        path = pathto(target, resource=resource, **kwargs)
+        if resource and target in VERSIONED_ASSETS:
+            return f'{path}?v={ASSET_REVISION}'
+        return path
+
+    context['pathto'] = versioned_path
 
 
 def setup(app):
     app.set_translator('html', translator.BootstrapTranslator)
 
     app.connect('html-page-context', set_missing_meta)
+    app.connect('html-page-context', image_fields.add_areas)
+    app.connect('html-page-context', version_asset_urls, priority=200)
 
     app.add_js_file('js/utils.js')  # Keep in first position
     app.add_js_file('js/layout.js')

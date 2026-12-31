@@ -1,0 +1,440 @@
+{# Each topic has a title and cards with three direct guide links. #}
+{% set chapter = none %}
+{% if pagename == 'applications/essentials' %}
+{% set chapter = {'name': _('First steps'), 'cards': [
+    ('user-circle', 'applications/essentials/contacts', _('Contacts'), [
+        ('applications/essentials/contacts#contact-form', _('Add a contact')),
+        ('applications/essentials/contacts/merge', _('Merge duplicates')),
+        ('applications/essentials/contacts#smart-buttons', _('Related records')),
+    ]),
+    ('search', 'applications/essentials/search', _('Search'), [
+        ('applications/essentials/search#filters', _('Filter results')),
+        ('applications/essentials/search#group-records', _('Group records')),
+        ('applications/essentials/search#favorites', _('Save a favorite')),
+    ]),
+    ('exchange', 'applications/essentials/export_import_data', _('Import and export'), [
+        ('applications/essentials/export_import_data#import-data-into-eyssen', _('Import data')),
+        ('applications/essentials/export_import_data#export-data-from-eyssen', _('Export data')),
+        ('applications/essentials/export_import_data#update-data-in-eyssen', _('Update existing data')),
+    ]),
+    ('calendar-check-o', 'applications/essentials/activities', _('Activities'), [
+        ('applications/essentials/activities#schedule-activities', _('Schedule an activity')),
+        ('applications/essentials/activities#all-scheduled-activities', _('View scheduled activities')),
+        ('applications/essentials/activities#activity-plans', _('Plan a sequence of activities')),
+    ]),
+    ('columns', 'applications/essentials/stages', _('Stages'), [
+        ('applications/essentials/stages#create-or-modify-stages', _('Create a stage')),
+        ('applications/essentials/stages#progress-bar', _('Track progress')),
+        ('applications/essentials/stages#fold-a-stage', _('Fold a stage')),
+    ]),
+    ('bar-chart', 'applications/essentials/reporting', _('Reports'), [
+        ('applications/essentials/reporting#choosing-measures', _('Choose measures')),
+        ('applications/essentials/reporting#using-the-pivot-view', _('Use a pivot table')),
+        ('applications/essentials/reporting#using-the-graph-view', _('Create a chart')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/finance' %}
+{% set chapter = {'name': _('Finance and accounting'), 'cards': [
+    ('file-text-o', 'applications/finance/accounting/customer_invoices', _('Customer invoices'), [
+        ('applications/finance/accounting/customer_invoices#invoice-creation', _('Create an invoice')),
+        ('applications/finance/accounting/customer_invoices#invoice-sending', _('Send an invoice')),
+        ('applications/finance/accounting/customer_invoices/credit_notes', _('Credit notes and refunds')),
+    ]),
+    ('inbox', 'applications/finance/accounting/vendor_bills', _('Vendor bills'), [
+        ('applications/finance/accounting/vendor_bills#bill-creation', _('Record a bill')),
+        ('applications/productivity/ai/vendor_bills#read-a-bill', _('Read a bill with AI')),
+        ('applications/finance/accounting/vendor_bills#payment-and-reconciliation', _('Payment and reconciliation')),
+    ]),
+    ('university', 'applications/finance/accounting/bank', _('Bank and cash'), [
+        ('applications/finance/accounting/bank/statement_import', _('Import a bank statement')),
+        ('applications/finance/accounting/bank/reconciliation', _('Bank reconciliation')),
+        ('applications/finance/accounting/bank/cash_register', _('Manage petty cash')),
+    ]),
+    ('book', 'applications/finance/accounting/get_started', _('Accounting setup'), [
+        ('applications/finance/accounting/get_started/chart_of_accounts', _('Set up the chart of accounts')),
+        ('applications/finance/accounting/get_started/journals', _('Configure journals')),
+        ('applications/finance/accounting/get_started/multi_currency', _('Work in multiple currencies')),
+    ]),
+    ('calculator', 'applications/finance/accounting/taxes', _('Taxes and returns'), [
+        ('applications/finance/accounting/taxes#default-taxes', _('Default taxes')),
+        ('applications/finance/accounting/taxes/fiscal_positions', _('Set up fiscal positions')),
+        ('applications/finance/accounting/reporting/tax_returns', _('Prepare a VAT return')),
+    ]),
+    ('bar-chart', 'applications/finance/accounting/reporting', _('Reports and closing'), [
+        ('applications/finance/accounting/reporting#balance-sheet', _('View the balance sheet')),
+        ('applications/productivity/ai/accounting_reports#analyse-a-report', _('Analyze reports with AI')),
+        ('applications/finance/accounting/reporting/year_end', _('Year-end closing')),
+    ]),
+    ('money', 'applications/finance/accounting/payments', _('Payments'), [
+        ('applications/finance/accounting/payments#registering-payment-from-an-invoice-or-bill', _('Record payment from an invoice')),
+        ('applications/finance/accounting/payments#registering-a-partial-payment', _('Record a partial payment')),
+        ('applications/finance/accounting/payments/payment_orders', _('SEPA transfers')),
+    ]),
+    ('credit-card', 'applications/finance/payment_providers', _('Online payments'), [
+        ('applications/finance/payment_providers#enabling-a-payment-provider', _('Activate a provider')),
+        ('applications/finance/payment_providers#payment-methods', _('Set up payment methods')),
+        ('applications/finance/payment_providers#refunds', _('Issue a refund')),
+    ]),
+    ('list-alt', 'applications/finance/expenses', _('Expenses'), [
+        ('applications/finance/expenses/log_expenses', _('Log an expense')),
+        ('applications/finance/expenses/approve_expenses', _('Approve expenses')),
+        ('applications/finance/expenses/reimburse', _('Reimburse an employee')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/sales' %}
+{% set chapter = {'name': _('Sales and CRM'), 'cards': [
+    ('handshake-o', 'applications/sales/crm', _('CRM'), [
+        ('applications/sales/crm/acquire_leads/email_manual', _('Generate leads')),
+        ('applications/sales/crm/acquire_leads/convert', _('Convert a lead to an opportunity')),
+        ('applications/sales/crm/acquire_leads/send_quotes', _('Send a quotation')),
+    ]),
+    ('file-text-o', 'applications/sales/sales/sales_quotations', _('Quotations'), [
+        ('applications/sales/sales/sales_quotations/create_quotations#create-quotation', _('Create a quotation')),
+        ('applications/sales/sales/sales_quotations/quote_template', _('Use templates')),
+        ('applications/sales/sales/sales_quotations/get_signature_to_validate', _('Confirm with a signature')),
+    ]),
+    ('tags', 'applications/sales/sales/products_prices', _('Products and pricing'), [
+        ('applications/sales/sales/products_prices/products/variants', _('Product variants')),
+        ('applications/sales/sales/products_prices/prices/pricing', _('Set up price lists')),
+        ('applications/productivity/ai/competitor_prices', _('Compare prices with AI')),
+    ]),
+    ('money', 'applications/sales/sales/invoicing', _('Invoicing'), [
+        ('applications/sales/sales/invoicing/down_payment', _('Invoice a down payment')),
+        ('applications/sales/sales/invoicing/invoicing_policy', _('Choose an invoicing policy')),
+        ('applications/sales/sales/invoicing/proforma', _('Pro forma invoices')),
+    ]),
+    ('refresh', 'applications/sales/subscriptions', _('Subscriptions'), [
+        ('applications/sales/subscriptions/configuration#billing-periods', _('Billing periods')),
+        ('applications/sales/subscriptions/contracts', _('Manage contracts')),
+        ('applications/sales/subscriptions/automatic_payments', _('Automatic payments')),
+    ]),
+    ('shopping-basket', 'applications/sales/point_of_sale', _('Point of sale'), [
+        ('applications/sales/point_of_sale#start-a-session', _('Open a session')),
+        ('applications/sales/point_of_sale#sell-products', _('Sell products')),
+        ('applications/sales/point_of_sale#close-the-pos-session', _('Close the register')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/inventory_and_mrp' %}
+{% set chapter = {'name': _('Inventory and manufacturing'), 'cards': [
+    ('cubes', 'applications/inventory_and_mrp/inventory', _('Inventory'), [
+        ('applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products', _('Record an inventory count')),
+        ('applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules', _('Set up replenishment rules')),
+        ('applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/use_locations', _('Storage locations')),
+    ]),
+    ('shopping-cart', 'applications/inventory_and_mrp/purchase', _('Purchasing'), [
+        ('applications/inventory_and_mrp/purchase/manage_deals/rfq', _('Request a quotation')),
+        ('applications/inventory_and_mrp/purchase/manage_deals/blanket_orders', _('Blanket orders')),
+        ('applications/inventory_and_mrp/purchase/manage_deals/control_bills', _('Control vendor bills')),
+    ]),
+    ('industry', 'applications/inventory_and_mrp/manufacturing', _('Manufacturing'), [
+        ('applications/inventory_and_mrp/manufacturing/basic_setup/bill_configuration', _('Create a bill of materials')),
+        ('applications/inventory_and_mrp/manufacturing/basic_setup/one_step_manufacturing', _('One-step manufacturing')),
+        ('applications/productivity/ai/cad_bom_import', _('Import CAD data with AI')),
+    ]),
+    ('truck', 'applications/inventory_and_mrp/inventory/shipping_receiving', _('Shipping'), [
+        ('applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods', _('Picking methods')),
+        ('applications/inventory_and_mrp/inventory/shipping_receiving/delivery_slips', _('Customize delivery slips')),
+        ('applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates', _('Track delivery dates')),
+    ]),
+    ('barcode', 'applications/inventory_and_mrp/barcode', _('Barcodes'), [
+        ('applications/inventory_and_mrp/barcode/setup/hardware', _('Set up a scanner')),
+        ('applications/inventory_and_mrp/barcode/operations/receipts_deliveries', _('Receipts and deliveries')),
+        ('applications/inventory_and_mrp/barcode/operations/inventory_adjustment', _('Count stock with a scanner')),
+    ]),
+    ('wrench', 'applications/inventory_and_mrp/maintenance', _('Maintenance and repairs'), [
+        ('applications/inventory_and_mrp/maintenance/add_new_equipment', _('Add equipment')),
+        ('applications/inventory_and_mrp/maintenance/maintenance_requests', _('Request maintenance')),
+        ('applications/inventory_and_mrp/repairs/repair_orders', _('Process repair orders')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/productivity/ai' %}
+{% set chapter = {'name': _('AI assistants'), 'cards': [
+    ('magic', 'applications/productivity/ai/getting_started', _('Getting started'), [
+        ('applications/productivity/ai/getting_started#first-conversation', _('First conversation')),
+        ('applications/productivity/ai/using_the_assistant#attachments-and-files', _('Attach files')),
+        ('applications/productivity/ai/search_and_commands', _('Search with AI')),
+    ]),
+    ('sliders', 'applications/productivity/ai/configuration', _('Configuration'), [
+        ('applications/productivity/ai/models_and_providers', _('Models and providers')),
+        ('applications/productivity/ai/configuration#prompt-layers', _('Instruction layers')),
+        ('applications/productivity/ai/configuration#allowed-actions', _('Allowed actions')),
+    ]),
+    ('book', 'applications/productivity/ai/knowledge_sources', _('Knowledge sources'), [
+        ('applications/productivity/ai/knowledge_documents', _('Documents and knowledge')),
+        ('applications/productivity/ai/skills_and_memory', _('Skills and memory')),
+        ('applications/productivity/ai/task_memory', _('Shared task memory')),
+    ]),
+    ('users', 'applications/productivity/ai/agents', _('AI agents'), [
+        ('applications/productivity/ai/agents#agent-form-fields', _('Configure an agent')),
+        ('applications/productivity/ai/agents#ask-an-agent', _('Ask an agent')),
+        ('applications/productivity/ai/agent_recipes', _('Agent recipes')),
+    ]),
+    ('calculator', 'applications/productivity/ai/accounting_reports', _('AI in accounting'), [
+        ('applications/productivity/ai/vendor_bills#read-a-bill', _('Read a vendor bill')),
+        ('applications/productivity/ai/vendor_bills#review-a-bill', _('Review extracted data')),
+        ('applications/productivity/ai/accounting_reports#analyse-a-report', _('Analyze a financial report')),
+    ]),
+    ('cogs', 'applications/productivity/ai/app_integrations', _('Business applications'), [
+        ('applications/productivity/ai/competitor_prices', _('Competitor prices')),
+        ('applications/productivity/ai/cad_bom_import', _('Import CAD drawings')),
+        ('applications/productivity/ai/project_sla', _('Project deadlines and SLAs')),
+    ]),
+    ('comments', 'applications/productivity/ai/using_the_assistant', _('Communication'), [
+        ('applications/productivity/ai/writing_assistant', _('Writing assistant')),
+        ('applications/productivity/ai/voice', _('Dictation and transcription')),
+        ('applications/productivity/ai/livechat', _('Live chat agent')),
+    ]),
+    ('plug', 'applications/productivity/ai/capabilities_and_tools', _('Tools and automation'), [
+        ('applications/productivity/ai/fields_and_automation', _('AI fields and actions')),
+        ('applications/productivity/ai/mcp_server', _('MCP server')),
+        ('applications/productivity/ai/runtime_development', _('Development with AI')),
+    ]),
+    ('shield', 'applications/productivity/ai/security', _('Security'), [
+        ('applications/productivity/ai/access_policy', _('Access policy')),
+        ('applications/productivity/ai/feature_access', _('Feature permissions')),
+        ('applications/productivity/ai/monitoring', _('Monitor usage')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/websites' %}
+{% set chapter = {'name': _('Websites and eCommerce'), 'cards': [
+    ('globe', 'applications/websites/website', _('Website'), [
+        ('applications/websites/website/structure/pages#page-creation', _('Create a web page')),
+        ('applications/websites/website/structure/header_footer', _('Header and footer')),
+        ('applications/websites/website/structure/seo', _('Search engine optimization')),
+    ]),
+    ('paint-brush', 'applications/websites/website/web_design', _('Design'), [
+        ('applications/websites/website/web_design/themes', _('Choose a theme')),
+        ('applications/websites/website/web_design/building_blocks', _('Building blocks')),
+        ('applications/websites/website/web_design/visibility', _('Control visibility')),
+    ]),
+    ('shopping-bag', 'applications/websites/ecommerce/products', _('Product catalog'), [
+        ('applications/websites/ecommerce/products#add-products', _('Add products to your store')),
+        ('applications/websites/ecommerce/products#product-variants', _('Product options')),
+        ('applications/websites/ecommerce/products#stock-management', _('Show stock levels')),
+    ]),
+    ('shopping-cart', 'applications/websites/ecommerce', _('Online store'), [
+        ('applications/websites/ecommerce/checkout', _('Checkout steps')),
+        ('applications/websites/ecommerce/payments', _('Set up online payments')),
+        ('applications/websites/ecommerce/shipping', _('Shipping options')),
+    ]),
+    ('line-chart', 'applications/websites/website/reporting', _('Web analytics'), [
+        ('applications/websites/website/reporting/analytics', _('Measure traffic')),
+        ('applications/websites/website/reporting/link_tracker', _('Track links')),
+        ('applications/websites/website/reporting/analytics#google-analytics', _('Connect Google Analytics')),
+    ]),
+    ('comments-o', 'applications/websites/livechat', _('Live chat'), [
+        ('applications/websites/livechat#create-live-chat-channels', _('Create a channel')),
+        ('applications/websites/livechat/chatbots', _('Configure a chatbot')),
+        ('applications/websites/livechat/reports', _('Review chat reports')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/hr' %}
+{% set chapter = {'name': _('Human resources'), 'cards': [
+    ('address-card-o', 'applications/hr/employees', _('Employees'), [
+        ('applications/hr/employees/new_employee', _('Add an employee')),
+        ('applications/hr/employees/onboarding', _('Onboard a new hire')),
+        ('applications/hr/employees/contracts', _('Employment contracts')),
+    ]),
+    ('users', 'applications/hr/recruitment', _('Recruitment'), [
+        ('applications/hr/recruitment/new_job', _('Create a job opening')),
+        ('applications/hr/recruitment/schedule_interviews', _('Schedule interviews')),
+        ('applications/hr/recruitment/offer_job_positions', _('Make a job offer')),
+    ]),
+    ('clock-o', 'applications/hr/attendances', _('Attendance'), [
+        ('applications/hr/attendances/check_in_check_out', _('Check in and out')),
+        ('applications/hr/attendances#attendance-errors', _('Find attendance errors')),
+        ('applications/hr/attendances/attendance_reporting', _('Attendance reports')),
+    ]),
+    ('calendar', 'applications/hr/time_off', _('Time off'), [
+        ('applications/hr/time_off/request_time_off', _('Request time off')),
+        ('applications/hr/time_off/allocations', _('Allocate leave')),
+        ('applications/hr/time_off/management', _('Manage requests')),
+    ]),
+    ('money', 'applications/hr/salary', _('Payroll'), [
+        ('applications/hr/salary/configuration', _('Payroll settings')),
+        ('applications/hr/salary/salary_periods', _('Payroll periods')),
+        ('applications/hr/salary/salary_sheets', _('Payslips')),
+    ]),
+    ('car', 'applications/hr/fleet', _('Fleet'), [
+        ('applications/hr/fleet/new_vehicle', _('Add a vehicle')),
+        ('applications/hr/fleet/service', _('Record a service')),
+        ('applications/hr/fleet/cost_analysis', _('Analyze costs')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/services' %}
+{% set chapter = {'name': _('Projects and services'), 'cards': [
+    ('tasks', 'applications/services/project', _('Projects'), [
+        ('applications/services/project/templates', _('Project templates')),
+        ('applications/services/project/gantt_planning', _('Schedule tasks in Gantt view')),
+        ('applications/services/project/project_management/project_profitability', _('Project profitability')),
+    ]),
+    ('check-square-o', 'applications/services/project/tasks', _('Tasks'), [
+        ('applications/services/project/tasks/task_creation', _('Create a task')),
+        ('applications/services/project/tasks/task_dependencies', _('Task dependencies')),
+        ('applications/services/project/tasks/recurring_tasks', _('Recurring tasks')),
+    ]),
+    ('clock-o', 'applications/services/timesheets', _('Timesheets'), [
+        ('applications/services/timesheets/logging_time', _('Log time')),
+        ('applications/services/timesheets/services', _('Services and timesheets')),
+        ('applications/services/timesheets#reporting', _('Time reports')),
+    ]),
+    ('calendar', 'applications/services/planning', _('Shift planning'), [
+        ('applications/services/planning/planner', _('Use the planner')),
+        ('applications/services/planning/rotation', _('Shift rotations')),
+        ('applications/services/planning/time_off', _('Plan around time off')),
+    ]),
+    ('map-marker', 'applications/services/field_service', _('Field service'), [
+        ('applications/services/field_service/creating_tasks', _('Create a field task')),
+        ('applications/services/field_service/worksheets', _('Fill in worksheets')),
+        ('applications/services/field_service/product_management', _('Manage products on site')),
+    ]),
+    ('bell-o', 'applications/services/project/sla', _('Service levels'), [
+        ('applications/services/project/sla#creating-an-sla-policy', _('Create an SLA policy')),
+        ('applications/services/project/sla#escalation-rules', _('Escalation rules')),
+        ('applications/productivity/ai/project_sla', _('Track SLAs with AI')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/marketing' %}
+{% set chapter = {'name': _('Marketing'), 'cards': [
+    ('envelope-o', 'applications/marketing/email_marketing', _('Email marketing'), [
+        ('applications/marketing/email_marketing#create-an-email', _('Create an email')),
+        ('applications/marketing/email_marketing/mailing_lists', _('Manage mailing lists')),
+        ('applications/marketing/email_marketing#send-schedule-test', _('Send and schedule newsletters')),
+    ]),
+    ('bar-chart', 'applications/marketing/email_marketing/analyze_metrics', _('Campaign results'), [
+        ('applications/marketing/email_marketing/analyze_metrics#view-metrics', _('View metrics')),
+        ('applications/marketing/email_marketing/analyze_metrics#create-metrics-reports', _('Build a report')),
+        ('applications/marketing/email_marketing/analyze_metrics#deliverability-issues', _('Investigate delivery issues')),
+    ]),
+    ('commenting-o', 'applications/marketing/sms_marketing', _('SMS marketing'), [
+        ('applications/marketing/sms_marketing/create_sms', _('Write an SMS')),
+        ('applications/marketing/sms_marketing/marketing_campaigns', _('Launch an SMS campaign')),
+        ('applications/marketing/sms_marketing/sms_analysis', _('Analyze results')),
+    ]),
+    ('calendar-o', 'applications/marketing/events', _('Events'), [
+        ('applications/marketing/events#create-events', _('Create an event')),
+        ('applications/marketing/events/sell_tickets', _('Sell tickets')),
+        ('applications/marketing/events/registration_desk', _('Register attendees')),
+    ]),
+    ('list-alt', 'applications/marketing/surveys', _('Surveys'), [
+        ('applications/marketing/surveys#create-surveys', _('Create a survey')),
+        ('applications/marketing/surveys#create-questions', _('Add questions')),
+        ('applications/marketing/surveys#survey-analysis', _('Analyze responses')),
+    ]),
+    ('users', 'applications/marketing/events/create_events', _('Event promotion'), [
+        ('applications/marketing/events/create_events#publish-events', _('Publish an event')),
+        ('applications/marketing/events/create_events#send-event-invites', _('Send invitations')),
+        ('applications/marketing/events/revenues_report', _('Track revenue')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/productivity' %}
+{% set chapter = {'name': _('Documents and collaboration'), 'cards': [
+    ('folder-open-o', 'applications/productivity/documents', _('Documents'), [
+        ('applications/productivity/documents#folders', _('Organize folders')),
+        ('applications/productivity/documents#tags', _('Use tags')),
+        ('applications/productivity/documents#share-a-document', _('Share a document')),
+    ]),
+    ('pencil-square-o', 'applications/productivity/sign', _('Electronic signatures'), [
+        ('applications/productivity/sign#creating-a-template', _('Create a template')),
+        ('applications/productivity/sign#request-signatures', _('Request an electronic signature')),
+        ('applications/productivity/sign#follow-the-requests', _('Track requests')),
+    ]),
+    ('book', 'applications/productivity/knowledge', _('Knowledge base'), [
+        ('applications/productivity/knowledge#spaces', _('Organize spaces')),
+        ('applications/productivity/knowledge#create-and-organize-pages', _('Create a knowledge base page')),
+        ('applications/productivity/knowledge#access-rights-of-a-page', _('Set page permissions')),
+    ]),
+    ('calendar', 'applications/productivity/calendar', _('Calendar'), [
+        ('applications/productivity/calendar#plan-an-event', _('Schedule an event')),
+        ('applications/productivity/calendar#share-availabilities', _('Share availability')),
+        ('applications/productivity/calendar#sync-third-party-calendars', _('Sync calendars')),
+    ]),
+    ('comments-o', 'applications/productivity/discuss', _('Team communication'), [
+        ('applications/productivity/discuss#direct-messages', _('Direct messages')),
+        ('applications/productivity/discuss/mailbox', _('Mailbox')),
+        ('applications/productivity/discuss#meetings', _('Online meetings')),
+    ]),
+    ('table', 'applications/productivity/spreadsheets', _('Spreadsheets'), [
+        ('applications/productivity/spreadsheets/workbooks', _('Manage workbooks')),
+        ('applications/productivity/spreadsheets/sharing', _('Share outside the company')),
+        ('applications/productivity/spreadsheets/ai', _('Work with AI')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'applications/general' %}
+{% set chapter = {'name': _('General settings'), 'cards': [
+    ('users', 'applications/general/users', _('Users'), [
+        ('applications/general/users#add-individual-users', _('Add a user')),
+        ('applications/general/users/access_rights', _('Set access rights')),
+        ('applications/general/users/2fa', _('Two-factor authentication')),
+    ]),
+    ('building-o', 'applications/general/companies', _('Companies'), [
+        ('applications/general/companies#configuration', _('Enter company details')),
+        ('applications/general/companies#branches', _('Set up branches')),
+        ('applications/general/companies/multi_company', _('Manage multiple companies')),
+    ]),
+    ('th-large', 'applications/general/apps_modules', _('Apps and modules'), [
+        ('applications/general/apps_modules#install-apps-and-modules', _('Install an app')),
+        ('applications/general/apps_modules#upgrade-apps-and-modules', _('Upgrade modules')),
+        ('applications/general/apps_modules#uninstall-apps-and-modules', _('Uninstall an app')),
+    ]),
+    ('envelope-o', 'applications/general/email_communication', _('Email settings'), [
+        ('applications/general/email_communication/email_servers_inbound', _('Incoming mail servers')),
+        ('applications/general/email_communication/email_servers_outbound', _('Outgoing mail servers')),
+        ('applications/general/companies/email_template', _('Email templates')),
+    ]),
+    ('bolt', 'applications/general/automation_rules', _('Automation'), [
+        ('applications/general/automation_rules#trigger', _('Choose a trigger')),
+        ('applications/general/automation_rules#actions', _('Set up actions')),
+        ('applications/general/automation_rules/webhooks', _('Connect webhooks')),
+    ]),
+    ('print', 'applications/general/printnode', _('Remote printing'), [
+        ('applications/general/printnode#access-rights', _('Grant access')),
+        ('applications/general/printnode#setting-up', _('Configure PrintNode')),
+        ('applications/general/printnode#printing', _('Print a document')),
+    ]),
+]} %}
+{% endif %}
+{% if pagename == 'administration' %}
+{% set chapter = {'name': _('Installation and maintenance'), 'cards': [
+    ('cloud', 'administration/eyssen_cloud', _('eYssen Cloud'), [
+        ('administration/eyssen_cloud/shared', _('Shared hosting')),
+        ('administration/eyssen_cloud/private', _('Private hosting')),
+        ('administration/eyssen_cloud#staging-instances', _('Test environments')),
+    ]),
+    ('server', 'administration/on_premise/source', _('Install from source'), [
+        ('administration/on_premise/source#fetch-the-sources', _('Get the source code')),
+        ('administration/on_premise/source#prepare', _('Prepare the environment')),
+        ('administration/on_premise/source#running-eyssen', _('Start eYssen')),
+    ]),
+    ('shield', 'administration/on_premise/deploy', _('Server configuration'), [
+        ('administration/on_premise/deploy#postgresql', _('PostgreSQL settings')),
+        ('administration/on_premise/deploy#https', _('Configure HTTPS')),
+        ('administration/on_premise/deploy#security', _('Security settings')),
+    ]),
+    ('refresh', 'administration/on_premise/update', _('Apply bug fixes'), [
+        ('administration/on_premise/update#step-1-make-a-backup-of-your-database', _('Back up the database')),
+        ('administration/on_premise/update#step-2-get-the-latest-source-code', _('Get the latest code')),
+        ('administration/on_premise/update#step-3-update-the-modules', _('Update the modules')),
+    ]),
+    ('terminal', 'administration/eyssen_cloud/private', _('Cloud development'), [
+        ('administration/eyssen_cloud/private/vscode', _('Open VS Code')),
+        ('administration/eyssen_cloud/private/commands', _('Terminal commands')),
+        ('administration/eyssen_cloud/private/private_code', _('Manage private code')),
+    ]),
+    ('exchange', 'administration/hosting', _('Switch hosting'), [
+        ('administration/hosting#from-on-premise-to-eyssen-cloud', _('Move to eYssen Cloud')),
+        ('administration/hosting#from-shared-to-private-hosting', _('Switch to private hosting')),
+        ('administration/hosting#from-eyssen-cloud-to-on-premise', _('Return to your own server')),
+    ]),
+]} %}
+{% endif %}

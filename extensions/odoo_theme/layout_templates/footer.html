@@ -3,9 +3,8 @@
         <div class="row">
             <div class="col-lg-4 o_footer_brand">
                 <div class="o_footer_logo">
-                    <img src="{{ pathto('_static/img/logos/eyssen_logo_grey_red.png', 1) }}" height="18" alt="eYssen" />
+                    <img src="{{ pathto('_static/img/logos/eyssen_logo.png', 1) }}" height="18" alt="eYssen" />
                 </div>
-                <p>{{ _("Open-source ERP platform documentation. Built with Sphinx, styled with care.") }}</p>
                 <p class="o_footer_tagline">{{ _("<strong>eYssen</strong> is a fork and enhanced version of Odoo Community, tailored specifically to the practical needs of <strong>small and medium-sized businesses</strong>.") }}</p>
             </div>
             <div class="col-6 col-lg-2 o_footer_col">
@@ -22,7 +21,7 @@
             <div class="col-6 col-lg-2 o_footer_col">
                 <h4>{{ _("Community") }}</h4>
                 <a href="https://www.eyssen.com" target="_blank">eyssen.com</a>
-                <a href="https://www.eyssen.com/contactus" target="_blank">{{ _("Support") }}</a>
+                <a href="https://www.eyssen.com{% if language|lower != "en" %}/{{ language|lower }}{% endif %}/contactus" target="_blank">{{ _("Support") }}</a>
                 <a href="{{ pathto('legal') }}">{{ _("Legal") }}</a>
             </div>
         </div>

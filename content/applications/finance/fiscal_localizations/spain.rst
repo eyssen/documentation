@@ -132,12 +132,12 @@ the :guilabel:`Skip` button.
    * - :guilabel:`4. Invoicing mode`
      - :guilabel:`Veri*Factu`, :guilabel:`SII (immediate supply of information)` or
        :guilabel:`Decide later`. For Veri*Factu, the :guilabel:`Veri*Factu production mode` option.
-     - The step shows from which date Veri*Factu is mandatory for the company: 1 January 2027 for
-       an S.L. or an S.A., and 1 July 2027 for the others. SII taxpayers are exempt. Choosing one
-       mode turns the other off: a company cannot use the SII and Veri*Factu at the same time. The
-       production mode is only available when the :ref:`production conditions
-       <localizations/spain/veri-factu-production>` are met; otherwise the company stays in the AEAT
-       test environment, and the step lists what is missing.
+     - The step shows the deadline for adapting invoicing software. All taxpayers in scope must
+       comply before **6 October 2028**, regardless of legal form. SII taxpayers are exempt.
+       Choosing one mode turns the other off. A company cannot use SII and Veri*Factu at the same
+       time. Production mode is only available when the :ref:`production conditions
+       <localizations/spain/veri-factu-production>` are met. Otherwise, the company stays in the
+       AEAT test environment and the step lists what is missing.
    * - :guilabel:`5. Invoice series`
      - :guilabel:`Invoice journal`, :guilabel:`Invoice series prefix`, :guilabel:`Separate series
        for corrective invoices` (enabled by default), and optionally :guilabel:`Separate series for
@@ -486,9 +486,9 @@ Veri*Factu
    issues the *declaración responsable* (responsible declaration) of each release. The declaration
    is available inside the application, see :ref:`localizations/spain/veri-factu-declaration`.
 
-**Veri*Factu** is an e-Invoicing system used by the Spanish Tax Agency. It is mandatory for most
-taxpayers in Spain, except for those who use the SII system or are under a regional tax regime
-(i.e., TicketBai).
+**Veri*Factu** is one of two ways to comply with Spain's invoicing software rules (RRSIF).
+It automatically sends billing records to the AEAT. The other option, **NO VERI*FACTU**, keeps
+the records locally, subject to additional security and retention requirements.
 
 eYssen allows :ref:`invoices <localizations/spain/veri-factu-invoices>` and Point of Sale
 :ref:`orders <localizations/spain/veri-factu-orders>` to be automatically sent to the tax
@@ -526,10 +526,10 @@ certificate** that the software uses to authenticate itself to the AEAT.
 Deadlines
 ~~~~~~~~~
 
-The Spanish invoicing systems must comply with the regulation (Royal Decree 1007/2023) before
-**1 January 2027** for the taxpayers of the Corporate Income Tax (for example, an *S.L.* or an
-*S.A.*), and before **1 July 2027** for the other businesses and professionals (Royal Decree-law
-15/2025). Starting earlier is possible.
+All taxpayers in scope, including companies and self-employed professionals, must adapt their
+invoicing software **before 6 October 2028** (Royal Decree 1007/2023, as amended by
+`Royal Decree-law 43/2026 <https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701>`_).
+The same deadline applies to both modes. You can switch earlier.
 
 Obtaining the certificate
 ~~~~~~~~~~~~~~~~~~~~~~~~~

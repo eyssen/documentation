@@ -299,9 +299,8 @@ The original price is:
 - for any other price rule, or if no rule applies, the :guilabel:`Sales Price` of the product.
 
 .. note::
-   The former *Comparison Price* feature (the :guilabel:`Compare to Price` field on the product and
-   the matching setting) no longer exists. To show a permanently reduced product, create a
-   pricelist rule for it, or use the :ref:`Omnibus <ecommerce/prices/omnibus>` price below.
+   To show a permanently reduced product, create a pricelist rule for it, or use the :ref:`Omnibus
+   <ecommerce/prices/omnibus>` price below.
 
 .. screenshot:: ecommerce-prices-pricelist-discount-on-shop
    :menu: Website ‣ eCommerce ‣ Pricelists ‣ (pricelist) ‣ Ecommerce
@@ -316,12 +315,12 @@ Lowest price of the last 30 days (Omnibus)
 ------------------------------------------
 
 The EU Omnibus Directive requires that, when a price reduction is advertised, the *prior price* is
-also displayed: the lowest price applied during the 30 days before the reduction. The *Website Sale
-Omnibus Price* module (`website_sale_omnibus_price`) computes this price from the product's price
-history and uses it as the struck-through original price on the webshop.
+also displayed: the lowest price applied during the 30 days before the reduction. This price can be
+computed from the product's price history and used as the struck-through original price on the webshop.
 
-To enable it, go to :menuselection:`Website --> Configuration --> Settings`, and in the
-:guilabel:`Omnibus Price Display` block:
+To enable it, go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Lowest
+Price of the Last 30 Days` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`. Then, in
+the :guilabel:`Omnibus Price Display` block:
 
 - :guilabel:`Show 30-day lowest price`: enables the display for this website.
 - :guilabel:`Lookback period (days)`: the length of the period examined, 30 days by default.
@@ -344,8 +343,7 @@ pricelist (including the minimum discount) still apply. If the price history sho
 nothing is struck through.
 
 .. note::
-   The price history comes from the *Product Price History* module (`product_price_history`), which
-   records every sales price change. See :doc:`the price history documentation
+   The price history, which records every sales price change, is enabled together with this feature. See :doc:`the price history documentation
    </applications/inventory_and_mrp/inventory/product_management/pricing_extensions>`.
 
 Discounted pricelists

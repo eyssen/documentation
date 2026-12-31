@@ -6,7 +6,10 @@ Meta
 ====
 
 The **Meta** app connects your website, your shop, your CRM, and your point of sale to Facebook and
-Instagram. All its settings are in one place: :menuselection:`Meta --> Configuration --> Settings`.
+Instagram. To add it, go to :menuselection:`Website --> Configuration --> Settings`, enable
+:guilabel:`Meta (Facebook and Instagram)` in the :guilabel:`Email & Marketing` section, and
+:guilabel:`Save`. All its settings are then in one place: :menuselection:`Meta --> Configuration -->
+Settings`.
 
 .. cards::
 

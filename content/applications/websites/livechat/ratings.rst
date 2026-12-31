@@ -143,7 +143,7 @@ displays an overview of the ratings received on live chat conversations, as well
 comments submitted with the rating.
 
 .. screenshot:: livechat-ratings-live-chat-ratings-report
-   :menu: Live Chat ‣ Reports ‣ Customer Ratings
+   :menu: Live Chat ‣ Report ‣ Customer Ratings
    :shows: The Customer Ratings report in kanban view, each card showing the rating, the operator and the visitor's comment.
    :data: Ratings from about ten conversations.
    :module: im_livechat, website_livechat
@@ -169,7 +169,7 @@ Kanban card for the rating to be hidden. On the individual rating's detail page,
 labeled :guilabel:`Visible Internally Only`.
 
 .. screenshot:: livechat-ratings-live-chat-ratings-visible-internally
-   :menu: Live Chat ‣ Reports ‣ Customer Ratings ‣ (rating)
+   :menu: Live Chat ‣ Report ‣ Customer Ratings ‣ (rating)
    :shows: An individual rating's form with the Visible Internally Only checkbox enabled.
    :highlight: The Visible Internally Only checkbox (red frame).
    :data: One rating with a comment.

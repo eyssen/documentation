@@ -8,7 +8,8 @@ browsing history. **Essential cookies** are necessary for the website to functio
 **optional cookies** are used to analyze behavior or display ads.
 
 .. important::
-   When the Google app or the Meta app is installed, the cookies bar is replaced by the **cookie
+   When :guilabel:`Tracking and Consent` is enabled in the :guilabel:`Email & Marketing` section of the
+   Website settings, also as part of the Google or Meta services, the cookies bar is replaced by the **cookie
    consent banner** (:guilabel:`Accept all`, :guilabel:`Reject all`, :guilabel:`Customize`, consent
    categories, cookie list, and :guilabel:`Cookie settings` link) and its settings replace the
    :guilabel:`Cookies Bar` setting. See :doc:`/applications/websites/website/tracking/cookie_consent`.
@@ -24,8 +25,8 @@ to decide whether to store all or only essential cookies on their device.
    - eYssen is compliant with `Google consent mode v2
      <https://support.google.com/tagmanager/answer/13695607>`_: the consent state is set to
      *denied* by default and updated to *granted* or *denied* according to the visitor's choice. The
-     :ref:`Google consent mode (advanced) <cookies-bar/consent-mode-advanced>` module also lets the
-     Google tag load before the choice is made.
+     :ref:`advanced consent mode <cookies-bar/consent-mode-advanced>` also lets the Google tag load
+     before the choice is made.
 
 Configuration
 =============
@@ -52,21 +53,20 @@ the block list of third-party services. As a result, the tag only loads on the *
 the visitor accepted. Google Analytics 4 then loses the landing page, the `gclid` parameter of
 Google Ads and the referrer of the first page, and the visit is reported as *Direct*.
 
-The *Website: Google consent mode (advanced)* module (`eyssen_website_consent_mode`) fixes this by
-removing these two domains, and only these two, from the block list.
+:guilabel:`Advanced Consent Mode` fixes this by removing these two domains, and only these two, from the
+block list.
 
 .. rubric:: Set it up
 
-#. Install the module from :menuselection:`Apps` (search for `eyssen_website_consent_mode`). It has
-   no setting and no menu.
 #. Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Cookies Bar`
    in the :guilabel:`Privacy` section, and enable :guilabel:`Google Analytics` in the
    :guilabel:`SEO` section with your :guilabel:`Measurement ID`
    (see :ref:`Google Analytics <analytics/google-analytics>`).
+#. Enable :guilabel:`Advanced Consent Mode` below the :guilabel:`Measurement ID`.
 #. Click :guilabel:`Save`.
 
 .. important::
-   The module removes the two Google domains from the block list of every website that has a
+   The setting removes the two Google domains from the block list of every website that has a
    Google Analytics :guilabel:`Measurement ID`. It only has a visible effect when the cookies bar is
    enabled with :guilabel:`Block tracking 3rd-party services`, which is the default. Websites
    without a :guilabel:`Measurement ID` keep the standard behavior.
@@ -100,14 +100,14 @@ Open your website in a private browsing window and open the developer tools of y
 (:kbd:`F12`), :guilabel:`Network` tab.
 
 #. Reload the page, without answering the cookies bar. A request to `googletagmanager.com/gtag/js`
-   must appear on this first page. Without the module, the script is rendered with the address
+   must appear on this first page. Without the setting, the script is rendered with the address
    `about:blank` and no request is made.
 #. Click :guilabel:`I agree` or :guilabel:`Only essentials` in the cookies bar. In the browser
    console, the `dataLayer` object receives a `consent` `update` entry (*granted* or *denied*) on
    the same page, without a reload.
 
 .. note::
-   The module has no effect on other trackers: the other third-party services of the block list
+   The setting has no effect on other trackers: the other third-party services of the block list
    (social networks, video platforms, Google Maps, etc.) are still blocked until the visitor
    accepts optional cookies.
 

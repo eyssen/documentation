@@ -33,16 +33,24 @@ The two apps
      - Meta Pixel, domain verification, Conversions API, product catalog, Lead Ads and Conversion
        Leads, Facebook and Instagram inbox and posts, and WhatsApp.
 
-Install an app from :menuselection:`Apps`. Installing one of them also installs the shared base. You
-can install only the Google app, only the Meta app, or both.
+To use them, go to :menuselection:`Website --> Configuration --> Settings`, enable the settings you need,
+and :guilabel:`Save`:
+
+- :guilabel:`Google Services` in the :guilabel:`SEO` section adds the Google app.
+- :guilabel:`Meta (Facebook and Instagram)` in the :guilabel:`Email & Marketing` section adds the Meta app.
+- :guilabel:`Tracking and Consent` in the :guilabel:`Email & Marketing` section adds the shared base
+  only. It is enabled together with either app.
+
+.. important::
+   Disabling :guilabel:`Tracking and Consent` also removes the Google and the Meta app.
 
 .. _tracking/overview/addons:
 
 Add-ons that install automatically
 ==================================
 
-The add-ons below are installed automatically as soon as everything they connect is installed. You
-do not need to install them yourself. Their names appear in the :menuselection:`Apps` list.
+The add-ons below are installed automatically as soon as everything they connect is in use. You do not
+need to enable them yourself. Their names appear in the :menuselection:`Apps` list.
 
 .. list-table::
    :header-rows: 1
@@ -52,7 +60,7 @@ do not need to install them yourself. Their names appear in the :menuselection:`
      - Installs automatically when…
      - What it adds
    * - *Website Tracking & Consent*
-     - the Google or the Meta app is installed
+     - :guilabel:`Tracking and Consent`, the Google app or the Meta app is enabled
      - The shared base: the cookie consent banner that replaces the cookies bar, the
        :guilabel:`Tracking` block of the Website settings, the :guilabel:`Tracking & Consent` menu
        (server events, consent log, cookies, connections), and the click identifiers stored on
@@ -70,7 +78,8 @@ do not need to install them yourself. Their names appear in the :menuselection:`
      - The :doc:`Report Store Sales </applications/sales/point_of_sale/store_sales_tracking>`
        setting.
    * - *eCommerce Product Feeds*
-     - Google for eCommerce or Meta Catalog for eCommerce is installed
+     - Google for eCommerce or Meta Catalog for eCommerce is installed (or :guilabel:`Product Feeds` is
+       enabled in the :guilabel:`Shop - Products` section of the Website settings)
      - The :doc:`product feeds </applications/websites/ecommerce/product_feeds>` and the :guilabel:`Marketing` tab of
        the products.
    * - *eCommerce Product Feeds - Stock*
@@ -91,15 +100,17 @@ do not need to install them yourself. Their names appear in the :menuselection:`
      - the Meta app and the CRM tracking are installed
      - :doc:`Lead Ads and Conversion Leads </applications/websites/meta/lead_ads>`.
 
-Two further modules are **not** installed automatically because they change how your company works
-every day. Install them from :menuselection:`Apps` if you need them:
+Two further features are **not** enabled automatically because they change how your company works
+every day. Once :guilabel:`Meta (Facebook and Instagram)` is enabled, their settings are displayed in the
+:guilabel:`Email & Marketing` section of the Website settings:
 
-- *Meta Social: Facebook & Instagram Inbox and Posts*: :doc:`Messenger and Instagram messages and
+- :guilabel:`Facebook and Instagram Messages and Posts`: :doc:`Messenger and Instagram messages and
   posts </applications/websites/meta/social>`.
-- *WhatsApp (Meta Cloud API)*: :doc:`WhatsApp messages and templates </applications/websites/meta/whatsapp>`.
+- :guilabel:`WhatsApp Messages`: :doc:`WhatsApp messages and templates
+  </applications/websites/meta/whatsapp>`.
 
 .. note::
-   The *Tracking Broker* is a different kind of module: it is installed only on the **central**
+   :guilabel:`Central Google and Meta Connection`, in the same section, is only for the **central**
    database of a company that offers the connection to Google and Meta as a service to several
    databases. See :doc:`/applications/general/tracking_broker`.
 
@@ -143,9 +154,10 @@ page before changing anything.
 Getting started
 ===============
 
-#. Enable :guilabel:`Cookie Consent` in :menuselection:`Website --> Configuration --> Settings`
-   and choose how the consent is collected, as described in :doc:`cookie_consent`.
-#. Install the Google app, the Meta app, or both.
+#. In :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Google Services`,
+   :guilabel:`Meta (Facebook and Instagram)`, or both, and :guilabel:`Save`.
+#. Enable :guilabel:`Cookie Consent` on the same page and choose how the consent is collected, as
+   described in :doc:`cookie_consent`.
 #. Enter the identifiers of your accounts (measurement ID, container ID, pixel ID…) in the settings
    of the app. These identifiers only make the browser tags work: no connection is needed.
 #. For the features that use the platform APIs (Merchant Center, offline conversions, Lead Ads,

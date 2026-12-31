@@ -27,6 +27,10 @@ differ in what Google shows and, above all, in what Google requires from you:
      - Acceptance as an Actions Center partner by Google, the feeds, the booking server, the
        real-time updates, and Google's review of the integration in a sandbox before production.
 
+To use them, go to :menuselection:`Point of Sale --> Configuration --> Settings`, enable
+:guilabel:`Table Booking from Google` in the :guilabel:`Restaurant Mode` section, and :guilabel:`Save`. The
+setting is displayed when :guilabel:`Table Booking on the Website` is enabled.
+
 .. important::
    - Google decides who may use the Actions Center integrations. eYssen provides the feeds, the
      booking server and the real-time updates, but you (or your service provider) must apply to

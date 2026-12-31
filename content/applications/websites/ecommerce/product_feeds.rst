@@ -11,10 +11,11 @@ at a secret address. You can create as many feeds as you need: one per website, 
 pricelist, or sales channel.
 
 .. note::
-   The product feeds are installed automatically with the :doc:`Google
-   </applications/websites/google/merchant_center>` or :doc:`Meta
-   </applications/websites/meta/catalog>` integration of the eCommerce. If the *Stock* management of
-   the eCommerce is installed, the stock quantities are added to the feeds as well.
+   To use the product feeds, go to :menuselection:`Website --> Configuration --> Settings`, enable
+   :guilabel:`Product Feeds` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`. They are
+   enabled automatically with the :doc:`Google </applications/websites/google/merchant_center>` or
+   :doc:`Meta </applications/websites/meta/catalog>` integration of the eCommerce. When the Inventory app
+   is in use, the stock quantities are added to the feeds as well.
 
 Create a feed
 =============
@@ -248,7 +249,7 @@ orders for it with :guilabel:`Continue Selling`.
 Reference data
 ==============
 
-The following lists are in :menuselection:`Website --> eCommerce --> Configuration`:
+The following lists are in :menuselection:`Website --> Configuration --> eCommerce`:
 
 - :guilabel:`Brands`: the brands that you select on the products.
 - :guilabel:`Google Product Categories`: the Google taxonomy. Click :guilabel:`Import` to download it

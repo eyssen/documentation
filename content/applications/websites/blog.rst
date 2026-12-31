@@ -219,8 +219,9 @@ same way as for a mailing. The list of blog posts has the optional columns :guil
 SEO of tag pages
 ================
 
-The *Blog Sitemap SEO* module (`website_blog_sitemap_seo`) improves how search engines see the tag
-pages of your blogs:
+To improve how search engines see the tag pages of your blogs, go to :menuselection:`Website -->
+Configuration --> Settings`, enable :guilabel:`Blog Tags in the Sitemap` in the :guilabel:`Blog` section,
+and :guilabel:`Save`. This changes the following:
 
 - **Sitemap**: the tag pages are added to :ref:`/sitemap.xml <website/seo/sitemap>`, for the tags
   that have a :guilabel:`Meta Title` set and are used on published posts. The `/feed` addresses and
@@ -243,7 +244,9 @@ SEO of the blog index
 =====================
 
 The page that lists all blogs (`/blog`) can have its own title and description for search engines
-and social networks, separately for each website and language. Open the website form
+and social networks, separately for each website and language. Go to :menuselection:`Website -->
+Configuration --> Settings`, enable :guilabel:`Meta Data of the Blog Page` in the :guilabel:`Blog` section,
+and :guilabel:`Save`. Then open the website form
 (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode
 </applications/general/developer_mode>`), select the website, and fill in the :guilabel:`Blog Index
 SEO` tab:
@@ -264,10 +267,11 @@ Contents landing page
 =====================
 
 By default, a blog's landing page lists the posts in reverse chronological order, which suits news
-but not reference content such as a handbook or a knowledge base. The *Blog Contents Landing* module
-(`website_blog_contents`) replaces that list with a generated table of contents.
+but not reference content such as a handbook or a knowledge base. That list can be replaced with a
+generated table of contents.
 
-Enable it per blog under :menuselection:`Website --> Configuration --> Blog --> Blogs`, with the
+Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Table of Contents of a
+Blog` in the :guilabel:`Blog` section, and :guilabel:`Save`. Then enable it per blog under :menuselection:`Website --> Configuration --> Blog --> Blogs`, with the
 :guilabel:`Contents Landing` option. The blog
 header designed in the website editor stays above the generated tree. The other options are:
 

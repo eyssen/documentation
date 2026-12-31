@@ -8,8 +8,11 @@ stay in one place — eYssen — while the storefront runs elsewhere.
 
 Two connectors are available:
 
-- :ref:`Shopify <ecommerce/connectors/shopify>` (`shopify`)
-- :ref:`Unas <ecommerce/connectors/unas>` (`unas`)
+- :ref:`Shopify <ecommerce/connectors/shopify>`
+- :ref:`Unas <ecommerce/connectors/unas>`
+
+To use a connector, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`Shopify` or :guilabel:`UNAS` in the :guilabel:`Connectors` section, and :guilabel:`Save`.
 
 .. note::
    Both connectors run their synchronization in the background. If a synchronization seems stuck,
@@ -20,8 +23,7 @@ Two connectors are available:
 Shopify
 =======
 
-The *eYssen Shopify Connector* module (`shopify`) synchronizes products, stock, orders and
-fulfillments with a Shopify shop:
+The connector synchronizes products, stock, orders and fulfillments with a Shopify shop:
 
 - **Products**: eYssen → Shopify;
 - **Stock**: eYssen → Shopify;
@@ -109,13 +111,13 @@ arrive through webhooks without any action.
 Unas
 ====
 
-The *eYssen Unas Connector* module (`unas`) synchronizes an Unas webshop with eYssen: products,
-customers and orders, together with the shipping and payment method mapping.
+The connector synchronizes an Unas webshop with eYssen: products, customers and orders, together with
+the shipping and payment method mapping.
 
 Configuration
 -------------
 
-Go to :menuselection:`Settings --> General Settings`, in the :guilabel:`Unas` section:
+Go to :menuselection:`Settings --> Unas Connector`, in the :guilabel:`Unas API Settings` section:
 
 - :guilabel:`Unas Enable`: activates the integration for the current company;
 - :guilabel:`Unas API Key`: the API key of the Unas shop.
@@ -124,8 +126,8 @@ The access token and its expiry are obtained and refreshed automatically from th
 last synchronization dates of the products, the partners and the orders are stored on the company.
 
 .. screenshot:: ecommerce-connectors-unas-settings
-   :menu: Settings ‣ General Settings
-   :shows: The Unas section of the general settings with Unas Enable checked and the API key filled in.
+   :menu: Settings ‣ Unas Connector
+   :shows: The Unas API Settings section of the Unas Connector settings with Unas Enable checked and the API key filled in.
    :highlight: The Unas Enable checkbox and the API key field (red frame).
    :data: Use a throw-away API key.
    :module: unas

@@ -8,9 +8,11 @@ quotations, sales orders, invoices, and CRM leads, receive the answers in **Disc
 the delivery of each message (sent, delivered, read, failed).
 
 .. important::
-   This feature is not installed automatically. Install *WhatsApp (Meta Cloud API)* from
-   :menuselection:`Apps`. It needs a WhatsApp Business Account at Meta, a phone number registered in
-   it, and the :ref:`Meta webhooks <meta/webhooks>`.
+   To use this feature, go to :menuselection:`Website --> Configuration --> Settings`, enable
+   :guilabel:`WhatsApp Messages` in the :guilabel:`Email & Marketing` section, and :guilabel:`Save`. The
+   setting is displayed when :guilabel:`Meta (Facebook and Instagram)` is enabled. The feature needs a
+   WhatsApp Business Account at Meta, a phone number registered in it, and the :ref:`Meta webhooks
+   <meta/webhooks>`.
 
 Connect a WhatsApp Business Account
 ===================================

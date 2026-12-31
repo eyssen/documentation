@@ -177,9 +177,10 @@ To finalize changes, click on :guilabel:`Save`.
 Automatic category mega menus
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Keeping a mega menu in sync with a large eCommerce category tree by hand is tedious. The *Auto
-Category Mega Menu* module (`website_sale_megamenu_category`) generates the content of a mega menu
-from the :doc:`eCommerce categories <../../ecommerce/products/catalog>`.
+Keeping a mega menu in sync with a large eCommerce category tree by hand is tedious. The content of a
+mega menu can be generated from the :doc:`eCommerce categories <../../ecommerce/products/catalog>`. To
+use the feature, go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Mega Menu
+of the Shop Categories` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`.
 
 On a mega menu item in the :guilabel:`Menu Editor`, enable :guilabel:`Auto-generate mega menu` and
 set:
@@ -211,12 +212,12 @@ while the latter is enabled, a scheduled job hides categories that currently hav
 product and shows them again when they do, so that the menu never leads to an empty page. Turn the
 option off on a category to set its visibility by hand.
 
-The layouts themselves are managed under :menuselection:`Website --> Configuration --> Mega Menu
-Templates`, where each template holds its own :guilabel:`XML`, :guilabel:`CSS` and :guilabel:`JS`,
-together with a revision :guilabel:`History` that can be compared and restored.
+The layouts themselves are managed under :menuselection:`Website --> Mega Menu Templates`, where
+each template holds its own :guilabel:`XML`, :guilabel:`CSS` and :guilabel:`JS`, together with a
+revision :guilabel:`History` that can be compared and restored.
 
 .. screenshot:: website-header-footer-mega-menu-templates
-   :menu: Website ‣ Configuration ‣ Mega Menu Templates ‣ (template)
+   :menu: Website ‣ Mega Menu Templates ‣ (template)
    :shows: A mega menu template with its XML, CSS and JS tabs and the History section listing previous revisions with the Compare and Restore buttons.
    :highlight: The History section (red frame).
    :data: Template "Columns" with three revisions.
@@ -224,9 +225,9 @@ together with a revision :guilabel:`History` that can be compared and restored.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   The generated menus are listed under :menuselection:`Website --> Configuration --> Auto Mega
-   Menus`, which gives an overview of every automatically managed mega menu and of the ones whose
-   content no longer matches the category tree.
+   The generated menus are listed under :menuselection:`Website --> Auto Mega Menus`, which gives an
+   overview of every automatically managed mega menu and of the ones whose content no longer matches
+   the category tree.
 
 Hide a dynamic menu item for non-logged in users
 ------------------------------------------------

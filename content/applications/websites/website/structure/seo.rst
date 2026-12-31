@@ -230,7 +230,7 @@ Every sitemap entry has three attributes that are computed automatically:
 - `<lastmod>`: last modification date of the resource, computed automatically based on the related
   object. For a page related to a product, this could be the last modification date of the product
   or the page.
-- `<priority>`: modules may implement their priority algorithm based on their content (for example,
+- `<priority>`: apps may implement their priority algorithm based on their content (for example,
   a forum might assign a priority based on the number of votes on a specific post). The priority of
   a static page is defined by its priority field, which is normalized (16 is the default).
 
@@ -246,13 +246,27 @@ Every sitemap entry has three attributes that are computed automatically:
         :module: website
         :notes: English UI, light theme, 1440px width.
 
+.. _website/seo/multilingual-sitemap:
+
+Multilingual sitemap
+--------------------
+
+By default, the sitemap lists the pages in the default language of the website. To list every language,
+go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Multilingual Sitemap` in
+the :guilabel:`SEO` section, and :guilabel:`Save`. The sitemap then contains the address of each page in
+every language of the website, together with links to its other language versions (`hreflang` and
+`x-default`). Addresses that redirect to another page are left out. The setting applies to the selected
+website, and the cached sitemap is renewed when it is changed.
+
 .. _website/seo/shop-sitemap:
 
 Shop pages in the sitemap
 -------------------------
 
 If you keep the shop out of search results (for example with a `noindex` tag), you can also leave it
-out of the sitemap. Open the website form (:menuselection:`Website --> Configuration --> Websites`,
+out of the sitemap. Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Shop
+outside the Sitemap` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`. Then open the website
+form (:menuselection:`Website --> Configuration --> Websites`,
 in :doc:`developer mode </applications/general/developer_mode>`), select the website, and enable
 :guilabel:`Exclude Shop from Sitemap` (next to :guilabel:`Domain`). The `/shop` page and the shop
 category pages (`/shop/category/...`) are then no longer listed in `/sitemap.xml`. The product pages
@@ -326,7 +340,9 @@ Structured data of the website (JSON-LD)
 ----------------------------------------
 
 Besides microdata, every page of your website can carry structured data in the JSON-LD format that
-describes your organization. It is set on the website form (:menuselection:`Website --> Configuration
+describes your organization. Go to :menuselection:`Website --> Configuration --> Settings`, enable
+:guilabel:`Structured Data (Schema.org)` in the :guilabel:`Blog` section, and :guilabel:`Save`. The data
+are set on the website form (:menuselection:`Website --> Configuration
 --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), on the :guilabel:`Structured
 Data` tab.
 
@@ -370,8 +386,9 @@ see is published.
 llms.txt
 --------
 
-The `llms.txt` file is a text file in Markdown for AI assistants and search tools. On the website
-form, the :guilabel:`llms.txt` tab holds two texts that your website serves exactly as you write
+The `llms.txt` file is a text file in Markdown for AI assistants and search tools. To write one, go to
+:menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`llms.txt` in the :guilabel:`SEO`
+section, and :guilabel:`Save`. On the website form, the :guilabel:`llms.txt` tab holds two texts that your website serves exactly as you write
 them, for all languages in one file:
 
 - :guilabel:`llms.txt`: served at `/llms.txt`.
@@ -400,16 +417,13 @@ one for the URL it requested:
 - The `noindex` robots tag that depends on the requested domain (added when the request does not
   come from the website's indexable domain) is only rendered for that domain.
 
-.. note::
-   In earlier versions, the first variant rendered after a restart was kept in a cache and served
-   to every visitor. This is no longer the case.
 
 .. _website/seo/blog-tags:
 
 Blog tags
 ~~~~~~~~~
 
-With the *Blog Sitemap SEO* module (`website_blog_sitemap_seo`), the tag pages of the blog
+With :guilabel:`Blog Tags in the Sitemap` enabled in the Website settings, the tag pages of the blog
 (`/blog/<blog>/tag/<tag>`) also get the slug of the tag translated into each language in the `hreflang`
 and canonical URLs. For example, the Hungarian version of a tag page links to the English page with
 the English tag slug, and the English page links back to the Hungarian tag slug. See :ref:`Blog SEO

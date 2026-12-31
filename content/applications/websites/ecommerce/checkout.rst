@@ -257,16 +257,15 @@ You can require customers to agree to your :doc:`terms and conditions
 Private person or company
 -------------------------
 
-The *Website Sale Partner Type* module (`website_sale_partner_type`) adds a :guilabel:`Private
-Person` / :guilabel:`Company` choice at the top of the address step for visitors who are not logged
-in. The choice sets the contact's :guilabel:`Company Type`, and the address form adapts to it: the
+Visitors who are not logged in can choose between :guilabel:`Private Person` and :guilabel:`Company`
+at the top of the address step. To offer the choice, go to :menuselection:`Website --> Configuration
+--> Settings` and, in the :guilabel:`Shop - Checkout Process` section, enable
+:guilabel:`Private Person or Company`, which is visible when :ref:`Company Checkout
+<ecommerce/checkout/company>` is enabled. The choice sets the contact's :guilabel:`Company Type`, and the address form adapts to it: the
 company name and tax ID fields are only required for companies.
 
-A Hungarian tax number rule is available for the checkout when the Hungarian localization is
-installed together with the add-on for the Hungarian tax number of the webshop. The add-on is
-installed automatically when the eCommerce and the Hungarian localization are installed. On an
-older database where both were installed earlier, the add-on may be missing: install the
-*Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects
+With the Hungarian localization, a Hungarian tax number rule applies to the checkout. It applies when
+the website belongs to a Hungarian company, the customer selects
 :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address.
 The international VAT number field is then replaced by a field for the domestic tax number, which is
 required. On the website of a Hungarian company, both fields have the label :guilabel:`Company tax
@@ -299,30 +298,28 @@ contact.
    :module: website_sale_partner_type
    :notes: English UI, light theme, 1440px width, crop to the top of the address form.
 
-When the visitor fills in a company name, the *Website Sale Company* module
-(`website_sale_company`) automatically creates the company contact and links the ordering person to
-it as a child contact, so that the order is placed on behalf of the company. It is installed
-automatically with the eCommerce; on an older database where the eCommerce was installed earlier,
-the module may be missing: install the *Website Sale Company* app from the :guilabel:`Apps` menu.
+.. _ecommerce/checkout/company:
 
-.. _ecommerce/checkout/order-signature:
+Company contacts
+----------------
 
-Signing the order
------------------
+When the visitor fills in a company name, the company contact is created automatically and the
+ordering person is linked to it as a child contact, so that the order is placed on behalf of the
+company. This is enabled by default with the eCommerce. To switch it off, disable :guilabel:`Company
+Checkout` in the :guilabel:`Shop - Checkout Process` section of the Website settings.
 
-The *Website Sale Order Sign* module (`website_sale_order_sign`) requires customers to accept and
-sign the order before they can pay. At the :guilabel:`Payment` step, an :guilabel:`Accept & Sign`
-button is displayed instead of the payment button; clicking it opens a dialog with the order summary
-and the signature field. Once the order is signed, the payment button appears and the signature and
-signing date are stored on the sales order.
+.. _ecommerce/checkout/hints:
 
-.. screenshot:: ecommerce-checkout-accept-and-sign
-   :menu: (website) ‣ Checkout ‣ Payment
-   :shows: The payment step of the checkout with the Accept & Sign button in place of the payment button, and the signature dialog opened over it.
-   :highlight: The Accept & Sign button and the signature field (red frame).
-   :data: One cart of about EUR 150.
-   :module: website_sale_order_sign
-   :notes: English UI, light theme, 1440px width.
+Hints and layout
+----------------
+
+Two settings in the :guilabel:`Shop - Checkout Process` section of the Website settings help customers
+through the checkout. Both apply to the selected website:
+
+- :guilabel:`Checkout Hints`: while the button that continues the checkout is disabled, a message says
+  what is missing, such as a delivery method, a pickup location, or the billing address.
+- :guilabel:`Line Below the Delivery Costs`: a line separates the delivery costs from the total of the
+  products in the order summary.
 
 .. _ecommerce/checkout/order_confirmation:
 
@@ -337,12 +334,13 @@ summary of the customer's purchase details.
 Árukereső Trusted Shop
 ~~~~~~~~~~~~~~~~~~~~~~
 
-The *Árukereső Trusted Shop* module (`website_sale_arukereso_trusted`) sends confirmed webshop
-orders to the Árukereső Trusted Shop program from the order confirmation page.
+Confirmed webshop orders can be sent to the Árukereső Trusted Shop program from the order confirmation
+page.
 
-To configure it, go to :menuselection:`Website --> Configuration --> Settings`, scroll to the
-:guilabel:`Árukereső` section, and enter the :guilabel:`WebAPI Key` under
-:guilabel:`Trusted Shop`. Leave the key empty to disable the integration.
+#. Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Árukereső Trusted
+   Shop` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`.
+#. Scroll to the :guilabel:`Árukereső` section and enter the :guilabel:`WebAPI Key` under
+   :guilabel:`Trusted Shop`. Without a key, nothing is sent.
 
 When the key is set and the customer has finished checkout (payment transaction pending,
 authorized, or done, or the sales order confirmed; cancelled or failed checkouts are skipped),

@@ -42,7 +42,8 @@ social media buttons, etc., into pre-existing category blocks.
    (e.g., eCommerce for the :guilabel:`Products` block).
 
 .. tip::
-   With the **eYssen Catalog** app installed, the :guilabel:`Insert a block` popup has an
+   With :guilabel:`eYssen Catalog` enabled in the :guilabel:`Website Builder` section of the Website
+   settings, the :guilabel:`Insert a block` popup has an
    :guilabel:`eYssen Catalog` tab with more blocks, popups and complete landing pages. See
    :doc:`catalog`.
 
@@ -195,8 +196,8 @@ click :guilabel:`Edit`. Replace the placeholder code with your custom embed code
    :notes: English UI, light theme, 1440px width.
 
 .. tip::
-   With the *Website Code Editor — Insert Media* module (`website_code_editor_media`) installed, a
-   :guilabel:`Media` button is available in the code editor of the :guilabel:`Embed Code` block —
+   With :guilabel:`Media in the Code Editor` enabled in the :guilabel:`Website Builder` section of the
+   Website settings, a :guilabel:`Media` button is available in the code editor of the :guilabel:`Embed Code` block —
    and in the website's HTML/CSS/JS resource editor. It opens the usual media dialog and inserts the
    URL of the selected image or document at the cursor, so that an image from the media library can
    be referenced in hand-written code without looking up its address.

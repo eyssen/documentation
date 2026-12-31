@@ -18,9 +18,8 @@ To set up payment providers on the eCommerce app, go to :menuselection:`Website 
 available on your shop, and configure them according to your needs.
 
 Alternatively, you can access **payment providers** via :menuselection:`Website --> Configuration
---> Settings`. In the :guilabel:`Shop - Payment` section, you can :guilabel:`Configure SEPA Direct
-Debit` if you wish to use it, as well as :guilabel:`View other providers`. If you use the
-:guilabel:`Authorize.net` payment provider, the
+--> Settings`. In the :guilabel:`Shop - Payment` section, you can :guilabel:`View other
+providers`. If you use the :guilabel:`Authorize.net` payment provider, the
 :ref:`Payment Capture Method <payment_providers/manual_capture>` can be configured in that same menu.
 
 If you are using :doc:`/applications/finance/payment_providers/paypal`, you can also enable and
@@ -44,7 +43,7 @@ eWallets and gift cards
 =======================
 
 When checking out, customers can pay with an eWallet or gift cards. To enable these, go to
-:menuselection:`Website --> Configuration --> Settings`, and in the :guilabel:`Shop-Products`
+:menuselection:`Website --> Configuration --> Settings`, and in the :guilabel:`Shop - Products`
 section, enable :menuselection:`Discounts, Loyalty & Gift Card`.
 
 Once enabled, customers can enter their gift card **code** or pay with their eWallet at the checkout
@@ -66,9 +65,10 @@ step.
 Payment fees
 ============
 
-The *eCommerce: charge payment fee* module (`website_sale_charge_payment_fee`) makes it possible to
-charge the customer a handling fee depending on the payment provider they choose (e.g., a
-cash-on-delivery surcharge).
+You can charge the customer a handling fee depending on the payment provider they choose (e.g., a
+cash-on-delivery surcharge). To use the feature, go to :menuselection:`Website --> Configuration -->
+Settings`, enable :guilabel:`Payment Fee` in the :guilabel:`Shop - Checkout Process` section, and
+:guilabel:`Save`.
 
 To configure a fee, go to :menuselection:`Website --> Configuration --> Payment Providers`, open a
 provider, and use the :guilabel:`Charge payment fee` tab:
@@ -106,8 +106,9 @@ total the customer pays always matches the order.
 Payment terms per payment provider
 ==================================
 
-The *Website Sale Payment Term* module (`website_sale_payment_term`) links each payment provider to
-a payment term. When a payment transaction is created for a sales order — at website checkout or
+Each payment provider can be linked to a payment term. To use the feature, go to
+:menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Payment Terms by Payment
+Provider` in the :guilabel:`Shop - Checkout Process` section, and :guilabel:`Save`. When a payment transaction is created for a sales order — at website checkout or
 from the customer portal — the order's :guilabel:`Payment Terms` are set from the selected provider,
 and the invoice created from the order inherits the term through the standard flow.
 
@@ -133,9 +134,10 @@ Providers` section lists the providers using it.
 Payments on the sales order
 ===========================
 
-The *Manage Website Sale Payment* module (`eyssen_website_sale_payment`) adds two read-only fields
-below :guilabel:`Payment Terms` on the sales order, so that the payments received for a webshop
-order are visible without opening the accounting entries:
+The payments received for a webshop order can be shown on the sales order, without opening the
+accounting entries. Go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`Payments` in the :guilabel:`Order Details` section, and :guilabel:`Save`. Two read-only
+fields then appear below :guilabel:`Payment Terms`:
 
 - :guilabel:`Payment Transactions`: the payments linked to the order, as tags.
 - :guilabel:`Payment Transaction Methods`: the payment methods used, as text.

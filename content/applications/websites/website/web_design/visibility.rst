@@ -73,9 +73,9 @@ To access the country, website language, UTM parameters, and login state conditi
   - :guilabel:`UTM Campaign`: the selected campaign.
   - :guilabel:`UTM Medium`: the selected medium of any campaign.
   - :guilabel:`UTM Source`: the selected source of any campaign.
-  - :guilabel:`Users`: select whether the visitor should be :guilabel:`Logged In` or
-    :guilabel:`Logged Out` to view the block. By default, the option is set to :guilabel:`Visible
-    for Everyone`.
+  - :guilabel:`Users`: select whether the visitor should be logged in
+    (:guilabel:`Visible for Logged In`) or logged out (:guilabel:`Visible for Logged Out`) to view
+    the block. By default, the option is set to :guilabel:`Visible for Everyone`.
 
 - For one or more of the first five options, choose if the block should be :guilabel:`Visible for`
   or :guilabel:`Hidden for`, then click :guilabel:`Choose a record...` and select it.

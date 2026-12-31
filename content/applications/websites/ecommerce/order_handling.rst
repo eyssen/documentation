@@ -54,16 +54,13 @@ order goes through a different status:
 Manual confirmation of paid orders
 ----------------------------------
 
-By default, a webshop order is confirmed automatically as soon as the online payment succeeds. The
-*Disable auto confirm for payed orders* module (`eyssen_website_sale_disable_auto_confirm`) keeps
-paid webshop orders in the **Quotation sent** status instead, so that a salesperson reviews them —
-stock, delivery date, customer data — before the order is confirmed and the delivery order is
-created.
+By default, a webshop order is confirmed automatically as soon as the online payment succeeds. To
+review the orders first — stock, delivery date, customer data — go to :menuselection:`Website -->
+Configuration --> Settings`, enable :guilabel:`Check Paid Orders` in the :guilabel:`Shop - Checkout
+Process` section, and :guilabel:`Save`. The setting applies to all websites.
 
-.. warning::
-   While this module is installed, webshop orders cannot be confirmed with the
-   :guilabel:`Confirm` button either: the button only moves the order to **Quotation sent**. See
-   the open questions in the project notes.
+Paid and accepted webshop orders then stay in the **Quotation sent** status until a salesperson opens
+the order and clicks :guilabel:`Confirm`. Only then is the delivery order created.
 
 Abandoned cart
 --------------
@@ -119,21 +116,24 @@ payment provider needs to be enabled first.
 Return requests from the portal
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The *RMA - Website Portal* module (`eyssen_rma_website_sale`) lets customers request a return
-themselves from their customer portal, without contacting the sales team.
+Customers can request a return themselves from their customer portal, without contacting the sales
+team. To allow it, go to :menuselection:`Website --> Configuration --> Settings`, enable
+:guilabel:`Returns on the Portal` in the :guilabel:`Shop - Checkout Process` section, and
+:guilabel:`Save`. This also enables the Inventory app and the returns and complaints (RMA) of the Sales
+app.
 
-On a confirmed order in :menuselection:`My Account --> Orders`, a :guilabel:`Request RMA` button
+On a confirmed order in :menuselection:`My Account --> Orders`, a :guilabel:`Request Return` button
 opens the return request form, which lists the order lines that can still be returned. For each
 line, the customer selects the quantity, picks a :guilabel:`Reason` from the reasons published for
 the portal, and — for tracked products — selects the serial or lot numbers actually delivered to
 them. Only the delivered quantity that has not been returned or requested yet can be selected.
 
 .. screenshot:: ecommerce-order-handling-portal-request-rma
-   :menu: (website) ‣ My Account ‣ Orders ‣ (order) ‣ Request RMA
+   :menu: (website) ‣ My Account ‣ Orders ‣ (order) ‣ Request Return
    :shows: The portal return request form with the returnable order lines, the quantity selectors, the Reason drop-down menus and the serial/lot selection on a tracked line.
    :highlight: The Reason column and the quantity selectors (red frame).
    :data: One confirmed order with three delivered lines, one of them serial-tracked.
-   :module: eyssen_rma_website_sale
+   :module: website_sale_customer_rma
    :notes: English UI, light theme, 1440px width.
 
 Once submitted, the request creates an RMA in the back end, where the sales team processes it. The
@@ -146,7 +146,7 @@ return requests together with the :doc:`withdrawal declarations
    :shows: The portal list of return requests with their reference, date, status and the related order.
    :highlight: The status column (red frame).
    :data: Two return requests in different statuses.
-   :module: eyssen_rma_website_sale
+   :module: website_sale_customer_rma
    :notes: English UI, light theme, 1440px width.
 
 .. note::
@@ -176,16 +176,16 @@ To automate invoicing, go to :menuselection:`Website --> Configuration --> Setti
 Invoicing journal per website
 -----------------------------
 
-With several webshops in the same database, each website can invoice in its own sales journal. The
-*Website Sale Invoicing Journal* module (`eyssen_website_sale_journal`) adds an
-:guilabel:`Invoicing Journal` field to the website configuration
-(:menuselection:`Website --> Configuration --> Settings`). Orders placed on that website get the
-journal filled in automatically, and their invoices inherit it through the standard flow.
+With several webshops in the same database, each website can invoice in its own sales journal. Go to
+:menuselection:`Website --> Configuration --> Settings`, select the website, and set the
+:guilabel:`Invoicing Journal` in the :guilabel:`Shop - Checkout Process` section, below the
+:guilabel:`Salesperson`. Orders placed on that website get the journal filled in automatically, and
+their invoices use it.
 
 .. screenshot:: ecommerce-order-handling-website-invoicing-journal
    :menu: Website ‣ Configuration ‣ Settings
    :shows: The Website settings page with the Invoicing Journal field of the website set to a sales journal.
    :highlight: The Invoicing Journal field (red frame).
    :data: Website "My Website" with the journal "Webshop sales".
-   :module: eyssen_website_sale_journal
-   :notes: English UI, light theme, 1440px width, crop to the Invoicing section.
+   :module: website_sale
+   :notes: English UI, light theme, 1440px width, crop to the Shop - Checkout Process section.

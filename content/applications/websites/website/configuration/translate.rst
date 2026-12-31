@@ -20,9 +20,9 @@ Configuration --> Settings` and click :icon:`fa-arrow-right` :guilabel:`Install 
 want from the dropdown menu, tick the required :guilabel:`Websites to translate`, and
 click :guilabel:`Add`.
 
-To edit your website's languages, go to :menuselection:`Website -–> Configuration -–> Settings` and
+To edit your website's languages, go to :menuselection:`Website --> Configuration --> Settings` and
 add/remove the required languages in/from the :guilabel:`Languages` field in the
-:guilabel:`Website info` section.
+:guilabel:`Website Info` section.
 
 .. tip::
    Alternatively, once the languages have been installed, you can add them from the :ref:`language
@@ -35,19 +35,29 @@ Default language
 ----------------
 
 When multiple languages are available on your website, you can set a default language to be used if
-the visitor’s browser language is not available. To do so, go to :menuselection:`Website –->
-Configuration -–> Settings`, and select a language in the :guilabel:`Default` field.
+the visitor’s browser language is not available. To do so, go to :menuselection:`Website -->
+Configuration --> Settings`, and select a language in the :guilabel:`Default` field.
 
 .. note::
    This field is only visible if multiple languages have been installed and added to your website.
+
+.. _translate/language-order:
+
+Order of the languages
+----------------------
+
+With at least two languages on the website, the :guilabel:`Website Info` section of the Website settings
+also has a :guilabel:`Language Order` list. Drag the languages by the handle to change their order, then
+click :guilabel:`Save`. The language selector and the :ref:`region selector
+<website/translate/region-selector>` list the languages in this order.
 
 .. _translate/blog-tags:
 
 Blog tag URLs
 -------------
 
-With the *Blog Sitemap SEO* module (`website_blog_sitemap_seo`), the address of a blog tag page
-contains the name of the tag **in the language of the page** (e.g., `/blog/news-1/tag/release-3`
+With :guilabel:`Blog Tags in the Sitemap` enabled in the :guilabel:`Blog` section of the Website settings,
+the address of a blog tag page contains the name of the tag **in the language of the page** (e.g., `/blog/news-1/tag/release-3`
 and `/hu/blog/news-1/tag/kiadas-3`). The `hreflang` tags of a tag page therefore list the tag address
 of each language, not the one of the current language. See :ref:`Blog SEO <blog/seo>`.
 
@@ -141,8 +151,9 @@ Language-specific images
 ------------------------
 
 Images that contain text — banners, product sheets, infographics — usually need a different file per
-language. The *Website Image Translation* module (`website_image_translation`) makes it possible to
-attach a language variant to an image without touching the page itself: the page keeps pointing at
+language. To use them, go to :menuselection:`Website --> Configuration --> Settings`, enable
+:guilabel:`Images per Language` in the :guilabel:`Website Builder` section, and :guilabel:`Save`. You can
+then attach a language variant to an image without touching the page itself: the page keeps pointing at
 the original image, and the visitor is served the variant matching their language, falling back to
 the original when no variant exists.
 
@@ -172,13 +183,14 @@ Region selector
 ---------------
 
 On a webshop serving several countries, the language is only part of the choice: the country also
-determines the prices, the currency and the taxes applied. The *Website Region Selector* module
-(`website_region_selector`) replaces the plain language menu with a modal in which anonymous
-visitors choose their :guilabel:`Language`, :guilabel:`Country` and :guilabel:`Currency`
+determines the prices, the currency and the taxes applied. The region selector replaces the plain language
+menu with a modal in which anonymous visitors choose their :guilabel:`Language`, :guilabel:`Country` and :guilabel:`Currency`
 (pricelist) in one step. The selected country also drives the fiscal position used for the cart, so
 the prices shown include the right VAT.
 
-Enable it per website in :menuselection:`Website --> Configuration --> Settings`:
+To use it, go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Region
+Selector` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`. Then set it per website in the
+:guilabel:`Website Info` section:
 
 - :guilabel:`Region Selector`: shows the selector on this website. Turn it off on websites that
   should not offer it, such as a B2B portal.
@@ -195,7 +207,7 @@ Enable it per website in :menuselection:`Website --> Configuration --> Settings`
    :notes: English UI, light theme, 1440px width, crop to the Website Info block.
 
 Which countries are offered, and with which pricelists, is configured on the countries themselves
-(:menuselection:`Settings --> Technical --> Countries`):
+(:menuselection:`Contacts --> Configuration --> Countries`):
 
 - :guilabel:`Available on the Website`: makes the country selectable in the region selector;
 - :guilabel:`Website Pricelists`: the pricelists offered for this country. The first one, by
@@ -206,7 +218,7 @@ Which countries are offered, and with which pricelists, is configured on the cou
   itself if it must remain allowed.
 
 .. screenshot:: website-translate-region-selector-country
-   :menu: Settings ‣ Technical ‣ Countries ‣ (country)
+   :menu: Contacts ‣ Configuration ‣ Countries ‣ (country)
    :shows: A country form with "Available on the Website" enabled, two website pricelists selected and the Delivery Countries field filled in.
    :highlight: The "Available on the Website" checkbox, the Website Pricelists and the Delivery Countries fields (red frame).
    :data: Country Hungary with the pricelists "Public (HUF)" and "Wholesale (EUR)" and the delivery countries Hungary and Slovakia.
@@ -248,6 +260,5 @@ for the next orders of the same session.
      of the contact is also filled in when it is empty. A pricelist that is already set on the
      contact is never replaced, and nothing is saved when the region or its pricelist is no longer
      available on the website. Internal users are not concerned.
-   - With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module
-     (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in
-     that theme's header.
+   - Until a visitor has chosen a region, the language of the browser is proposed if the website has it,
+     otherwise the first language of the :ref:`language order <translate/language-order>`.

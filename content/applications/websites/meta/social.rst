@@ -8,9 +8,11 @@ customers who write on Messenger or Instagram without leaving eYssen, and plans 
 accounts in one place.
 
 .. important::
-   This feature is not installed automatically. Install *Meta Social: Facebook & Instagram Inbox
-   and Posts* from :menuselection:`Apps`. It needs the :doc:`Meta connection <connection>` and the
-   :ref:`Meta webhooks <meta/webhooks>`, with the app secret.
+   To use this feature, go to :menuselection:`Website --> Configuration --> Settings`, enable
+   :guilabel:`Facebook and Instagram Messages and Posts` in the :guilabel:`Email & Marketing` section, and
+   :guilabel:`Save`. The setting is displayed when :guilabel:`Meta (Facebook and Instagram)` is enabled. The
+   feature needs the :doc:`Meta connection <connection>` and the :ref:`Meta webhooks <meta/webhooks>`,
+   with the app secret.
 
 Load the accounts
 =================

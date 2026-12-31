@@ -11,7 +11,7 @@ Go to :menuselection:`Google --> Configuration --> Settings`. Select the website
 :guilabel:`Settings of Website` field first if you have several websites.
 
 .. note::
-   When the Google app is installed, the :guilabel:`Google Analytics` setting of the Website settings
+   When :guilabel:`Google Services` is enabled, the :guilabel:`Google Analytics` setting of the Website settings
    only contains a :guilabel:`Google Settings` button that opens this page. The :guilabel:`Measurement
    ID` that you entered there is kept.
 

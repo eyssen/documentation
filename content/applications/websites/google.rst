@@ -6,8 +6,10 @@ Google
 ======
 
 The **Google** app connects your website to Google Analytics 4, Google Tag Manager, Google Ads,
-Search Console, Business Profile, and Merchant Center. All its settings are in one place:
-:menuselection:`Google --> Configuration --> Settings`.
+Search Console, Business Profile, and Merchant Center. To add it, go to :menuselection:`Website -->
+Configuration --> Settings`, enable :guilabel:`Google Services` in the :guilabel:`SEO` section, and
+:guilabel:`Save`. All its settings are then in one place: :menuselection:`Google --> Configuration -->
+Settings`.
 
 .. cards::
 

@@ -7,6 +7,10 @@ restaurant gets its own public booking page, which can be published on your webs
 page with the :guilabel:`Table Booking` building block, embedded in another website with a short
 piece of code, and linked from Google.
 
+To take bookings online, go to :menuselection:`Point of Sale --> Configuration --> Settings`, enable
+:guilabel:`Table Booking on the Website` in the :guilabel:`Restaurant Mode` section, and
+:guilabel:`Save`. The setting is displayed when :guilabel:`Table Booking` is enabled.
+
 This page describes the guest-facing side. The restaurant itself — opening periods, tables and
 combinations, turn times, party size rules, deposits, experiences, the booking policy, and the
 handling of the reservations — is configured in the Point of Sale: see

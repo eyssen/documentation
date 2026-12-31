@@ -58,13 +58,14 @@ The default sort applies to *all* :ref:`categories <ecommerce/catalog/categories
 Shop sort rules
 ===============
 
-The :guilabel:`Featured` order is each product's website sequence. The *Shop Category Sort*
-module (`website_sale_category_sort`) writes that sequence from a list of sort rules. The other
+The :guilabel:`Featured` order is each product's website sequence. A list of sort rules can fill in
+that sequence. The other
 :guilabel:`Sort-by` choices, :guilabel:`Newest Arrivals`, :guilabel:`Name (A-Z)`,
 :guilabel:`Price - Low to High`, and :guilabel:`Price - High to Low`, still sort by their own
 field and leave the sequence as it is.
 
-Install the module from :menuselection:`Apps`. Website designers then open
+Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Order of the Products in
+the Shop` in the :guilabel:`Shop - Products` section, and :guilabel:`Save`. Website designers then open
 :menuselection:`Website --> eCommerce --> Products --> Shop Sort`, the :guilabel:`Shop Sort` page
 on the website form (:menuselection:`Website --> Configuration --> Websites`, in developer mode),
 or the :guilabel:`Shop Sort` section on an eCommerce category
@@ -169,7 +170,7 @@ Once the categories are configured and assigned to the relevant products, go to 
 and open the website editor. In the :guilabel:`Categories` option, you can either enable
 a menu on the :guilabel:`Left`, i.e., in the :ref:`side panel <ecommerce/catalog/side-panel>`,
 or on the :guilabel:`Top`, i.e., in the :ref:`top bar <ecommerce/catalog/top-bar>`, or both.
-If you select the :guilabel:`Left` category, the option :guilabel:`Collapsible Category Recursive`
+If you select the :guilabel:`Left` category, the option :guilabel:`Collapse Category Recursive`
 appears, allowing you to collapse the category in the side panel.
 
 .. screenshot:: ecommerce-catalog-catalog-panel-categories
@@ -182,6 +183,30 @@ appears, allowing you to collapse the category in the side panel.
 
 .. seealso::
    :doc:`../products`
+
+.. _ecommerce/catalog/category-rules:
+
+Automatic categories
+--------------------
+
+Products can get their eCommerce categories from rules. Go to :menuselection:`Website --> Configuration
+--> Settings`, enable :guilabel:`Automatic Shop Categories` in the :guilabel:`Shop - Products` section, and
+:guilabel:`Save`. This also enables the price list tags.
+
+Then go to :menuselection:`Website --> eCommerce --> Category Rules` and create a rule with at least one
+condition and one category:
+
+- :guilabel:`Attribute Values`: for every attribute listed, the product must have at least one of the
+  values.
+- :guilabel:`Pricelist Tags`: the product has at least one of the tags.
+- :guilabel:`Product Tags`: the product has at least one of the tags.
+- :guilabel:`Target Categories`: the categories the matching products are added to.
+
+If a rule has several types of conditions, a product must meet all of them.
+
+The rules are applied when the attributes or the tags of a product change, and to all products once a
+day. To apply a rule at once, click :guilabel:`Apply now`. When a product no longer matches, it leaves the
+categories that a rule had added. Categories selected by hand are kept.
 
 .. _ecommerce/catalog/attributes:
 
@@ -250,7 +275,7 @@ or Inventory configuration:
   value) of that variant. The card opens the product page with that variant selected, and the
   :guilabel:`Add to Cart` button adds that variant.
 - :guilabel:`Filter shop by variant stock`: a selected value only finds the products that have a
-  variant with that value in stock. Requires the *Website Sale Advanced Stock* app; see
+  variant with that value in stock. Requires :guilabel:`Stock Rules of the Shop`; see
   :ref:`inventory/warehouses_storage/shop-filter-variant-stock`.
 - :guilabel:`Show One Value Variant on Webshop` and :guilabel:`Product Page Visibility`: display a
   value of an attribute with a single value on the product page, or hide the attribute on the
@@ -336,6 +361,13 @@ and choose a :guilabel:`Background` and a :guilabel:`Text` label. To edit the ri
 
 The ribbon is now available for all the eCommerce products.
 
+Ribbons can also follow the price list tags of the products. Go to :menuselection:`Website -->
+Configuration --> Settings`, enable :guilabel:`Ribbons by Price List Tags` in the :guilabel:`Shop -
+Products` section, and :guilabel:`Save`. Then set a :guilabel:`Ribbon` on each price list tag. When the tags
+of a product are changed on its form, the product gets the ribbon of its first tag. In the settings,
+:guilabel:`Update All` does this for all products, and :guilabel:`Clean All` removes the ribbon from all
+products.
+
 .. tip::
    - There are other ways to create a new ribbon:
 
@@ -402,7 +434,7 @@ a product's image.
 Smart search
 ============
 
-The *Smart Search (Theme Prime)* module (`eyssen_website_search_tp`) replaces the standard shop
+With the **Theme Prime** theme, install the *Smart Search (Theme Prime)* app to replace the standard shop
 search with a fuzzy search based on PostgreSQL trigram matching, so that visitors also find products
 when they make a typo, use a different word order, or type only part of a product name. Special
 characters in the search term (e.g., `BUS+`) are taken into account for the ranking, and the
@@ -411,12 +443,12 @@ characters in the search term (e.g., `BUS+`) are taken into account for the rank
 Enable it in the theme's product search configuration, with the :guilabel:`Smart search` option;
 the :guilabel:`Search in description` option extends the search to the product descriptions.
 
-What visitors searched for is recorded in the theme's search report. The module adds the searched
-term itself to that report's search bar as the default search field and as a :guilabel:`Search Term`
-group-by, so the most frequent searches — and those returning no result — can be reviewed directly.
+What visitors searched for is recorded in the theme's search report. The searched term itself is the
+default search field of that report and is available as a :guilabel:`Search Term` group-by, so the most
+frequent searches — and those returning no result — can be reviewed directly.
 
 .. note::
-   This module requires the **Theme Prime** theme and its search widget; it has no effect on other
+   The smart search uses the search widget of the **Theme Prime** theme; it has no effect on other
    themes. The trigram search needs the PostgreSQL `pg_trgm` extension to be available in the
    database — ask your hosting provider or system administrator if the option has no effect.
 

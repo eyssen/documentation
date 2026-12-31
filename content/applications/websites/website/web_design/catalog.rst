@@ -7,11 +7,16 @@ eYssen Catalog
 ==============
 
 The **eYssen Catalog** adds ready-made blocks, popups and complete landing pages to the website
-editor. You choose a design, adapt it if needed, and insert it into your page. What you insert is an
-ordinary part of your page: you edit it like any other :doc:`building block <building_blocks>`.
+editor. You choose a design and insert it into your page. What you insert is an ordinary part of your
+page: you edit it like any other :doc:`building block <building_blocks>`.
 
-To use it, :ref:`install <general/install>` the **eYssen Catalog** app. To prepare blocks and
-pictures with AI as well, install the **eYssen Catalog AI** app (see :doc:`catalog/ai_drafts`).
+To use it, go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`eYssen
+Catalog` in the :guilabel:`Website Builder` section, and :guilabel:`Save`. The blocks can also be changed
+with AI (see :doc:`catalog/ai_drafts`).
+
+.. warning::
+   If you disable :guilabel:`eYssen Catalog` again, the catalog blocks that are already on your pages lose
+   their style.
 
 Using the catalog requires the :guilabel:`Editor and Designer` access right for Website. Browsing,
 inserting and editing blocks is free.
@@ -40,8 +45,9 @@ The database is then linked to a free catalog account under your email address. 
 an account, it is used.
 
 .. note::
-   The connection belongs to this database and its web address. If the address changes, or in a
-   neutralized copy of the database, the catalog asks you to connect again.
+   The connection belongs to this database. It is kept when the web address changes. In a copy of the
+   database, in a neutralized database, or after the database was renamed, the catalog asks you to
+   connect again.
 
 .. screenshot:: website-catalog-connect
    :menu: Website ‣ Edit ‣ Blocks ‣ (a category) ‣ eYssen Catalog
@@ -91,7 +97,8 @@ Then use :guilabel:`Search by name or tags…`:
   remove it.
 - :guilabel:`Clear search` removes the text and the tags, and keeps the type or category.
 
-If nothing is left, :guilabel:`No compatible blocks match your selection.` is shown.
+The number next to the search field shows how many items match. Only the first ones are displayed; click
+:guilabel:`Show more` below them for the next ones. If nothing is left, :guilabel:`No compatible blocks match your selection.` is shown.
 
 Click the preview of an item to enlarge it, then switch between :icon:`fa-desktop`
 (:guilabel:`Desktop`) and :icon:`fa-mobile` (:guilabel:`Mobile`). :guilabel:`Back to blocks` returns
@@ -104,110 +111,46 @@ item and the versions you already use.
 
 .. screenshot:: website-catalog-browse
    :menu: Website ‣ Edit ‣ Blocks ‣ (a category) ‣ eYssen Catalog
-   :shows: The catalog in the "Insert a block" popup: block types and categories on the left, the search field with one selected tag and suggested tags, and item cards with a preview, tags, "Customize" and "Insert".
-   :highlight: The search field with the tags, and the "Customize" button of one card (red frames).
+   :shows: The catalog in the "Insert a block" popup: block types and categories on the left, the search field with one selected tag and suggested tags, and item cards with a preview, tags and the "Insert" button.
+   :highlight: The search field with the tags, and the "Insert" button of one card (red frames).
    :data: A connected database, type "All blocks", one tag selected.
    :notes: English UI, light theme, 1440px width, crop to the popup.
 
 Insert a block
 ==============
 
-Click :guilabel:`Insert` to add the item as it is, or :guilabel:`Customize` to adapt it first. The
-photos used are copied to your own media library. If a photo cannot be copied, nothing is inserted.
+Click :guilabel:`Insert` to add the item to the page as it is shown in the preview. Then change its texts,
+photos, colors and layout in the website editor (see :ref:`website/catalog/edit`). The photos used are
+copied to your own media library. If a photo cannot be copied, nothing is inserted.
 
-.. _website/catalog/customize:
+The catalog contains these types of blocks:
 
-Customize before inserting
-==========================
-
-:guilabel:`Customize` opens the block with a preview on the left and its settings on the right.
-Which settings are shown depends on the block. The preview follows every change.
-
-**Text**: change the :guilabel:`Title`, :guilabel:`Description` and :guilabel:`Button text`. Leave
-the button text empty for a block without a button. A block of the type :guilabel:`Buttons` always
-needs a label. Some designs also have a :guilabel:`Section label`, the short line above the title.
-
-**Style**:
-
-- :guilabel:`Composition` arranges the text and the photos: :guilabel:`Classic`,
-  :guilabel:`Editorial`, :guilabel:`Cinematic`, :guilabel:`Modular` or :guilabel:`Organic`. Only
-  some designs offer it.
-- :guilabel:`Block palette` sets the colors, independently of the composition: :guilabel:`Website
-  theme`, :guilabel:`Rose`, :guilabel:`Mint`, :guilabel:`Sand` or :guilabel:`Midnight`.
-- :guilabel:`Content alignment` is :guilabel:`Default`, :guilabel:`Start`, :guilabel:`Center` or
-  :guilabel:`End`.
-- :guilabel:`Vertical spacing` is :guilabel:`Default`, :guilabel:`Compact` or :guilabel:`Spacious`.
-
-:guilabel:`Insert` adds the customized block. :guilabel:`Reset` goes back to the original.
-:guilabel:`Back` returns to the list and keeps your changes: open the same item again to go on. The
-changes are lost when you close the popup or insert another item, and eYssen asks for confirmation
-first.
-
-Cards
------
-
-A card block has 1 to 6 cards. :guilabel:`Add card` adds one. The buttons of each card move it up or
-down, or remove it. Also choose:
-
-- :guilabel:`Desktop columns`, from 1 to 6, and :guilabel:`Max. mobile columns`, 1 or 2;
-- :guilabel:`Pictures`: :guilabel:`Original photos` (or :guilabel:`Image placeholders` if the item
-  has none), :guilabel:`Cat illustrations`, :guilabel:`Dog illustrations` or :guilabel:`Text only`.
-
-.. _website/catalog/flexible-grid:
-
-Flexible grid
--------------
-
-A :guilabel:`Flexible grid` combines 1 to 6 different elements in one block. For each element, set:
-
-- :guilabel:`Content`: :guilabel:`Text`, :guilabel:`Photo`, :guilabel:`Quotation` or
-  :guilabel:`Highlight`;
-- :guilabel:`Width`: how many twelfths of the row the element takes;
-- a title, a text, and optionally a button with its own link.
-
-Elements that do not fit in a row continue in the next one. On mobile, they are shown below each
-other.
-
-.. example::
-   A photo of `8 / 12` next to a highlighted offer of `4 / 12` fills the first row. A quotation of
-   `12 / 12` takes the whole second row.
-
-Photos
-------
-
-You replace the photos after insertion, in the website editor. A message above :guilabel:`Insert`
-tells you when:
-
-- a photo is missing and a placeholder is shown;
-- the same photo is used more than once;
-- the :guilabel:`Classic` composition shows only the first of several photos. The other
-  compositions show up to three.
+- :guilabel:`Calls to action`, :guilabel:`Text and image`, :guilabel:`Image and text` and
+  :guilabel:`Cover images` combine a text with up to three photos.
+- :guilabel:`Cards` shows one to six cards, with photos, with drawings or with text only.
+- :guilabel:`Flexible grid` shows one to six elements in a row or in several rows: the first one with a
+  photo, the others with text. On mobile, the elements are usually shown below each other.
+- :guilabel:`Quote block` shows a quotation, and :guilabel:`Buttons` a button, with a short text if the
+  design has one.
+- :guilabel:`Popups` and :guilabel:`Landing pages` are described on their own pages: :doc:`catalog/popups`
+  and :doc:`catalog/landing_pages`.
 
 .. _website/catalog/links:
 
 Buttons and links
 =================
 
-In the :guilabel:`Customize block` settings, :guilabel:`Link` accepts:
-
-- a path on your website, such as `/shop`. If the path is not in the page list, a warning is shown.
-  Check it for typing errors. Custom addresses are allowed;
-- `#` followed by the ID of a section on the same page, such as `#contact`. The section must exist
-  (see :ref:`website/building_blocks/anchor`).
-
-:guilabel:`Insert` stays disabled while a link is not valid. To link to another website, insert the
-block first and change the link in the website editor.
-
 By default, the buttons lead to `/contactus`, the contact form. The text of the button is then
 filled in as the subject. To fix the subject, add it to the link, for example
 `/contactus?subject=Quotation`. It then no longer follows the text of the button.
 
+To change where a button leads, click it in the website editor and edit its link. For a jump on the same
+page, enter `#` followed by the ID of the section (see :ref:`website/building_blocks/anchor`).
+
 .. important::
    A link to the contact form does not book or register the visitor. Before you publish the page,
-   point the buttons to your own booking, quotation or shop page where needed.
-
-The links of catalog blocks are checked again when you save the page. The page is not saved while a
-button has no label or no destination, or while a link leads to a section that is not on the page.
+   point the buttons to your own booking, quotation or shop page where needed, and try out the links. The
+   editor does not report a link to a section that does not exist.
 
 .. _website/catalog/edit:
 
@@ -215,14 +158,24 @@ Edit after inserting
 ====================
 
 Click a text to rewrite it, or an image to replace it. Click the block to change its options in the
-:guilabel:`Customize` tab:
+:guilabel:`Customize` tab. They are the usual options of the website editor, such as the background, the
+color preset, the spacing and the number of columns (see :ref:`website/building_blocks/edit`). Cards can be
+moved, duplicated and deleted one by one.
 
-- :guilabel:`Block palette`, :guilabel:`Content alignment` and :guilabel:`Vertical spacing`, with
-  the same choices as before insertion. If you pick a :guilabel:`Background` color, it replaces the
-  palette. If you pick a palette, it replaces the background color and keeps a background image;
-- for cards, :guilabel:`Desktop columns` and :guilabel:`Max. mobile columns`. You cannot choose more
-  columns than there are cards. These options replace the usual :guilabel:`Layout` choice between
-  grid and columns.
+The catalog also adds its own shapes to the lists of the editor:
+
+- for a picture: :guilabel:`Diagonal`, :guilabel:`Arch`, :guilabel:`Soft arch`, :guilabel:`Round corner`,
+  :guilabel:`Oval`, :guilabel:`Arch with arc` and :guilabel:`Medallion`;
+- for a background: :guilabel:`Rings`, :guilabel:`Tint`, :guilabel:`Veil`, :guilabel:`Glow`,
+  :guilabel:`Halo` and :guilabel:`Slope`.
+
+When you replace a photo, its shape is kept. Set the cropping again if needed.
+
+.. note::
+   Some catalog blocks on your pages may have the options :guilabel:`Block palette`,
+   :guilabel:`Content alignment` and :guilabel:`Vertical spacing`, and cards :guilabel:`Desktop
+   columns` and :guilabel:`Max. mobile columns`. If you pick a :guilabel:`Background` color for such
+   a block, it replaces the palette.
 
 Popups have further options (see :ref:`website/catalog/popups/edit`).
 

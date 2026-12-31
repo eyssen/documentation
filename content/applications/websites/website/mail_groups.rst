@@ -6,8 +6,7 @@ The **mail groups** feature allows website visitors to have a public discussion 
 join a group to receive emails from other group members (i.e., website users who have subscribed to
 the group) and send new ones to all group members.
 
-To activate the feature, :ref:`install <general/install>` the :guilabel:`Website Mail Group`
-(`website_mail_group`) module.
+To activate the feature, :ref:`install <general/install>` the :guilabel:`Website Mail Group` app.
 
 .. note::
    The **mail groups** feature is not to be confused with the
@@ -117,17 +116,17 @@ The following actions are available:
   and send the explanation to the author.
 - :guilabel:`Whitelist`: to whitelist the author, i.e. automatically accept all of their emails. As
   a result, a :ref:`moderation rule <website/mailing_lists/moderate>` is created for the author's
-  email address with the status :guilabel:`Always allow`.
+  email address with the status :guilabel:`Always Allow`.
 - :guilabel:`Ban`: to blacklist the author, i.e. automatically discard all their emails. In the
   pop-up window that opens, click :guilabel:`Ban` to ban the author without notifying them, or
   specify an explanation, then click :guilabel:`Send & Ban` to ban the author and send them the
   explanation. As a result, a :ref:`moderation rule <website/mailing_lists/moderate>` is created for
-  the author's email address with the status :guilabel:`Permanent ban`.
+  the author's email address with the status :guilabel:`Permanent Ban`.
 
 .. note::
    Messages can also be moderated from the group's list of messages. Go to :menuselection:`Website
-   --> Groups --> Mailing List Groups`, select the mail group and click the :guilabel:`Emails` smart
-   button.
+   --> Configuration --> Mailing Lists`, select the mail group and click the :guilabel:`Emails`
+   smart button.
 
 .. _website/mailing_lists/moderation_rules:
 

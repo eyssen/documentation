@@ -48,7 +48,7 @@ To create a page where customers request access, open the :doc:`website editor
 the :guilabel:`Action` field, select :guilabel:`Create a customer`.
 
 .. tip::
-   You can assign tags created on a contact form under :menuselection:`Website --> Configuration
+   You can assign tags created on a contact form under :menuselection:`Website --> eCommerce
    --> Customers` to identify what kind of customers have submitted the form. To do so, select
    a field in the form while in :guilabel:`Edit` mode, click the :guilabel:`+ Field` button under
    the :guilabel:`Customize` tab, and set the field's :guilabel:`Type` to :guilabel:`Tags`.

@@ -2,10 +2,10 @@
 Online appointments
 ===================
 
-The *eYssen Appointment (Website)* module (`appointment_website`) publishes the appointment types
-configured in the **Appointments** app on the website, so that visitors can book a slot themselves.
-The *eYssen Appointment (Website Payment)* module (`appointment_website_payment`) adds a payment
-step for paid appointment types.
+The appointment types configured in the **Appointments** app can be published on the website, so that
+visitors can book a slot themselves. To use the feature, go to :menuselection:`Settings --> Calendar`,
+enable :guilabel:`Website` in the :guilabel:`Appointment` section, and :guilabel:`Save`. To add a payment
+step for paid appointment types, also enable :guilabel:`Payment` in the same section.
 
 .. note::
    This page describes the public booking funnel. The appointment types, their weekly slots,
@@ -108,7 +108,7 @@ longer available. The offer expires if it is not confirmed in time.
 Paying for an appointment
 =========================
 
-With the *eYssen Appointment (Website Payment)* module (`appointment_website_payment`), a booking
+With :guilabel:`Payment` enabled in the :guilabel:`Appointment` section of the settings, a booking
 made for a paid appointment type leads to a payment page (`/appointment/pay/<token>`), which shows
 the amount computed from the type's pricing and the booked duration, and the available payment
 methods.
@@ -136,8 +136,9 @@ payment step is skipped and the booking is confirmed directly.
 Tracking bookings
 =================
 
-With appointment tracking installed, the booking
-page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is
+To count bookings in Google Analytics, go to :menuselection:`Website --> Configuration --> Settings`, enable
+:guilabel:`Report Appointments` in the :guilabel:`SEO` section, and :guilabel:`Save`. The booking page then
+sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is
 shown to the visitor. The event contains the appointment type, the language of the page, and the
 status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data.
 

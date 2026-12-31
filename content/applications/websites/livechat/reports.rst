@@ -32,7 +32,7 @@ To access this report, navigate to :menuselection:`Live Chat app --> Report --> 
 Each live chat session is represented by a Kanban card.
 
 .. screenshot:: livechat-reports-sessions-history
-   :menu: Live Chat ‣ Reports ‣ Sessions History
+   :menu: Live Chat ‣ Report ‣ Sessions History
    :shows: The Sessions History list with the Attendees, Channel, Start Date, Duration, Messages, Rating and Status columns.
    :data: About ten finished live chat sessions.
    :module: im_livechat
@@ -45,7 +45,7 @@ In the *Discuss* thread, the conversation view displays the entire transcript of
 If the visitor left a rating, it is included at the end of the transcript.
 
 .. screenshot:: livechat-reports-chat-transcript
-   :menu: Live Chat ‣ Reports ‣ Sessions History ‣ (session)
+   :menu: Live Chat ‣ Report ‣ Sessions History ‣ (session)
    :shows: The full transcript of one live chat session opened in Discuss.
    :data: One session with about a dozen messages.
    :module: im_livechat
@@ -72,11 +72,11 @@ Session Statistics
 The *Session Statistics* report provides a statistical overview of live chat sessions. The default
 view for this report displays sessions grouped by the date of creation.
 
-To access this report, navigate to :menuselection:`Live Chat app --> Reports --> Session
+To access this report, navigate to :menuselection:`Live Chat app --> Report --> Session
 Statistics`.
 
 .. screenshot:: livechat-reports-sessions-statistics
-   :menu: Live Chat ‣ Reports ‣ Session Statistics
+   :menu: Live Chat ‣ Report ‣ Session Statistics
    :shows: The Session Statistics report as a stacked bar chart grouped by Creation Date (hour) and by rating.
    :highlight: The Measures menu and the group-by breadcrumbs (red frame).
    :data: Sessions of one week.
@@ -109,7 +109,7 @@ Operator Analysis
 
 The *Operator Analysis* report is used to monitor the performance of individual live chat operators.
 
-To access the report, navigate to :menuselection:`Live Chat app --> Reports --> Operator Analysis`.
+To access the report, navigate to :menuselection:`Live Chat app --> Report --> Operator Analysis`.
 
 The default view for this report is a bar chart, which only displays conversations from the current
 month, as indicated by the :guilabel:`This Month` default search filter. Conversations are grouped
@@ -127,7 +127,7 @@ report. The measures available for this report include:
 - :guilabel:`Count`: the total number of sessions.
 
 .. screenshot:: livechat-reports-operator-analysis
-   :menu: Live Chat ‣ Reports ‣ Operator Analysis
+   :menu: Live Chat ‣ Report ‣ Operator Analysis
    :shows: The Operator Analysis report as a pivot table with the operators in rows and the measures (sessions, average rating, average duration) in columns.
    :data: Two operators over one month.
    :module: im_livechat

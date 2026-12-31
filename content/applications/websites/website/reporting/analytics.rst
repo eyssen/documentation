@@ -101,8 +101,10 @@ Google Tag Manager is a tag management system that allows you to update measurem
 marketing tags on your website without changing its code.
 
 The *Google* app inserts your Tag Manager container on every page of the website, with the consent of
-the visitors, and fills the data layer with the eCommerce and lead events. Install the *Google* app,
-then enter the :guilabel:`Container ID` in :menuselection:`Google --> Configuration --> Settings`. See
+the visitors, and fills the data layer with the eCommerce and lead events. Go to
+:menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Google Services` in the
+:guilabel:`SEO` section, and :guilabel:`Save`. Then enable :guilabel:`Google Tag Manager` and enter the
+:guilabel:`Container ID` in :menuselection:`Google --> Configuration --> Settings`. See
 :doc:`/applications/websites/google/tags` for the details.
 
 .. note::

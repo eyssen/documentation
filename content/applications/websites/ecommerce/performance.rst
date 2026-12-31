@@ -9,11 +9,12 @@ Data monitoring
 ===============
 
 **Website** allows monitoring and analysis of the sales performance of your eCommerce. To access the
-**reporting view**, go to :menuselection:`Website --> Reporting --> eCommerce`. This dashboard helps
-you monitor everything related to sales, such as sales performance per product, category, day, etc.
+**reporting view**, go to :menuselection:`Website --> Reporting --> Online Sales`. This dashboard
+helps you monitor everything related to sales, such as sales performance per product, category, day,
+etc.
 
 .. screenshot:: ecommerce-performance-reporting
-   :menu: Website ‣ Reporting ‣ eCommerce
+   :menu: Website ‣ Reporting ‣ Online Sales
    :shows: The eCommerce reporting page in graph view with the Measures drop-down menu and the period comparison.
    :highlight: The Measures drop-down menu (red frame).
    :data: Sales of the last three months.
@@ -67,6 +68,10 @@ enable them:
    With the website's newsletter subscription block, an anonymous visitor who has not entered an
    email address or a mobile number yet is known not to be a subscriber, so the page no longer
    asks the server about it.
+
+With the **Theme Prime** theme, install the *Theme Prime Extra* app to speed up the shop. The next
+page of products is loaded in the background, and the product counts of the filters are loaded after
+the products are displayed. The app has no settings.
 
 .. _ecommerce/performance/email_queue:
 

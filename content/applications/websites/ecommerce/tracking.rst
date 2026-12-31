@@ -4,7 +4,7 @@
 eCommerce tracking
 ==================
 
-When the Google app or the Meta app is installed, the eCommerce store reports what happens in the
+When the Google services or the Meta services are enabled, the eCommerce store reports what happens in the
 shop to the advertising and analytics platforms: which products are viewed, added to the cart, bought
 or refunded. These events feed the e-commerce reports of Google Analytics 4, the conversions of
 Google Ads, the dynamic remarketing audiences, and the Meta pixel and Conversions API.

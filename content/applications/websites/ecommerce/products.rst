@@ -152,7 +152,7 @@ Use the :guilabel:`Customize` tab to modify the page layout or add features:
      section.
    - Enabled functions apply to all product pages.
    - Products with single values for their attributes do not generate variants but are still
-     displayed in the :guilabel:`Product Specifications`.
+     displayed in the :guilabel:`Specifications`.
 
 .. _ecommerce/products/image-customization:
 
@@ -184,6 +184,20 @@ and select the relevant media. In the :guilabel:`Customize` tab, use the followi
 
 .. note::
    Images must be in PNG or JPG format and with a minimum size of 1024x1024 to trigger the zoom.
+
+.. _ecommerce/products/bulk-pictures:
+
+Upload many pictures at once
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To add many pictures in one step, go to :menuselection:`Website --> Configuration --> Settings`, enable
+:guilabel:`Upload of Many Product Pictures` in the :guilabel:`Shop - Products` section, and
+:guilabel:`Save`. In the :guilabel:`Ecommerce Media` section of the product form:
+
+- :guilabel:`Bulk upload` opens a window where you select the pictures. They all get the :guilabel:`Image
+  Name` you enter, or the name of the product if you leave it empty. Click :guilabel:`Upload`.
+- :guilabel:`Set as main`, below an extra picture, exchanges it with the main picture of the product.
+- :guilabel:`Delete all` removes all the extra media of the product after confirmation.
 
 .. _ecommerce/products/products-block:
 
@@ -273,15 +287,15 @@ directly, or for additional options, click :guilabel:`New`, then :guilabel:`Uplo
 Digital files available before payment
 --------------------------------------
 
-To make the file available on the product page (before payment), leave the :guilabel:`Visibility`
-field blank and toggle the :guilabel:`Show on product page` switch.
+To make the file available on the product page (before payment), set the :guilabel:`Sale :
+Visible at` field to :guilabel:`Hidden` and enable :guilabel:`Publish on website`.
 
 .. screenshot:: ecommerce-products-digital-files
    :menu: (website) ‣ Shop ‣ (product)
    :shows: A product page showing a digital file that is available for download before payment.
    :highlight: The download link (red frame).
    :data: One product with an attached digital file.
-   :module: website_sale_digital
+   :module: website_sale
    :notes: English UI, light theme, 1440px width.
 
 .. _ecommerce-products-digital-files-after-payment:
@@ -289,8 +303,8 @@ field blank and toggle the :guilabel:`Show on product page` switch.
 Digital files available after payment
 -------------------------------------
 
-To make the file available (after payment), set the :guilabel:`Visibility` field to
-:guilabel:`Confirmed order` and turn off the :guilabel:`Show on product page` switch.
+To make the file available (after payment), set the :guilabel:`Sale : Visible at` field
+to :guilabel:`On confirmed order` and disable :guilabel:`Publish on website`.
 
 .. _ecommerce/products/translation:
 
@@ -330,13 +344,29 @@ A product that is not available on a website is left out of its shop, its sitema
 blocks, and opening its address on that website returns a *404 Not Found* page instead of the
 product page.
 
+.. _ecommerce/products/bulk-shop-data:
+
+Update the shop data of several products
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To change the websites and the eCommerce categories of several products at once, go to
+:menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Bulk Update of Shop Data` in the
+:guilabel:`Shop - Products` section, and :guilabel:`Save`. Select the products in the product list and open
+:menuselection:`Actions --> Bulk Update`. In the :guilabel:`eCommerce` section, choose a
+:guilabel:`Website Operation` and a :guilabel:`Website Categories Operation`: :guilabel:`Update` replaces
+the values, :guilabel:`Increase` adds to them, :guilabel:`Decrease` removes the selected ones, and
+:guilabel:`Clean` removes all of them. See
+:doc:`/applications/inventory_and_mrp/inventory/product_management/bulk_editing` for the other fields.
+
 .. _ecommerce/products/hide-variants:
 
 Hiding products and variants
 ----------------------------
 
-The *Disable Variants in Website* module (`website_hide_variants`) adds a :guilabel:`Hide on
-Website` checkbox on the product and on each product variant. A hidden variant is not offered in the
+To hide single variants in the shop, go to :menuselection:`Website --> Configuration --> Settings`,
+enable :guilabel:`Hide Product Variants` in the :guilabel:`Shop - Products` section, and
+:guilabel:`Save`. The product and each product variant then have a :guilabel:`Hide on Website`
+checkbox. A hidden variant is not offered in the
 variant selection on the product page and cannot be ordered, while the other variants of the same
 product stay available. Use it for variants that are sold only offline or that are temporarily out
 of the range, without archiving them.
@@ -354,8 +384,9 @@ of the range, without archiving them.
 Size charts
 -----------
 
-The *Website Product Size Chart* module (`website_product_size_chart`) displays a size chart in a
-modal window on the product page. Create the charts under :menuselection:`Website --> eCommerce -->
+A size chart can be displayed in a modal window on the product page. To use size charts, go to
+:menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Size Charts` in the
+:guilabel:`Shop - Products` section, and :guilabel:`Save`. Create the charts under :menuselection:`Website --> eCommerce -->
 Size Charts`:
 
 - :guilabel:`Name`: the title of the modal, and the label of the button on the product page. It is
@@ -393,7 +424,7 @@ product page matched by at least one of these.
 The webshop catalog can be published as an XML feed for the Hungarian price comparison sites Árgép
 and Árukereső. Go to :menuselection:`Website --> Configuration --> Settings`, and in the
 :guilabel:`Shop - Products` section, enable :guilabel:`Argep Feed`, :guilabel:`Arukereso Feed`, or
-both. Each setting installs its feed:
+both. Each setting adds its feed:
 
 - the Árgép feed is published at `/argep.xml`;
 - the Árukereső feed is published at `/arukereso.xml`.
@@ -443,10 +474,6 @@ internal reference of the variant (also as order code), its barcode, its image, 
 the product name and the variant values, for example `Shirt (Blue, M)`, with the brand in front when
 the product has one. A value that the variant does not have is left out of its row.
 
-.. note::
-   The earlier Árgép module, with its own :guilabel:`Árgép` settings block (price source, gross
-   prices, zero-price products), has been replaced by the :guilabel:`Argep Feed` setting described
-   above.
 
 .. _ecommerce/products/stock-management:
 
@@ -459,8 +486,8 @@ Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` sect
 
 .. important::
    - The **Inventory** app must be installed to see the inventory management options.
-   - To display the stock level on the product page, the :guilabel:`Product Type` field must be set
-     to :guilabel:`Storable` in the :ref:`product form <ecommerce/products/product-form>`.
+   - To display the stock level on the product page, :guilabel:`Track Inventory` must be ticked
+     in the :ref:`product form <ecommerce/products/product-form>`.
 
 Inventory
 ---------
@@ -473,6 +500,11 @@ In the :guilabel:`Inventory Defaults` sub-section, fill in those fields:
 - :guilabel:`Show Available Qty`: Displays the available quantity left under a specified threshold
   on the product page. The available quantity is calculated based on the :guilabel:`On hand`
   quantity minus the quantity already reserved for outgoing transfers.
+
+.. tip::
+   With :guilabel:`Stock Rules of the Shop` enabled in the :guilabel:`Shop - Products` section, rules
+   decide which warehouses and locations count for the stock of the shop. See
+   :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`.
 
 .. note::
    On a company with several websites and warehouses, a visitor's *back in stock* subscription is

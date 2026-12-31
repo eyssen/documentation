@@ -2,12 +2,16 @@
 Store locator
 =============
 
-The *Website Store Locator* module (`website_store_locator`) publishes the company's physical stores
-on a public page at `/stores`, with their address, contact details, opening hours and a short
-description. The page is crawlable, so the stores can be found through search engines as well.
+The company's physical stores can be published on a public page at `/stores`, with their address, contact
+details, opening hours and a short description. The page is crawlable, so the stores can be found through
+search engines as well.
 
 Configuration
 =============
+
+Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Store Locator` in the
+:guilabel:`Delivery` section, and :guilabel:`Save`. This also enables the Inventory app and
+:guilabel:`Click & Collect`.
 
 A store is an ordinary warehouse marked as a store. Go to :menuselection:`Inventory -->
 Configuration --> Warehouses`, open the warehouse, and set:
@@ -72,8 +76,5 @@ an introduction, a map or a call-to-action block can be added with the :doc:`web
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   When :doc:`Click & Collect <../ecommerce/shipping>` is also in use, the same opening hours are
-   shown on the store locator page and in the Click & Collect step of the checkout: both read the
-   same field. Install the *Website Store Locator / Click & Collect bridge* module
-   (`website_store_locator_collect`) to remove the duplicated :guilabel:`Opening Hours` field that
-   would otherwise appear twice on the warehouse form.
+   The same opening hours are shown on the store locator page and in the :doc:`Click & Collect
+   <../ecommerce/shipping>` step of the checkout: both read the same field.

@@ -12,13 +12,11 @@ feature ties its own "Pay on site" option to in-store pickup), and its offline p
 COD is built on) shows wire-transfer wording and a JavaScript-dependent waiting page that fit a bank
 transfer, not a parcel paid at handover.
 
-The eYssen delivery–payment layer solves both problems. The ``eyssen_delivery_payment`` module
-lets each shipping method declare exactly which payment providers may be offered with it, teaches
-checkout to validate COD options against the *delivery* address, and rewrites the post-checkout
-screens so a COD customer reads "your order has been confirmed — pay on delivery" instead of bank
-transfer instructions. The companion ``payment_custom_skip_status`` module makes the redirect to
-the order confirmation page robust for every offline payment method by skipping the intermediate
-payment-status page on the server side.
+*Payment Providers per Delivery Method* solves both problems. Each shipping method declares exactly
+which payment providers may be offered with it, and checkout validates COD options against the
+*delivery* address. After the checkout, a COD customer reads "your order has been confirmed — pay on
+delivery" instead of bank transfer instructions, and is sent straight to the order confirmation page
+without the intermediate payment-status page.
 
 .. seealso::
    - :doc:`cash_on_delivery` — how the collectable COD amount is computed per outgoing delivery,
@@ -31,9 +29,21 @@ payment-status page on the server side.
 How payment methods are filtered per delivery method
 ====================================================
 
-Every shipping method (:menuselection:`Inventory app --> Configuration --> Delivery Methods`)
-gains a :guilabel:`Payment Providers` tab with a single field, :guilabel:`Enabled payment
-acquirers`. It is a whitelist:
+To switch the feature on, go to :menuselection:`Sales --> Configuration --> Settings` and enable
+:guilabel:`Payment Providers per Delivery Method` in the :guilabel:`Shipping` section. It is
+switched on together with the GLS, Foxpost, MPL and own delivery label integrations.
+
+.. screenshot:: delivery-payment-provider-tab
+   :menu: Inventory ‣ Configuration ‣ Delivery Methods ‣ (a GLS method) ‣ Payment Providers tab
+   :shows: The "Payment Providers" tab of a delivery method with the "Enabled payment acquirers" field holding the carrier's COD provider and an online card provider.
+   :highlight: The "Enabled payment acquirers" field (red frame).
+   :data: Setting "Payment Providers per Delivery Method" enabled; a GLS delivery method.
+   :module: delivery
+   :notes: English UI, light theme, 1440px width, crop to the tab.
+
+Every shipping method (:menuselection:`Inventory app --> Configuration --> Delivery Methods`) then
+has a :guilabel:`Payment Providers` tab with a single field, :guilabel:`Enabled payment acquirers`.
+It is a whitelist:
 
 - When the list is **empty**, nothing changes: the shopper is offered every payment provider that
   is otherwise compatible with the order (enabled, published, matching country, currency and
@@ -63,10 +73,9 @@ specific compatible provider is the one that actually processes the transaction.
 Cash on delivery at checkout
 ============================
 
-Payment providers can carry a technical *COD* flag. The shared layer itself marks no provider as
-COD — the flag is set by the carrier integrations for their own :guilabel:`Payment on
-Delivery`-style providers, so COD behavior appears only once at least one carrier module (GLS,
-Foxpost or MPL) is installed. For flagged providers, checkout behaves differently in three ways:
+The payment providers of the carrier integrations (GLS, Foxpost and MPL) are cash on delivery
+providers, so the behavior below appears once at least one of these carriers is switched on. For COD
+providers, checkout behaves differently in three ways:
 
 - **Availability follows the delivery address.** For regular (online) providers, eYssen checks the
   provider's :guilabel:`Countries` limit against the customer's (billing) address, and its
@@ -90,7 +99,7 @@ Foxpost or MPL) is installed. For flagged providers, checkout behaves differentl
    :menu: (webshop) Checkout ‣ place the order with a Payment on Delivery provider
    :shows: The webshop order confirmation page after placing a cash-on-delivery order, with the green success card showing the provider's pending message instead of the blue "waiting for payment" card.
    :highlight: The green confirmation card (red frame).
-   :module: eyssen_delivery_payment
+   :module: delivery
    :notes: English UI, light theme, 1440px width.
 
 Each carrier integration ships its own COD provider:
@@ -118,12 +127,9 @@ Each COD option also hides itself automatically when no published shipping metho
 exists on the website, or when the cart contains no physical products.
 
 .. note::
-   The whitelist reliably restricts *online* payment providers. COD providers are validated on
-   their own track (against the delivery address), so an enabled COD option belonging to a
-   *different* carrier can still be offered even when it is not on the selected shipping method's
-   list — its own carrier-published/physical-goods rules are what hide it. To remove a COD option
-   from the shop entirely, disable or unpublish its payment provider instead of relying on the
-   whitelist alone.
+   The list applies to COD providers too: a COD option that belongs to another carrier is not offered
+   when it is missing from the list of the selected shipping method. With an empty list, it can be
+   offered. To remove a COD option from the shop entirely, disable or unpublish its payment provider.
 
 .. important::
    The green card and the *"Your order has been confirmed"* wording are customer-facing copy — the
@@ -148,13 +154,13 @@ forwards the customer to the order confirmation. If that JavaScript fails to run
 broken asset bundle, an aggressive privacy extension, a script blocked on that page — the
 customer is stranded on the waiting page and may believe the order failed.
 
-The ``payment_custom_skip_status`` module removes this fragility on the server side. When the
-customer arrives at the payment-status page with exactly one *offline* transaction being monitored
-in their checkout session, resting in the pending state, the server answers with a direct redirect
-to the order confirmation page — the waiting page is never rendered, and no browser scripting is
-involved. Every other situation (online providers, an errored or cancelled transaction, an expired
-session) falls through to the standard page, so retry and error handling keep working exactly as
-before.
+When one of the carrier integrations (GLS, Foxpost, MPL or own delivery labels) is switched on,
+eYssen removes this fragility on the server side. When the customer arrives at the payment-status
+page with exactly one *offline* transaction being monitored in their checkout session, resting in
+the pending state, the server answers with a direct redirect to the order confirmation page — the
+waiting page is never rendered, and no browser scripting is involved. Every other situation (online
+providers, an errored or cancelled transaction, an expired session) falls through to the standard
+page, so retry and error handling keep working exactly as before.
 
 .. note::
    The redirect deliberately does not finalize the transaction on the spot. The follow-up work —
@@ -173,11 +179,10 @@ before.
 Configuration
 =============
 
-Installing ``eyssen_delivery_payment`` automatically installs ``payment_custom_skip_status`` as a
-dependency; the latter has no settings of its own.
-
 To control which payment options each delivery method offers:
 
+#. Go to :menuselection:`Sales --> Configuration --> Settings`, enable :guilabel:`Payment Providers per
+   Delivery Method` in the :guilabel:`Shipping` section, and click :guilabel:`Save`.
 #. Go to :menuselection:`Inventory app --> Configuration --> Delivery Methods` and open a shipping
    method.
 #. On the :guilabel:`Payment Providers` tab, fill :guilabel:`Enabled payment acquirers` with every
@@ -192,15 +197,6 @@ higher its precedence when a shared payment method is paid.
 
 The customer-facing COD text comes from each COD provider's :guilabel:`Pending Message` and can be
 edited freely on the provider form.
-
-.. note::
-   The COD pending messages are provisioned automatically when the module is installed (a
-   one-time migration also applied them when upgrading to version 18.0.1.1): every COD provider
-   whose :guilabel:`Pending Message` is empty or still contains the generic "waiting for approval"
-   default receives the COD copy, in English and — when the Hungarian language is installed — in
-   Hungarian. A provider whose message has been customized in every installed language is left
-   untouched (if either the English or the Hungarian text still holds the default, both are
-   replaced with the COD copy).
 
 .. important::
    The scheduled action :guilabel:`Payment: Post-process transactions` must be active for COD and
@@ -221,18 +217,3 @@ Usage
    JavaScript on the status page.
 #. The back office confirms the order as usual; when the shipping label is generated, the exact
    amount to collect is computed per outgoing delivery as described in :doc:`cash_on_delivery`.
-
-Scope and modules
-=================
-
-- ``eyssen_delivery_payment`` — the per-shipping-method :guilabel:`Enabled payment acquirers`
-  whitelist, the COD flag with delivery-address compatibility and specificity-based provider
-  selection, and the rewritten COD pending and confirmation screens.
-- ``payment_custom_skip_status`` — the server-side skip of the payment-status waiting page for
-  pending offline transactions, making the redirect to the order confirmation independent of
-  browser JavaScript.
-
-The dynamic per-delivery COD amount is provided by ``eyssen_delivery_cod`` and is documented on
-:doc:`cash_on_delivery`; the COD providers themselves ship with the carrier integrations
-(:doc:`setup_configuration/gls`, :doc:`setup_configuration/foxpost`,
-:doc:`setup_configuration/mpl`).

@@ -34,7 +34,7 @@ In the :guilabel:`General` tab, locate the :guilabel:`Reservation Method` field,
    When the :guilabel:`Type of Operation` is changed to :guilabel:`Receipt` on an
    :guilabel:`Operations Type` form, reservation methods are **not** available.
 
-Once selected, a new :guilabel:`Reserve before scheduled date` field appears below. From this field,
+Once selected, a new line appears below. On this line,
 the number of :guilabel:`days before` and :guilabel:`days before when starred` can be changed from
 the default `0`.
 

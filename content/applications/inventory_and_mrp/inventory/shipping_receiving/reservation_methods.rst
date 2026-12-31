@@ -51,7 +51,7 @@ option, and choose which method should be used for this type of operation.
 
 .. tip::
    If the :guilabel:`Before scheduled date` reservation method is selected, a new
-   :guilabel:`Reserve before scheduled date` field appears below. From this field, the number of
+   line appears below. On this line, the number of
    :guilabel:`days before` and :guilabel:`days before when starred` can be changed from the default
    `0`.
 

@@ -19,12 +19,12 @@ components removed, and finished products created.
 
    On the :guilabel:`Warehouse Configuration` tab, find the :guilabel:`Manufacture` radio input
    field, and select one of the three options: :guilabel:`Manufacture (1 step)`, :guilabel:`Pick
-   components and then manufacture (2 steps)`, or :guilabel:`Pick components, manufacture and then
+   components then manufacture (2 steps)`, or :guilabel:`Pick components, manufacture, then
    store products (3 steps)`.
 
    .. screenshot:: manufacturing-three-step-warehouse-type
       :menu: Inventory ‣ Configuration ‣ Warehouses ‣ (warehouse)
-      :shows: Warehouse configuration page, "Warehouse Configuration" tab, with the "Manufacture" radio field showing its three options and "Pick components, manufacture and then store products (3 steps)" selected.
+      :shows: Warehouse configuration page, "Warehouse Configuration" tab, with the "Manufacture" radio field showing its three options and "Pick components, manufacture, then store products (3 steps)" selected.
       :highlight: The "Manufacture" radio input field.
       :data: Demo company "YourCompany"; warehouse "YourCompany".
       :module: mrp
@@ -69,8 +69,7 @@ used to track the movement of components from the locations where they are store
 where they are used to manufacture the product.
 
 After transferring the components out of their storage location, click :guilabel:`Validate` at the
-top of the transfer, followed by :guilabel:`Apply` on the :guilabel:`Immediate Transfer?` pop-up
-window that appears. Doing so marks the transfer as :guilabel:`Done`, and updates inventory counts
+top of the transfer. Doing so marks the transfer as :guilabel:`Done`, and updates inventory counts
 to reflect the quantity of components transferred.
 
 Finally, return to the |MO| by clicking the :guilabel:`WH/MO/XXXXX` breadcrumb at the top of the
@@ -137,6 +136,5 @@ open the store finished products transfer. This transfer is used to track the mo
 products from the location where they were manufactured to the location where they are stored.
 
 After transferring the finished products to their storage location, click :guilabel:`Validate` at
-the top of the transfer, followed by :guilabel:`Apply` on the :guilabel:`Immediate Transfer?` pop-up
-window that appears. Doing so marks the transfer as :guilabel:`Done`, and updates inventory counts
+the top of the transfer. Doing so marks the transfer as :guilabel:`Done`, and updates inventory counts
 to reflect the quantity of finished products transferred.

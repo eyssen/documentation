@@ -3,7 +3,7 @@ Pricing extensions
 ===================
 
 Pricing in eYssen is driven by a product's :guilabel:`Sales Price` and by
-:doc:`pricelists <../../../sales/sales/products_prices/prices/pricing>`. The eYssen modules on this
+:doc:`pricelists <../../../sales/sales/products_prices/prices/pricing>`. The features on this
 page extend that machinery with pricelist **tags**, an explicit **rule order**, a second price
 **currency**, a table of fixed **currency pairs**, pricelist prices shown **on the product**,
 spreadsheet **imports** and a full **price history**.
@@ -13,9 +13,13 @@ spreadsheet **imports** and a full **price history**.
 Pricelist tags
 ==============
 
-``eyssen_product_pricelist_tag`` lets a pricelist rule apply to a **tag** instead of to one
-product, one variant or a whole product category — so a discount can follow a freely chosen group
-of products that crosses category boundaries.
+To switch this on, enable :guilabel:`Price List Validation by Tags` in the :guilabel:`Products`
+section of :menuselection:`Inventory --> Configuration --> Settings`, or in the :guilabel:`Product
+Catalog` section of :menuselection:`Sales --> Configuration --> Settings`.
+
+A pricelist rule can then apply to a **tag** instead of to one product, one variant or a whole
+product category — so a discount can follow a freely chosen group of products that crosses category
+boundaries.
 
 Tags are maintained under :menuselection:`Sales --> Configuration --> Pricelist Tags`; each has
 a translatable :guilabel:`Tag` name and a :guilabel:`Color`. Products carry their
@@ -29,7 +33,7 @@ rule is then named after the tag (`Tag: Winter sale`) in the pricelist's rule li
       the pricelist's other rules where its name reads "Tag: <tag name>".
    :highlight: The "Apply On" and "Tag" cells (red frame).
    :data: Pricelist "Public (HUF)"; rule applying a 20% discount to the tag "Winter sale".
-   :module: eyssen_product_pricelist_tag
+   :module: product_pricelist_tag
    :notes: English UI, light theme, 1440px width, crop to the rule lines.
 
 .. screenshot:: inventory-pricing-pricelist-tags-on-product
@@ -37,44 +41,53 @@ rule is then named after the tag (`Tag: Winter sale`) in the pricelist's rule li
    :shows: The "Pricelist Tags" field of a product form holding two coloured tags.
    :highlight: The "Pricelist Tags" field (red frame).
    :data: Tags "Winter sale" and "Clearance".
-   :module: eyssen_product_pricelist_tag
+   :module: product_pricelist_tag
    :notes: English UI, light theme, 1440px width, crop to the field.
 
 .. important::
-   When a product carries several tags that each have a rule, the rule giving the **smallest**
-   discount currently wins. Assign overlapping tags deliberately, or keep one tag per product per
-   pricelist.
+   In the standard order, the tag rules are tried last, even after a rule for all products. When a
+   product carries several tags that each have a rule, the rule created last applies, not the best
+   price. To decide the order yourself, use the :ref:`order of the price rules
+   <inventory/pricing/rule-order>`.
 
 Webshop ribbon from a tag
 -------------------------
 
-``eyssen_product_pricelist_tag_ribbon`` links a pricelist tag to a webshop **ribbon**: a
-:guilabel:`Ribbon` field on the tag names the ribbon to show, and assigning the tag to a product
-sets that product's website ribbon automatically. Two settings buttons keep existing products in
-sync — :guilabel:`Update All` re-applies the ribbon of each product's first tag, and
-:guilabel:`Clean All` removes the ribbon from every product.
+Enable :guilabel:`Ribbons by Price List Tags` in the :guilabel:`Shop - Products` section of
+:menuselection:`Website --> Configuration --> Settings` to link a pricelist tag to a webshop
+**ribbon**: a :guilabel:`Ribbon` field on the tag names the ribbon to show, and assigning the tag to
+a product sets that product's website ribbon automatically. Two buttons below the setting keep
+existing products in sync — :guilabel:`Update All` re-applies the ribbon of each product's first
+tag, and :guilabel:`Clean All` removes the ribbon from every product.
 
 .. screenshot:: inventory-pricing-tag-ribbon
    :menu: Sales ‣ Configuration ‣ Pricelist Tags ‣ (a tag)
    :shows: A pricelist tag form with the "Ribbon" field selected.
    :highlight: The "Ribbon" field (red frame).
    :data: Tag "Winter sale" linked to the ribbon "Sale".
-   :module: eyssen_product_pricelist_tag_ribbon
+   :module: website_sale_pricelist_tag_ribbon
    :notes: English UI, light theme, 1440px width, crop to the form.
+
+.. _inventory/pricing/rule-order:
 
 Ordering pricelist rules
 ========================
 
-``eyssen_product_pricelist_sequence`` adds a :guilabel:`Sequence` to pricelist rules, so the order
-in which they are evaluated can be set explicitly by dragging the handle on the rule list, instead
-of depending on the rules' natural ordering. This matters as soon as several rules can match the
+Enable :guilabel:`Order of Price Rules` in the :guilabel:`Products` section of
+:menuselection:`Settings --> General Settings`. The rules of a pricelist can then be dragged into
+the order in which they are tried; the first rule that applies gives the price. Without the setting,
+the rules are tried in their standard order. This matters as soon as several rules can match the
 same product — for example a tag rule and a category rule.
 
 Pricelist prices on the product
 ===============================
 
-``eyssen_product_show_pricelist_price`` brings pricelist prices onto the product itself, so a
-salesperson does not have to open each pricelist to compare them.
+To switch this on, enable :guilabel:`Show Pricelist Price on Product` in the :guilabel:`Products`
+section of :menuselection:`Inventory --> Configuration --> Settings`, or in the :guilabel:`Product
+Catalog` section of :menuselection:`Sales --> Configuration --> Settings`.
+
+The prices of the pricelists are then displayed on the product itself, so a salesperson does not
+have to open each pricelist to compare them.
 
 On a pricelist (:menuselection:`Sales --> Products --> Pricelists`), three switches decide where
 that pricelist's price is shown:
@@ -83,10 +96,10 @@ that pricelist's price is shown:
 - :guilabel:`Display on Product List`; and
 - :guilabel:`Display on Product Kanban`.
 
-Enabling :guilabel:`Display on Product List` or :guilabel:`Display on Product Kanban` creates a
-per-pricelist price column for that pricelist, available from the optional-column selector. The
-product form additionally shows an :guilabel:`All Prices` summary listing every pricelist's current
-price for the product, computed for today's date.
+Every price is computed for today's date. The product list has one column per pricelist, available
+from the optional-column selector, and a product card lists the prices of the selected pricelists.
+On the product form, a :guilabel:`Direct Price` field is displayed next to each price: enter a price
+to set the fixed price of the product in that pricelist, or clear it to delete that price rule.
 
 .. screenshot:: inventory-pricing-show-pricelist-price-settings
    :menu: Sales ‣ Products ‣ Pricelists ‣ (a pricelist)
@@ -94,7 +107,7 @@ price for the product, computed for today's date.
       Product Kanban" switches.
    :highlight: The three switches (red frame).
    :data: Pricelist "Public (HUF)" with all three enabled.
-   :module: eyssen_product_show_pricelist_price
+   :module: product_pricelist_price_display
    :notes: English UI, light theme, 1440px width, crop to the switches.
 
 .. screenshot:: inventory-pricing-all-prices-on-product
@@ -103,15 +116,16 @@ price for the product, computed for today's date.
       gives for this product.
    :highlight: The "All Prices" block (red frame).
    :data: Three pricelists with different prices for the same product.
-   :module: eyssen_product_show_pricelist_price
+   :module: product_pricelist_price_display
    :notes: English UI, light theme, 1440px width, crop to the block.
 
 Sales price in a foreign currency
 =================================
 
-``product_currency_price`` lets a product's sales price be maintained in a **supplier or list
-currency** while the company-currency price is derived from it, which keeps an imported catalog in
-step with the exchange rate.
+Enable :guilabel:`Prices in Foreign Currency` in the :guilabel:`Pricing` section of
+:menuselection:`Sales --> Configuration --> Settings`. A product's sales price can then be
+maintained in a **supplier or list currency**, while the company-currency price is derived from it,
+which keeps an imported catalog in step with the exchange rate.
 
 First, flag the currencies to offer (:menuselection:`Accounting --> Configuration --> Currencies`):
 
@@ -147,16 +161,20 @@ exchange rate for that currency is added, changed or removed, or the markup is e
    offered as a foreign currency.
 
 .. note::
-   Requires the eYssen live exchange-rate module (``eyssen_currency_rate_live_community``) to keep
-   the rates up to date; without current rates the derived price does not change.
+   The setting also installs the live currency rates. Without current rates the derived price does not
+   change.
 
 Fixed price pairs
 =================
 
 Converting with the daily exchange rate is not always wanted: a price list agreed with a customer
 often maps a **fixed** base price to a **fixed** price per currency (for example 100 EUR always
-being 39 900 HUF, regardless of today's rate). ``eyssen_pricelist_price_pair`` implements exactly
-that as a new :guilabel:`Price Pair` computation on a pricelist rule.
+being 39 900 HUF, regardless of today's rate). :guilabel:`Price Pair`, an additional computation of
+a pricelist rule, does exactly that.
+
+To switch this on, enable :guilabel:`Pricelist Price Pair` in the :guilabel:`Products` section of
+:menuselection:`Inventory --> Configuration --> Settings`, or in the :guilabel:`Product Catalog`
+section of :menuselection:`Sales --> Configuration --> Settings`.
 
 A rule set to :guilabel:`Price Pair` holds a table of :guilabel:`Price Pairs`: each pair has a
 :guilabel:`Base Price` in the company currency and, below it, one line per
@@ -178,7 +196,7 @@ Three options control what happens when no pair matches:
       lines.
    :highlight: The "Price Pairs" table (red frame).
    :data: Base price 100.00 EUR with lines for HUF and RON.
-   :module: eyssen_pricelist_price_pair
+   :module: product_pricelist_price_pair
    :notes: English UI, light theme, 1440px width, full form.
 
 On the webshop, the original price shown next to the sale price of a rule that is based on another
@@ -196,17 +214,23 @@ pairs already on the target rule.
       rule and the "Replace existing pairs on target" checkbox.
    :highlight: The "Mode" field (red frame).
    :data: A CSV file of base prices and per-currency prices.
-   :module: eyssen_pricelist_price_pair
+   :module: product_pricelist_price_pair
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 Importing pricelist items
 =========================
 
-``eyssen_pricelist_import`` fills a pricelist from a spreadsheet. On the pricelist form,
-:guilabel:`Import Items` opens a wizard that takes a :guilabel:`Data file` — an Excel workbook whose
+Enable :guilabel:`Pricelist Import` in the :guilabel:`Products` section of :menuselection:`Settings
+--> General Settings` to fill a pricelist from a spreadsheet. On the pricelist form,
+:guilabel:`Import Items` opens a wizard that takes a :guilabel:`Data file`: an Excel workbook whose
 first sheet lists the product's internal reference in the first column and the fixed price in the
-second — and creates or updates one fixed-price rule per product. :guilabel:`Delete Items` empties
-the pricelist's rule list in one step.
+second. It creates one fixed-price rule per product.
+
+Products that already have a rule in the pricelist keep it. If rows are left out, the wizard lists
+them with the reason: no price, an unknown reference, a reference used by several products, or a
+product that already has a price. The other rows are added.
+
+:guilabel:`Delete Items` empties the pricelist's rule list in one step.
 
 .. screenshot:: inventory-pricing-pricelist-import
    :menu: Sales ‣ Products ‣ Pricelists ‣ (a pricelist) ‣ Import Items
@@ -214,21 +238,20 @@ the pricelist's rule list in one step.
       "Import Items" and "Delete Items" buttons visible on the pricelist form behind it.
    :highlight: The "Data file" field and the two buttons (red frames).
    :data: An .xlsx file with internal references and fixed prices.
-   :module: eyssen_pricelist_import
+   :module: product
    :notes: English UI, light theme, 1440px width, crop to the wizard and the buttons.
 
 .. important::
-   :guilabel:`Delete Items` removes **every** rule of the pricelist without asking for
-   confirmation. Export the pricelist first if the rules may be needed again.
-
-.. note::
-   The Excel import needs the ``openpyxl`` Python library in the eYssen environment.
+   :guilabel:`Delete Items` removes **every** rule of the pricelist after a confirmation. Export the
+   pricelist first if the rules may be needed again.
 
 Price history
 =============
 
-``product_price_history`` records every price change, so it can be answered later what a product
-cost at a given moment and why it changed.
+Enable :guilabel:`Price History` in the :guilabel:`Pricing` section of :menuselection:`Sales -->
+Configuration --> Settings`. It also installs the :ref:`pricelist tags
+<inventory/pricing/pricelist-tags>`. Every price change is then recorded, so it can be answered
+later what a product cost at a given moment and why it changed.
 
 Each change is stored as one event with the :guilabel:`Price Type` — :guilabel:`Sales Price`,
 :guilabel:`Cost Price` or :guilabel:`Pricelist Price` — the :guilabel:`Pricelist` it belongs to (for
@@ -250,15 +273,18 @@ search and grouping options.
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 Events with an effective date in the future are recorded as **projected** and become effective
-automatically when their date arrives; two scheduled actions do this work, one processing the
-event queue every few minutes and one materialising the projected events. A one-off
-:guilabel:`Seed Missing Price Baselines` action, available to system administrators from the
-:guilabel:`Price History` list, creates the initial events for a catalog that already has prices
-when the module is installed.
+automatically when their date arrives. For a catalog that already has prices when the price history
+is switched on, a scheduled action creates the initial events of the products step by step, every
+half hour. System administrators can start it at once with the :guilabel:`Seed Missing Price
+Baselines` action of the :guilabel:`Price History` list.
 
 .. note::
    Because the events are recorded from the price changes themselves, the history only covers what
-   happened after the module was installed, plus whatever the bootstrap action created.
+   happened after the price history was switched on, plus the initial events created by the action
+   above.
+
+.. warning::
+   Switching :guilabel:`Price History` off deletes the recorded history.
 
 .. _inventory/pricing/omnibus-reference:
 

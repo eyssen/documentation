@@ -260,11 +260,10 @@ When no route is selected, eYssen selects the :guilabel:`Route` specified in the
    The scheduler is set to run once a day, by default.
 
    To manually trigger a reordering rule before the scheduler runs, ensure :ref:`developer mode
-   <developer-mode>` is enabled, and select :menuselection:`Inventory app --> Operations --> Run
-   Scheduler`. Then, click the purple :guilabel:`Run Scheduler` button on the pop-up window that
-   appears.
+   <developer-mode>` is enabled, go to :menuselection:`Settings app --> Technical --> Scheduled
+   Actions`, open :guilabel:`Procurement: run scheduler`, and click :guilabel:`Run Manually`.
 
-   Be aware that this also triggers any other scheduled actions.
+   Be aware that this also reserves the products of waiting transfers.
 
 .. example::
    The product, `Office Lamp`, has an automatic reordering rule set to trigger when the forecasted

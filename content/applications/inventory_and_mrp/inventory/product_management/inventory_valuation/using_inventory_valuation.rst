@@ -120,7 +120,7 @@ dashboard displays detailed records of products with the :guilabel:`Date`, :guil
    :module: stock_account
    :notes: English UI, light theme, 1440px width, full list view.
 
-The :guilabel:`Valuation At Date` button, located in the top-left corner of the :guilabel:`Stock
+The :guilabel:`Valuation at Date` button, located in the top-left corner of the :guilabel:`Stock
 Valuation` page, reveals a pop-up window. In this pop-up, the inventory valuation of products
 available during a prior specified date can be seen and selected.
 
@@ -174,6 +174,52 @@ unit price of each product.
    :data: An added value of 1.00 with the reason "inflation".
    :module: stock_account
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
+
+.. _inventory/product_management/change-valuation-layer:
+
+Correct the value of a single receipt or delivery
+-------------------------------------------------
+
+The *product revaluation* adds a new valuation line with a difference. When a single receipt or delivery
+was valued wrongly, for example because of a wrong purchase price, its own line can be corrected instead,
+together with its journal entry:
+
+#. Go to :menuselection:`Inventory app --> Configuration --> Settings` and enable :guilabel:`Change
+   Valuation Layers` in the :guilabel:`Valuation` section.
+#. Go to :menuselection:`Inventory app --> Reporting --> Valuation` and click the
+   :icon:`fa-pencil-square-o` :guilabel:`(Change Valuation)` icon next to the :guilabel:`Total Value` of
+   the line. The icon is displayed to accounting administrators only.
+#. Enter the :guilabel:`New Unit Value`. The :guilabel:`New Total Value` is calculated from the
+   quantity. When the line has no journal entry yet, also select the :guilabel:`Journal` and the
+   :guilabel:`Counterpart Account`.
+#. If a part of the received quantity was delivered already, its share of the change is displayed as
+   :guilabel:`Booked as Cost`. Check the :guilabel:`Cost Account`.
+#. Click :guilabel:`Change`.
+
+The cost of the product follows the change. Every change is kept: the :icon:`fa-history`
+:guilabel:`(Change History)` icon of the line lists the old and new values, the date and the user.
+
+The change is refused, with a message that names the reason, when the result could not be booked
+correctly. This is the case, for example, for products with the :guilabel:`Standard Price` costing
+method, for lines that only correct the value of others (landed costs, price differences,
+revaluations), when the value was booked by an invoice, when delivered goods came back from the customer,
+and when the date is in a locked period.
+
+.. screenshot:: inventory-using-valuation-change-layer
+   :menu: Inventory ‣ Reporting ‣ Valuation ‣ (Change Valuation icon of a receipt)
+   :shows: The "Change Valuation" dialog with the New Unit Value and New Total Value on the left, the current
+      values and the quantity on the right, and the message about the part that was delivered already with the
+      Booked as Cost and Cost Account fields.
+   :highlight: The "New Unit Value" and "Booked as Cost" fields (red frames).
+   :data: Setting "Change Valuation Layers" enabled; AVCO or FIFO product with automated valuation, 10 units
+      received at 12.00 and 4 of them delivered to a customer; new unit value 10.00.
+   :module: stock_account
+   :notes: English UI, light theme, 1440px width, crop to the dialog; the user is an accounting administrator.
+
+.. tip::
+   In :ref:`developer mode <developer-mode>`, the same setting adds a :icon:`fa-refresh`
+   :guilabel:`(Recompute)` icon next to the :guilabel:`Cost` on the product form. For products with the
+   :guilabel:`Average Cost (AVCO)` method, it calculates the cost again from the valuation lines.
 
 Inventory valuation journal entries
 -----------------------------------

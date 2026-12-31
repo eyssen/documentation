@@ -15,7 +15,7 @@ Attribute options
 =================
 
 Every attribute (:menuselection:`Products --> Configuration --> Attributes`) has the following
-options. They are part of the standard product management and need no extra installation:
+options. They need no extra installation:
 
 - :guilabel:`Direct Field` — the attribute also becomes a **field of its own** on the product form,
   holding the values assigned to that product. This makes the attribute available as a column, a
@@ -27,7 +27,7 @@ options. They are part of the standard product management and need no extra inst
   optionally, a :guilabel:`Prefix` and a :guilabel:`Suffix`, and the lines are concatenated in
   their :guilabel:`Sequence` order. A typical use is a single *Size* attribute built from a width
   and a length attribute, displayed as `40/32`.
-- :guilabel:`Can be only one variant` — the attribute may contribute at most one value per product,
+- :guilabel:`Can be only one variant` — the attribute may have at most one value on a product,
   so it cannot multiply the number of variants.
 - :guilabel:`Show One Value Variant` — the attribute is shown on a product even when it has only a
   single value, which would otherwise be hidden.
@@ -51,18 +51,18 @@ options. They are part of the standard product management and need no extra inst
 Value filters
 =============
 
-A **value filter** limits which values of one attribute may be chosen, depending on the value
-selected for another attribute — so impossible combinations never appear.
+A **value filter** makes one attribute value depend on another attribute of the same product, so
+that a product cannot be saved with values that do not belong together.
 
-A filter is defined on the attribute whose values it restricts, and names:
+A filter is added to a value, in the :guilabel:`Value Filters` column of the :guilabel:`Attribute
+Values` tab of the attribute, and names:
 
 - the :guilabel:`Attribute Values` it applies to;
-- the :guilabel:`Filter Attribute` whose selection drives the restriction; and
-- the :guilabel:`Filter Values` of that attribute for which the restriction holds.
+- the :guilabel:`Filter Attribute` that the product must also have; and
+- the :guilabel:`Filter Values` of that attribute, at least one of which the product must have.
 
-An attribute with at least one filter is marked with the read-only :guilabel:`Value Filter`
-indicator. The filters apply both in the back office and in the webshop's product configurator, so
-a customer is never offered a combination that cannot be produced.
+The filters are checked when the attributes of a product are edited. If the other attribute or a
+matching value is missing from the product, an error message names what is required.
 
 .. screenshot:: inventory-product-attributes-value-filter
    :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute) ‣ (a value filter)
@@ -124,8 +124,8 @@ An attribute has the following webshop-specific options, built into the standard
   the slider. The option is off for every attribute until it is ticked.
 - :guilabel:`Filter shop by variant stock` — a value selected in the shop filters only finds the
   products that have a variant with that value **in stock**. The option is displayed when the
-  *Website Sale Advanced Stock* app is installed, and is off for every attribute until it is ticked.
-  See :ref:`inventory/warehouses_storage/shop-filter-variant-stock`.
+  :guilabel:`Stock Rules of the Shop` setting of the website is enabled, and is off for every
+  attribute until it is ticked. See :ref:`inventory/warehouses_storage/shop-filter-variant-stock`.
 
 .. screenshot:: inventory-product-attributes-website-options
    :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute)
@@ -148,35 +148,36 @@ default variant is added.
 Supplier colour codes
 =====================
 
-``supplier_color_code`` records, per attribute value and per supplier, the code that supplier uses
-for that value — so a purchase order carries the vendor's own colour code instead of the internal
-name. On an attribute value, a :guilabel:`Supplier Colour Codes` list holds one line per
-:guilabel:`Supplier` with its :guilabel:`Colour Code`, and the matching code is printed on the
-purchase order report for the order's vendor.
-
-.. note::
-   The labels of this module are currently Hungarian in the source code (*Szállítói színkódok*,
-   *Színkód*, *Beszéllító*), so they appear in Hungarian regardless of the interface language.
+Enable :guilabel:`Supplier Color Code` in the :guilabel:`Products` section of
+:menuselection:`Purchase --> Configuration --> Settings` to record, per attribute value and per
+supplier, the code that supplier uses for that value, so a purchase order carries the vendor's own
+colour code. The codes belong to the attributes whose :guilabel:`Display Type` is
+:guilabel:`Color`. The icon next to the :guilabel:`Supplier Color Codes` of a value opens a list
+with one line per :guilabel:`Supplier` and its :guilabel:`Color Code`. The matching code is printed
+below the product on the request for quotation and on the purchase order of that vendor.
 
 .. screenshot:: inventory-product-attributes-supplier-color-code
-   :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute) ‣ (a value) ‣ Supplier Colour Codes
+   :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute) ‣ (a value) ‣ Supplier Color Codes
    :shows: The supplier colour code list of an attribute value, with one line per supplier and the code that
       supplier uses for the value.
    :highlight: The colour-code lines (red frame).
    :data: The colour "Black" with the codes "099" for one supplier and "BK" for another.
    :module: supplier_color_code
-   :notes: English UI, light theme, 1440px width, crop to the list. The field labels appear in Hungarian.
+   :notes: English UI, light theme, 1440px width, crop to the list.
 
 Automatic website categories
 ============================
 
-``product_public_category_rule`` assigns products to webshop categories automatically, from rules
-instead of by hand. A rule (:menuselection:`Website --> eCommerce --> Category Rules`) has a
-:guilabel:`Name`, an :guilabel:`Active` flag, a :guilabel:`Sequence`, the
-:guilabel:`Category` (or categories) it assigns, and the conditions that select the products:
-:guilabel:`Attribute Values`, :doc:`Pricelist Tags <pricing_extensions>` and product tags. An
-:guilabel:`Apply Rules` action re-evaluates every rule and updates the products' website
-categories.
+Enable :guilabel:`Automatic Shop Categories` in the :guilabel:`Shop - Products` section of
+:menuselection:`Website --> Configuration --> Settings` to assign products to webshop categories
+automatically, from rules instead of by hand. A rule (:menuselection:`Website --> eCommerce -->
+Category Rules`) has a :guilabel:`Name`, an :guilabel:`Active` flag, a :guilabel:`Sequence`, the
+:guilabel:`Target Categories` it assigns, and the conditions that select the products:
+:guilabel:`Attribute Values`, :doc:`Pricelist Tags <pricing_extensions>` and :guilabel:`Product
+Tags`. A product must meet every kind of condition that is filled in. For the attribute values, it
+needs one of the values given for each attribute; for the tags, one of the tags is enough. The
+categories are updated when a product is saved, and the :guilabel:`Apply now` button applies the
+rules to the existing products.
 
 .. note::
    The webshop-side effect of these categories is documented with the **Website** application.

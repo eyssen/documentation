@@ -48,7 +48,7 @@ Add a reordering rule to a product
 
 After properly configuring a product, a reordering rule can be added to it by selecting the now
 visible :icon:`fa-refresh` :guilabel:`Reordering Rules` smart button at the top of that product's
-form, then clicking :guilabel:`Create` on the :guilabel:`Reordering Rules` dashboard.
+form, then clicking :guilabel:`New` on the :guilabel:`Reordering Rules` dashboard.
 
 .. tip::
    If the :icon:`fa-refresh` :guilabel:`Reordering Rules` smart button is not visible, click
@@ -83,7 +83,7 @@ defining the following fields:
 - :guilabel:`Trigger` determines how the rule generates purchase orders: :guilabel:`Auto` creates
   the purchase order automatically as soon as the stock falls below the minimum quantity, while
   :guilabel:`Manual` only lists the need on the :guilabel:`Replenishment` dashboard, to be ordered
-  by clicking :guilabel:`Order Once`.
+  by clicking :guilabel:`Order`.
 
 .. screenshot:: purchase-reordering-rule-configuration
    :menu: Purchase ‣ Products ‣ Products ‣ (open a product) ‣ Reordering Rules ‣ Create
@@ -101,12 +101,12 @@ Manually trigger reordering rules using the scheduler
 =====================================================
 
 Reordering rules are automatically triggered by the scheduler, which runs once a day by default. To
-trigger reordering rules manually, turn on developer mode, navigate to :menuselection:`Inventory app
---> Operations --> Procurement: Run Scheduler`. On the pop-up window, confirm the manual action by
-clicking :guilabel:`Run Scheduler`.
+trigger reordering rules manually, turn on developer mode, navigate to :menuselection:`Settings app
+--> Technical --> Scheduled Actions`, open :guilabel:`Procurement: run scheduler`, and click
+:guilabel:`Run Manually`.
 
 .. note::
-   Manually triggering reordering rules will also trigger any other scheduled actions.
+   The scheduler also reserves the products of waiting transfers, not only reordering rules.
 
 Manage reordering rules
 =======================

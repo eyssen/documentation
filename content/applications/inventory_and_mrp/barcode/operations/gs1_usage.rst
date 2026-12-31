@@ -20,13 +20,13 @@ common warehouse items.
    supply chain information (also provided by GS1) to create barcodes in eYssen.
 
 .. important::
-   In this database, the barcode-scan fields used on receipts, deliveries, transfers, and orders
-   (see :doc:`receipts_deliveries`, :doc:`inventory_adjustment`, and :doc:`scan_on_orders`) only
-   match a scanned code against a single product's :guilabel:`Barcode` field. They do **not** split
-   a composite GS1-128 barcode that packs several application identifiers into one scan (for
-   example a product |GTIN| followed by a quantity and a lot number in a single code). Use a plain
-   |GTIN| as the product's barcode as described below, and enter quantities and lot numbers
-   separately on the transfer.
+   The barcode-scan fields used on receipts, deliveries, transfers, and orders (see
+   :doc:`receipts_deliveries`, :doc:`inventory_adjustment`, and :doc:`scan_on_orders`) only match a
+   scanned code against a single product's :guilabel:`Barcode` field. They do **not** split a
+   composite GS1-128 barcode that packs several application identifiers into one scan (for example a
+   product |GTIN| followed by a quantity and a lot number in a single code). Use a plain |GTIN| as
+   the product's barcode as described below, and enter quantities and lot numbers separately on the
+   transfer.
 
 .. seealso::
    - `Purchase GTINs <https://www.gs1.org/standards/get-barcodes>`_
@@ -99,12 +99,12 @@ which is a universally recognized identifying number that is provided by GS1.
 .. _barcode/operations/lot-setup-on-product:
 
 After activating tracking by lots and serial numbers from the settings page, specify that this
-feature is to be applied on each product by navigating to the :guilabel:`Inventory` tab on the
-product form. Under :guilabel:`Tracking`, choose the :guilabel:`By Lots` radio button.
+feature is to be applied on each product by navigating to the :guilabel:`General Information` tab
+on the product form. In the :guilabel:`Track Inventory` field, choose :guilabel:`By Lots`.
 
 .. screenshot:: barcode-gs1-usage-track-by-lots
-   :menu: Inventory ‣ Products ‣ Products ‣ (Fuji Apple) ‣ Inventory
-   :shows: The "Tracking" field set to "By Lots" in the product form's Inventory tab.
+   :menu: Inventory ‣ Products ‣ Products ‣ (Fuji Apple) ‣ General Information
+   :shows: The "Track Inventory" field set to "By Lots" in the product form's General Information tab.
    :highlight: The "By Lots" option (red frame).
    :data: Product "Fuji Apple".
    :module: stock
@@ -135,7 +135,7 @@ example, the following barcode patterns are used:
 
 As with the lot example above, the |GTIN| (application identifier `01`) is what gets set as the
 product's plain :guilabel:`Barcode` field; the weight/quantity segment of a composite GS1 barcode is
-not read automatically by the scan-enabled screens in this database, so the quantity is entered
+not read automatically by the scan-enabled screens, so the quantity is entered
 manually once the product line has been added.
 
 .. seealso::

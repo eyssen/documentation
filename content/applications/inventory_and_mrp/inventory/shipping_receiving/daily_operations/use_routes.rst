@@ -185,7 +185,7 @@ Custom Routes
 -------------
 
 To create a custom route, go to :menuselection:`Inventory --> Configuration --> Routes`, and click
-on :guilabel:`Create`. Next, choose the places where this route can be selected. A route can be
+on :guilabel:`New`. Next, choose the places where this route can be selected. A route can be
 applicable on a combination of places.
 
 .. screenshot:: daily-operations-use-routes-advanced-custom-route
@@ -199,7 +199,7 @@ route accordingly. Then, configure the :guilabel:`Rules` of the route.
 
 If the route is applicable on a product category, the route still needs to be manually set on the
 product category form by going to :menuselection:`Inventory --> Configuration --> Product
-Categories`. Then, select the product category and open the form. Next, click :guilabel:`Edit` and
+Categories`. Then, select the product category and open the form. Next,
 under the :guilabel:`Logistics` section, set the :guilabel:`Routes`.
 
 When applying the route on a product category, all the rules configured in the route are applied to
@@ -261,7 +261,7 @@ Rules
 ~~~~~
 
 The rules are defined on the route form. First, go to :menuselection:`Inventory --> Configuration
---> Routes` and open the desired route form. Next, click :guilabel:`Edit` and in the
+--> Routes` and open the desired route form. Next, in the
 :guilabel:`Rules` section, click on :guilabel:`Add a line`.
 
 .. screenshot:: daily-operations-use-routes-add-new-rules
@@ -308,7 +308,7 @@ source location:
   location.
 - :guilabel:`Trigger Another Rule`: the system tries to find a stock rule to bring the products to
   the source location. The available stock is ignored.
-- :guilabel:`Take From Stock, if Unavailable, Trigger Another Rule`: the products are taken from
+- :guilabel:`Take From Stock, if unavailable, Trigger Another Rule`: the products are taken from
   the available stock of the source location. If there is no stock available, the system tries to
   find a rule to bring the products to the source location.
 

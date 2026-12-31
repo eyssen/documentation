@@ -20,7 +20,7 @@ transferring them to and from inventory is not tracked.
 
    On the :guilabel:`Warehouse Configuration` tab, find the :guilabel:`Manufacture` radio input
    field, and select one of the three options: :guilabel:`Manufacture (1 step)`, :guilabel:`Pick
-   components and then manufacture (2 steps)`, or :guilabel:`Pick components, manufacture and then
+   components then manufacture (2 steps)`, or :guilabel:`Pick components, manufacture, then
    store products (3 steps)`.
 
    .. screenshot:: manufacturing-one-step-warehouse-type
@@ -56,6 +56,12 @@ operations are required for the |MO| being configured, add them to the :guilabel
 :guilabel:`Work Orders` tabs by clicking :guilabel:`Add a line`.
 
 Finally, click :guilabel:`Confirm` to confirm the |MO|.
+
+.. note::
+   On a confirmed |MO|, the quantities in the :guilabel:`To Consume` column are locked. To change
+   them on one |MO|, click :icon:`fa-cog` :guilabel:`(Actions)` and :guilabel:`Lock/Unlock`. To have
+   every |MO| unlocked by default, go to :menuselection:`Manufacturing --> Configuration -->
+   Settings` and enable :guilabel:`Unlock Manufacturing Orders`.
 
 Process manufacturing order
 ===========================

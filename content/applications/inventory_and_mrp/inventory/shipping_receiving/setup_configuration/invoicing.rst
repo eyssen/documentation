@@ -30,14 +30,14 @@ Then, click :guilabel:`Save`.
 Add shipping method
 ===================
 
-Next, configure the the price of each delivery method by going to :menuselection:`Inventory app -->
-Configuration --> Shipping Methods` and click the :guilabel:`Create` button. Doing so opens a form
+Next, configure the price of each delivery method by going to :menuselection:`Inventory app -->
+Configuration --> Delivery Methods` and click the :guilabel:`New` button. Doing so opens a form
 to provide details about the shipping provider, including:
 
-- :guilabel:`Shipping Method` (*required*) the name of the delivery method (e.g. `flat-rate
+- :guilabel:`Delivery Method` (*required*): the name of the delivery method (e.g. `flat-rate
   shipping`, `same day delivery`, etc.).
-- :guilabel:`Provider` (*required*): choose the delivery service, like FedEx, if using a
-  third-party carrier Ensure the integration with the shipping carrier is properly installed and
+- :guilabel:`Provider` (*required*): choose the delivery service, like GLS, if using a
+  third-party carrier. Ensure the integration with the shipping carrier is properly installed and
   select the provider from the drop-down menu.
 
   .. seealso::
@@ -98,7 +98,7 @@ pop-up window.
    :module: delivery
    :notes: English UI, light theme, 1440px width.
 
-Finally, after the product is delivered, click the :guilabel:`Create invoice` button, and an invoice
+Finally, after the product is delivered, click the :guilabel:`Create Invoice` button, and an invoice
 is created that includes the shipping cost that was added earlier.
 
 .. screenshot:: setup-configuration-invoicing-create-invoice
@@ -108,7 +108,7 @@ is created that includes the shipping cost that was added earlier.
    :module: delivery
    :notes: English UI, light theme, 1440px width.
 
-Then, click the :guilabel:`Create and View Invoice` button, and a draft invoice is generated, with
+Then, click the :guilabel:`Create Draft` button, and a draft invoice is generated, with
 the shipping cost included in the :guilabel:`Invoice Lines` tab.
 
 .. screenshot:: setup-configuration-invoicing-invoice-line

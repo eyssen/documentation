@@ -87,7 +87,7 @@ a few fields and tabs in the product form:
 Invoicing policy
 ----------------
 
-The :guilabel:`Invoicing policy` field only shows on the product form if a product is for sale (in
+The :guilabel:`Invoicing Policy` field only shows on the product form if a product is for sale (in
 other words, if :guilabel:`Sales` is ticked, and the **Sales** app is installed).
 
 When configuring a product for sale, it is necessary to choose an

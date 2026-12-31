@@ -106,7 +106,7 @@ To assign the wave to a specific employee, click the :guilabel:`Responsible` fie
 appropriate name from the drop-down list.
 
 To designate a :ref:`Dock location <inventory/shipping_receiving/docks>`, select an option from the
-drop-down menu in the :guilabel:`Docks Location` field.
+drop-down menu in the :guilabel:`Dock Location` field.
 
 .. note::
    The :doc:`dispatch management system <../../shipping_receiving/setup_configuration/dispatch>`

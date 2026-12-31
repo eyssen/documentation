@@ -86,17 +86,21 @@ In the :guilabel:`General Information` tab, edit the :guilabel:`Unit of Measure`
 the unit of measure that the product is sold in. The specified unit is also the unit used to keep
 track of the product's inventory and internal transfers.
 
-Edit the :guilabel:`Purchase UoM` field to specify the unit of measure that the product is purchased
-in.
+Edit the :guilabel:`Purchase Unit` field to specify the unit of measure that the product is
+purchased in.
 
 .. _inventory/uom/advanced:
 
 Advanced units of measure
 =========================
 
-The eYssen *Advanced UoM* module (``eyssen_uom``) extends unit-of-measure categories so that derived
-quantities — surfaces, volumes and specific gravity — can be computed from a length or a weight unit
-instead of being maintained by hand.
+Enable :guilabel:`Physical Units` in the :guilabel:`Units of Measure` section of
+:menuselection:`Settings --> General Settings`. The unit-of-measure categories then have a physical
+type, so that derived quantities — surfaces, volumes and specific gravity — can be computed from a
+length or a weight unit instead of being maintained by hand.
+
+The setting is switched on automatically with the :guilabel:`Product Material` and :guilabel:`Dimensions`
+settings (see :doc:`../product_data`).
 
 Category type
 -------------
@@ -117,45 +121,33 @@ The type decides which reference fields appear on the units inside the category:
 - For a :guilabel:`Specific Gravity` category, each unit gets a :guilabel:`Reference Weight` and a
   :guilabel:`Reference Volume` field (for example `g` and `cm³` for `g/cm³`).
 
-The module also raises the precision of the :guilabel:`Ratio` column to ten decimals, which is
-needed for conversions between volume and specific-gravity units.
+The :guilabel:`Ratio` column has ten decimals, which is needed for conversions between volume and
+specific-gravity units.
 
 .. note::
-   The module adds the :guilabel:`Specific Gravity` and :guilabel:`Time` categories and the `cm³`,
-   `g/cm³`, `kg/m³`, `Month` and `Year` units, if they are not present yet.
+   Switching the setting on adds the :guilabel:`Specific Gravity` and :guilabel:`Time` categories
+   and the `cm³`, `g/cm³`, `kg/m³`, `Month` and `Year` units, if they are not present yet.
 
 .. screenshot:: inventory-uom-category-type
    :menu: Inventory ‣ Configuration ‣ UoM Categories ‣ (a category)
-   :shows: A unit-of-measure category form with the eYssen "Type" field set to "Specific Gravity", and the
+   :shows: A unit-of-measure category form with the "Type" field set to "Specific Gravity", and the
       units table below showing the "Reference Weight" and "Reference Volume" columns filled in for the
       "g/cm³" unit.
    :highlight: The "Type" field and the "Reference Weight" / "Reference Volume" columns (red frames).
    :data: Category "Specific Gravity" with the units "g/cm³" (reference) and "kg/m³".
-   :module: eyssen_uom
+   :module: uom
    :notes: English UI, light theme, 1440px width, crop to the form and the units table.
 
 Conversion to standard units
 ----------------------------
 
-The module can convert a quantity in any unit of a *Length / Distance*, *Surface*, *Volume*, *Weight*
+eYssen can convert a quantity in any unit of a *Length / Distance*, *Surface*, *Volume*, *Weight*
 or *Specific Gravity* category to the standard unit of its type: metre (m), square metre (m²), cubic
-metre (m³), kilogram (kg) and kg/m³. Other modules use this to compute with physical quantities: for
+metre (m³), kilogram (kg) and kg/m³. Other features use this to compute with physical quantities: for
 instance, the density of a material may be entered in g/cm³ or kg/m³, and the weight computed from
 the dimensions of a product is converted into the company's weight unit. Units of the types *Unit*
-and *Time* are not physical quantities; converting them raises the error "The unit of measure cannot be
+and *Time* are not physical quantities; converting them raises the error "The unit of measure ... cannot be
 converted to a physical quantity".
-
-UNECE codes
------------
-
-With the ``uom_unece`` module installed, every unit of measure carries a :guilabel:`UNECE Code`
-field, holding the code of the unit in the standard nomenclature of the United Nations Economic
-Commission for Europe. The codes are pre-loaded for the standard units and are used by electronic
-document formats that require a standardized unit code.
-
-.. note::
-   The Hungarian e-invoicing and electronic reporting formats expect UNECE unit codes. Keep this
-   field filled in on every unit that appears on customer documents.
 
 .. _inventory/product_replenishment/unit-conversion:
 

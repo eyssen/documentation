@@ -66,7 +66,7 @@ while the :guilabel:`Scrap Location` field is set to the :guilabel:`Virtual Loca
 location. If either the source or scrap location should be changed, select a different location from
 their respective drop-down menus.
 
-Enable the :guilabel:`Replenish Scrapped Quantities` checkbox if a picking order should be created
+Enable the :guilabel:`Replenish Quantities` checkbox if a picking order should be created
 to replace the scrapped component upon confirmation of the scrap order. This option should only be
 enabled for warehouses with :doc:`two-step <../basic_setup/two_step_manufacturing>` or
 :doc:`three-step <../basic_setup/three_step_manufacturing>` manufacturing enabled, since components
@@ -77,8 +77,8 @@ process.
    :menu: Manufacturing app --> Operations --> Manufacturing Orders (open an MO) --> Actions -->
       Scrap
    :shows: The "Scrap Products" pop-up window with "Product", "Quantity", "Source Location",
-      "Scrap Location" fields filled in, and the "Replenish Scrapped Quantities" checkbox visible.
-   :highlight: The "Replenish Scrapped Quantities" checkbox.
+      "Scrap Location" fields filled in, and the "Replenish Quantities" checkbox visible.
+   :highlight: The "Replenish Quantities" checkbox.
    :data: Demo company "YourCompany"; component scrapped from a two-step manufacturing MO.
    :module: mrp, stock
    :notes: English UI, light theme, 1440px width.

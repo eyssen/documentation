@@ -4,9 +4,9 @@ Dangerous goods (ADR)
 
 Companies that ship hazardous substances by road in Europe must classify those goods according to
 the *European Agreement concerning the International Carriage of Dangerous Goods by Road* (ADR), and
-must know, for every consignment, how close it is to the exemption threshold of the agreement. Two
-eYssen modules bring that information into the database: the products carry their ADR
-classification, and every transfer shows the resulting **ADR points**.
+must know, for every consignment, how close it is to the exemption threshold of the agreement. In
+eYssen, the products carry their ADR classification, and every transfer shows the resulting **ADR
+points**.
 
 .. seealso::
    `ADR (treaty) <https://en.wikipedia.org/wiki/ADR_(treaty)>`_ and the
@@ -15,8 +15,9 @@ classification, and every transfer shows the resulting **ADR points**.
 Configuration
 =============
 
-Install the *ADR Dangerous Goods* module (``l10n_eu_product_adr``). It ships with the dangerous
-goods catalog — Table A of chapter 3 of the ADR specification — so no data has to be entered before
+Go to :menuselection:`Inventory app --> Configuration --> Settings`, enable :guilabel:`Dangerous Goods
+(ADR)` in the :guilabel:`Products` section, and click :guilabel:`Save`. The dangerous goods catalog —
+Table A of chapter 3 of the ADR specification — is included, so no data has to be entered before
 products can be classified.
 
 .. warning::
@@ -28,7 +29,7 @@ products can be classified.
 Access rights
 -------------
 
-The module defines two access groups, *ADR Goods User* and *ADR Goods Administrator*. Membership of
+There are two access groups, *ADR Goods User* and *ADR Goods Administrator*. Membership of
 one of them is required to see the ADR information on the product form; every Inventory user is
 added to the user group by default. The dangerous goods catalog menus other than
 :guilabel:`Dangerous Goods` itself are only visible in :ref:`developer mode <developer-mode>`.
@@ -81,9 +82,9 @@ whole product, and a variant may also carry no entry at all.
 Extended product data
 ---------------------
 
-Installing the companion module *l10n Eu Product Adr Dangerous Goods*
-(``l10n_eu_product_adr_dangerous_goods``) adds the further data sheets many warehouses and safety
-officers need, on the product variant form:
+The :guilabel:`Storage of Dangerous Goods` setting, displayed under :guilabel:`Dangerous Goods (ADR)`
+once that is enabled, adds the further data many warehouses and safety officers need to the product
+variant form:
 
 - **Packaging**: :guilabel:`Content Packaging` with its unit, :guilabel:`Packaging group`,
   :guilabel:`Label 1`, :guilabel:`Label 2`, :guilabel:`Label 3` and :guilabel:`Flash point(°C)`.

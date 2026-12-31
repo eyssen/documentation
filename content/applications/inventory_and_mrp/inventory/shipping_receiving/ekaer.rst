@@ -10,9 +10,11 @@ notification, and the modifications, corrections, deletions, and the finalizatio
 from the same record.
 
 .. note::
-   - The feature is installed from the :doc:`Apps <../../../general/apps_modules>` dashboard
-     (*EKAER - Electronic Public Road Trade Control System*). It requires the *Inventory* app and the
-     :doc:`Hungarian localization <../../../finance/fiscal_localizations/hungary>`.
+   - To switch the feature on, go to :menuselection:`Accounting --> Configuration --> Settings` and
+     enable :guilabel:`EKAER` in the :guilabel:`Hungarian Invoicing` section. It also installs the
+     *Inventory* app and the delivery methods. The section belongs to the :doc:`Hungarian localization
+     <../../../finance/fiscal_localizations/hungary>`. Switching the feature off deletes all the
+     notifications with their EKÁER numbers.
    - The notifications are found in :menuselection:`Inventory --> Operations --> EKAER
      Notifications`. Inventory users can create, edit, and send them; deleting a notification record
      in eYssen is reserved for inventory administrators.
@@ -25,7 +27,8 @@ Configuration
 =============
 
 Go to :menuselection:`Inventory --> Configuration --> Settings`, to the :guilabel:`EKAER Reporting`
-block. In the :guilabel:`EKAER Notification` setting, tick :guilabel:`EKAER Reporting`, then set:
+block (displayed for Hungarian companies). In the :guilabel:`EKAER Notification` setting, tick
+:guilabel:`EKAER Reporting`, then set:
 
 - :guilabel:`Mode`: :guilabel:`Test Mode` sends the notifications to the test service of the NAV,
   :guilabel:`Live Reporting` to the live (production) service;
@@ -45,7 +48,7 @@ selected :guilabel:`Mode` are used. Click :guilabel:`Save`.
       "Test Access" settings with their user, password, and signature key fields.
    :highlight: The "Mode" field and the "Test Access" setting (red frames).
    :data: Test credentials filled in with throw-away values.
-   :module: eyssen_l10n_hu_ekaer
+   :module: l10n_hu_ekaer
    :notes: English UI, light theme, 1440px width, crop to the block; use a throw-away secret.
 
 The same settings are available on the form of a Hungarian company (:menuselection:`Settings -->
@@ -60,8 +63,10 @@ sending is stopped with *The Hungarian VAT number of the company is not set.* or
 are not set. Please check the Settings.*
 
 .. note::
-   The :guilabel:`EKAER Reporting` option displays the EKÁER settings; the :guilabel:`EKAER
-   Notification` button of the transfers and the menu are available without it.
+   Nothing is sent to the NAV while the :guilabel:`EKAER Reporting` option of the company is off: the
+   sending buttons and :guilabel:`Query` are hidden on the notifications. The :guilabel:`EKAER
+   Notification` button of the transfers and the menu are available without it, so notifications can be
+   prepared in advance.
 
 .. important::
    When a copy of the database is neutralized (e.g., a test or staging copy), the EKÁER reporting is
@@ -116,7 +121,7 @@ The :guilabel:`EKAER` smart button of the transfer opens its notifications.
       smart button showing 1.
    :highlight: The "EKAER Notification" button (red frame).
    :data: Delivery WH/OUT/00012 to an Austrian customer, two products.
-   :module: eyssen_l10n_hu_ekaer
+   :module: l10n_hu_ekaer
    :notes: English UI, light theme, 1440px width.
 
 .. note::
@@ -182,7 +187,7 @@ Exemption`.
       Items tab with two items (VTSZ code, transport purpose, weight, value).
    :highlight: The header buttons and the TCN (red frames).
    :data: Notification EK000014, export to Austria, vehicle ABC-123 (H), TCN E0000000000000.
-   :module: eyssen_l10n_hu_ekaer
+   :module: l10n_hu_ekaer
    :notes: English UI, light theme, 1440px width.
 
 .. _inventory/ekaer/send:
@@ -203,6 +208,10 @@ The buttons of the header send the notification to the NAV and change its :guila
      - :guilabel:`Draft`
      - Sends the notification, after a confirmation. The NAV returns the TCN, and the status
        becomes :guilabel:`Notified`.
+   * - :guilabel:`Send Again`
+     - :guilabel:`Draft`, when the NAV did not answer the first sending
+     - Sends the notification once more, after a confirmation (see
+       :ref:`inventory/ekaer/no-answer`).
    * - :guilabel:`Send Modification`
      - :guilabel:`Notified`, :guilabel:`Modified`
      - Sends the changed data (vehicle, items, ...). Requires the :guilabel:`Modification Reason`.
@@ -261,16 +270,45 @@ Errors and log
 When the NAV rejects a request, its error message is displayed in a *NAV API Error* notification,
 and the status of the notification does not change. When :guilabel:`Do not report to EKAER` is
 ticked, an *EKAER Sending Disabled* notification reminds that nothing was sent. The :guilabel:`Log`
-tab keeps the :guilabel:`Last Error`, the XML of the :guilabel:`Last Request`, and the XML of the
-:guilabel:`Last Response`. The notification also has a chatter for messages and activities.
+tab keeps the :guilabel:`Last Error`, the XML of the :guilabel:`Last Request` (the access data are masked), and
+the XML of the :guilabel:`Last Response`. The notification also has a chatter for messages and activities.
+
+.. _inventory/ekaer/no-answer:
+
+When the NAV does not answer
+----------------------------
+
+If the connection breaks off after the request was sent, or the answer cannot be read, the NAV may
+have received the request. The notification then shows the warning *The NAV may have received the
+last request, but there is no usable answer*, with the name of the request. Look for the
+notification at the NAV before sending anything again:
+
+- If a first sending arrived, do not send it again: a second sending could create a second notification
+  at the NAV. If it did not arrive, click :guilabel:`Send Again`.
+- After a finalization or a deletion, click :guilabel:`Query`: the status returned by the NAV shows
+  whether it was carried out, and the warning disappears.
+- After a modification or a correction, compare the data at the NAV, and send it again if needed.
+
+While a request is waiting for its answer, no other request can be sent about the same notification.
+The :guilabel:`Without an Answer` filter of the list finds the notifications concerned.
+
+.. screenshot:: inventory-ekaer-no-answer
+   :menu: Inventory ‣ Operations ‣ EKAER Notifications ‣ (a draft notification whose sending got no answer)
+   :shows: A draft EKAER notification with the yellow warning about the missing answer above the form and the
+      "Send Again" button in the header.
+   :highlight: The warning and the "Send Again" button (red frames).
+   :data: Draft notification with "Without an Answer" = Notification; EKAER Reporting enabled in Test Mode.
+   :module: l10n_hu_ekaer
+   :notes: English UI, light theme, 1440px width, crop to the header and the first groups.
 
 Automatic status update
 -----------------------
 
 The scheduled action :guilabel:`EKAER: Refresh the status of open notifications` runs once a day and
 queries the NAV for every :guilabel:`Notified`, :guilabel:`Modified`, or :guilabel:`Corrected`
-notification. A notification finalized, deleted, or made inactive at the NAV gets the
-:guilabel:`Finalized`, :guilabel:`Deleted`, or :guilabel:`Inactive` status in eYssen.
+notification of the companies with :guilabel:`EKAER Reporting` enabled. A notification finalized,
+deleted, or made inactive at the NAV gets the :guilabel:`Finalized`, :guilabel:`Deleted`, or
+:guilabel:`Inactive` status in eYssen.
 
 Find the notifications
 ======================
@@ -284,6 +322,6 @@ done on the reference, the TCN, the parties, and the plate number, with the :gui
 :guilabel:`Transport Direction`, or :guilabel:`Date`.
 
 .. seealso::
-   - :doc:`delivery_slips`: the :guilabel:`EKÁER` field printed on the delivery slip is a separate
-     text field; it is not filled in from the notification.
+   - :doc:`delivery_slips`: the :guilabel:`Transport Registration Number` printed on the delivery slip is a
+     separate text field; it is not filled in from the notification.
    - :doc:`../../../finance/fiscal_localizations/hungary`

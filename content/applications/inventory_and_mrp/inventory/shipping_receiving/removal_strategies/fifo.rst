@@ -57,7 +57,7 @@ example, focusing on three lots of white shirts.
 The shirts are from the *All/Clothes* category, where :abbr:`FIFO (First In, First Out)` is set as
 the :guilabel:`Force Removal Strategy`.
 
-The white shirts are tracked :guilabel:`By Lots` in the :guilabel:`Inventory` tab of the product
+The white shirts are tracked :guilabel:`By Lots` in the :guilabel:`General Information` tab of the product
 form.
 
 .. seealso::

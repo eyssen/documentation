@@ -2,8 +2,8 @@
 Out-of-stock ordering
 =====================
 
-By default, eYssen prevents customers and sales teams from being fully aware of stock shortages only
-through the *forecasted* quantity shown on a product. The **Sale Out of Stock Ordering** feature adds
+By default, a stock shortage is only visible in the *forecasted* quantity shown on a product. The
+**Sale Out of Stock Ordering** feature adds
 an explicit, three-state stock status — :guilabel:`Order`, :guilabel:`Preorder` and
 :guilabel:`Backorder` — to every storable product, and lets a company decide, per product and
 company-wide, whether preorder and backorder sales are allowed at all. Sales orders that violate the
@@ -20,7 +20,7 @@ How stock status is determined
    :highlight: The "Sale Stock Status" badge (red frame).
    :data: A storable product with a forecasted quantity of -3 and earlier stock moves, so the status is
       Backorder.
-   :module: eyssen_sale_out_of_stock
+   :module: sale_preorder_backorder
    :notes: English UI, light theme, 1440px width, crop to the section; the badge colour must be visible.
 
 Every **storable** product (:guilabel:`Goods` with :guilabel:`Track Inventory` enabled) gets a :guilabel:`Sale Stock Status`
@@ -50,13 +50,13 @@ and always reflects the latest stock position. How it is calculated depends on t
       "Sale Stock Status" is an editable, coloured selection field instead of a computed badge.
    :highlight: The editable "Sale Stock Status" field (red frame).
    :data: The same product with the manual status set to "Preorder".
-   :module: eyssen_sale_out_of_stock
+   :module: sale_preorder_backorder
    :notes: English UI, light theme, 1440px width, crop to the section.
 
 .. note::
-   :guilabel:`Out of Stock Mode` is a single, company-wide switch. It cannot be set per product —
-   changing it changes how the :guilabel:`Sale Stock Status` badge behaves for **every** storable
-   product at once.
+   :guilabel:`Out of Stock Mode` is a single switch for all companies of the database. It cannot be
+   set per product — changing it changes how the :guilabel:`Sale Stock Status` badge behaves for
+   **every** storable product at once.
 
 Preorder and backorder policies
 ================================
@@ -91,18 +91,17 @@ Configuration
 ==============
 
 .. screenshot:: inventory-out-of-stock-settings
-   :menu: Settings ‣ General Settings ‣ eYssen ERP ‣ Sale
-   :shows: The "Sale" section of the eYssen ERP settings with "Sale Out of Stock Ordering (Preorder,
+   :menu: Sales ‣ Configuration ‣ Settings
+   :shows: The "Quotations & Orders" section of the Sales settings with "Sale Out of Stock Ordering (Preorder,
       Backorder)" enabled and the "Out of Stock Mode", "Preorder Default Policy", "Backorder Default
       Policy", "Preorder Mixed Policy" and "Backorder Mixed Policy" fields visible below it.
    :highlight: The five policy fields (red frame).
    :data: Mode Auto; both default policies Enabled; both mixed policies Not Allowed.
-   :module: eyssen_sale_out_of_stock
+   :module: sale_preorder_backorder
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
-#. Go to :menuselection:`Settings --> General Settings`, open the :guilabel:`eYssen ERP` app tab, and
-   enable :guilabel:`Sale Out of Stock Ordering (Preorder, Backorder)` in the :guilabel:`Sale`
-   section.
+#. Go to :menuselection:`Sales --> Configuration --> Settings`, and enable :guilabel:`Sale Out of
+   Stock Ordering (Preorder, Backorder)` in the :guilabel:`Quotations & Orders` section.
 #. Set the company-wide :guilabel:`Out of Stock Mode` (:guilabel:`Auto` or :guilabel:`Manual`).
 #. Set the default policies: :guilabel:`Preorder Default Policy`, :guilabel:`Backorder Default
    Policy`, :guilabel:`Preorder Mixed Policy` and :guilabel:`Backorder Mixed Policy`.
@@ -125,7 +124,7 @@ per-product :guilabel:`Preorder Policy` / :guilabel:`Backorder Policy` overrides
          selected products.
       :highlight: The "Sale Out of Stock Status" field (red frame).
       :data: Four selected storable products; status set to "Preorder"; Out of Stock Mode is Manual.
-      :module: eyssen_sale_out_of_stock, eyssen_product_bulk_update
+      :module: sale_preorder_backorder, product_bulk_update
       :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 .. _out-of-stock-ordering/usage:
@@ -141,7 +140,7 @@ Usage
    :highlight: The warning banner and the "Sale Stock Status" column (red frames).
    :data: Two lines: one in-stock product (green Order) and one backordered product whose Backorder Policy
       is Disabled.
-   :module: eyssen_sale_out_of_stock
+   :module: sale_preorder_backorder
    :notes: English UI, light theme, 1440px width, crop to the banner and the order lines; the badge colours
       must be visible.
 
@@ -168,7 +167,7 @@ removing the offending line, changing its quantity, or adjusting the product's p
       out of stock status."
    :highlight: The error text (red frame).
    :data: The quotation from the previous screenshot.
-   :module: eyssen_sale_out_of_stock
+   :module: sale_preorder_backorder
    :notes: English UI, light theme, 1440px width, crop to the error dialog.
 
 .. note::
@@ -176,10 +175,3 @@ removing the offending line, changing its quantity, or adjusting the product's p
    stock reservation, delivery routing or invoicing. A :guilabel:`Backorder` or :guilabel:`Preorder`
    line that passes the policy check is sold and delivered exactly like any other order line, once
    the corresponding stock becomes available.
-
-Scope and modules
-==================
-
-- ``eyssen_sale_out_of_stock`` — the :guilabel:`Sale Stock Status` classification (auto/manual), the
-  per-product and company-wide preorder/backorder policies, the mixed-order check, the order-line
-  status badge, and the send/confirm blocking on sales orders.

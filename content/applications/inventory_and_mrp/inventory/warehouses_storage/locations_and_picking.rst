@@ -6,10 +6,11 @@ The standard stock reservation logic treats every internal location the same way
 strategy is chosen: it does not let a warehouse restrict a given transfer (or sales order) to a
 subset of shelves, it has no quick hierarchical/type filter on the locations list, and its built-in
 removal strategies (FIFO, LIFO, closest location, FEFO) cannot be reordered by an arbitrary,
-manually-ranked priority. This page documents four small eYssen modules that close those gaps: two
-that let an operation type, transfer or sales order be pinned to specific **storage categories** for
-picking, one that adds a **search panel** to the locations list, and one that adds a rank-based
-**removal priority** strategy and reflects it on the delivery report.
+manually-ranked priority. Three optional features close those gaps: an operation type, transfer or
+sales order can be pinned to specific **storage categories** for picking, a **location tree**
+filters the locations list, and a rank-based **removal priority** strategy decides the order of the
+locations and is reflected on the printed picking operations. Each one has its own switch in the
+:guilabel:`Stock Rules` section of :menuselection:`Inventory app --> Configuration --> Settings`.
 
 Key features
 ============
@@ -23,10 +24,10 @@ Restricting picking to specific storage categories
       tags field holding one or two storage categories.
    :highlight: The "Allow Pick from Storage Categories" field (red frame).
    :data: Operation type "YourCompany: Delivery Orders"; categories "Forward pick" and "Shelf A".
-   :module: eyssen_stock_location_pickable
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the Locations group.
 
-The ``eyssen_stock_location_pickable`` module adds an :guilabel:`Allow Pick from Storage
+The :guilabel:`Pick from Storage Categories` setting adds an :guilabel:`Allow Pick from Storage
 Categories` field on the operation type, and the same field on the transfer itself.
 
 - On the :guilabel:`Operation Type` form it acts as the **default** for new transfers of that type.
@@ -41,7 +42,7 @@ Categories` field on the operation type, and the same field on the transfer itse
       type, holding one storage category.
    :highlight: The "Allow Pick from Storage Categories" field (red frame).
    :data: Delivery WH/OUT/00001, allowed category "Forward pick".
-   :module: eyssen_stock_location_pickable
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the header fields.
 
 When the field holds one or more categories, reservation only considers stock sitting in a location
@@ -55,7 +56,7 @@ no storage category set at all — locations with a *different* storage category
 
 The filter applies no matter what triggers the reservation: a manual :guilabel:`Check
 Availability`, a chained move, or entering quantities by hand on the :guilabel:`Operations` tab.
-The setting is also carried over to a backorder when one is created.
+The categories are also carried over to a backorder when one is created.
 
 Propagating the restriction from sale orders
 --------------------------------------------
@@ -66,19 +67,15 @@ Propagating the restriction from sale orders
       the shipping information.
    :highlight: The "Allow Pick from Storage Categories" field (red frame).
    :data: Customer "Deco Addict", warehouse "YourCompany HU", allowed category "Forward pick".
-   :module: eyssen_stock_location_pickable_sale
+   :module: sale_stock
    :notes: English UI, light theme, 1440px width, crop to the shipping fields.
 
-The ``eyssen_stock_location_pickable_sale`` module extends the same restriction to the sales flow.
-It adds the :guilabel:`Allow Pick from Storage Categories` field on the :guilabel:`Sales Order`,
-next to :guilabel:`Warehouse` in the shipping information, editable while the order is a
-:guilabel:`Draft`.
+With the Sales application installed, the same setting also adds the :guilabel:`Allow Pick from
+Storage Categories` field on the :guilabel:`Sales Order`, next to :guilabel:`Warehouse` in the
+shipping information, editable while the order is a :guilabel:`Draft`.
 
 When the order is confirmed and the delivery is created, the categories chosen on the order are
 copied onto that delivery automatically — no manual step is needed on the transfer.
-
-.. note::
-   Requires the ``eyssen_stock_location_pickable`` module.
 
 Quick location filtering with the search panel
 ----------------------------------------------
@@ -89,19 +86,17 @@ Quick location filtering with the search panel
       the multi-select "Type" facet with a record count next to each option.
    :highlight: The two search-panel facets (red frame).
    :data: A warehouse with several nested internal locations plus the virtual and partner locations.
-   :module: eyssen_stock_location_searchpanel
+   :module: stock
    :notes: English UI, light theme, 1440px width, full list view with the panel open.
 
-The ``eyssen_stock_location_searchpanel`` module adds a search panel with two facets to the
-locations list:
+The :guilabel:`Location Tree` setting adds a search panel with two facets to the locations list:
 
 - :guilabel:`Location` — a hierarchical filter that drills down the warehouse tree and narrows the
   list to a parent location and everything below it; and
 - :guilabel:`Type` — a multi-select filter on the location type (Internal, Customer, Vendor,
   Inventory Loss, Production, Transit…) with a record count next to each option.
 
-The panel appears automatically on any list that uses the standard locations search view — no
-configuration is required after installation.
+The panel appears on every list that uses the standard locations search view.
 
 Ranking locations for the removal strategy
 ------------------------------------------
@@ -112,11 +107,11 @@ Ranking locations for the removal strategy
       section.
    :highlight: The "Removal Priority" field (red frame).
    :data: Location "WH/Stock/Shelf 1" with removal priority 10.
-   :module: eyssen_stock_removal_priority
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the Logistics section.
 
-The ``eyssen_stock_removal_priority`` module adds a new, custom **removal strategy** alongside the
-built-in FIFO, LIFO, closest-location and FEFO strategies.
+The :guilabel:`Removal Priority` setting adds a further **removal strategy** alongside FIFO, LIFO,
+closest location, least packages and FEFO.
 
 - A :guilabel:`Removal Priority` whole number (default ``1000``) is added to the location, shown on
   the location form next to :guilabel:`Removal Strategy` and as a column on the locations list.
@@ -130,7 +125,7 @@ built-in FIFO, LIFO, closest-location and FEFO strategies.
       among the available strategies.
    :highlight: The "Priority" entry in the drop-down (red frame).
    :data: Product category "All / Saleable".
-   :module: eyssen_stock_removal_priority
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the field and the open drop-down.
 
 When :guilabel:`Priority` is the active removal strategy, the available stock is taken in
@@ -144,17 +139,17 @@ ranked explicitly (for example front-of-shelf bins at ``10`` against bulk overfl
    Quants without a lot are still always sorted after quants with a lot, matching the standard
    behavior for all removal strategies.
 
-The module also adjusts the **Delivery Slip** report: the operations table, which normally lists
-the move lines by source and destination location name, is re-sorted by the source location's
-removal priority first, so the printed pick list follows the same shelf order the reservation used.
+The **Picking Operations** report follows the same order: its operations table, which normally lists
+the move lines by source and destination location name, is sorted by the source location's removal
+priority first, so the printed pick list follows the same shelf order the reservation used.
 
 .. screenshot:: inventory-locations-picking-delivery-slip-order
-   :menu: Inventory ‣ Delivery Orders ‣ (a validated delivery) ‣ Actions ‣ Print ‣ Delivery Slip
-   :shows: The operations table of a printed delivery slip PDF, where the lines are ordered by the removal
+   :menu: Inventory ‣ Delivery Orders ‣ (a ready delivery) ‣ Actions ‣ Print ‣ Picking Operations
+   :shows: The operations table of a printed Picking Operations PDF, where the lines are ordered by the removal
       priority of their source location rather than by location name.
    :highlight: The source-location column showing the priority order (red frame).
    :data: Three move lines from locations with removal priorities 10, 100 and 1000.
-   :module: eyssen_stock_removal_priority
+   :module: stock
    :notes: English UI, light theme; crop of the PDF page to the operations table.
 
 Configuration
@@ -163,29 +158,32 @@ Configuration
 Storage-category picking restriction
 ------------------------------------
 
-#. Enable :doc:`Storage Locations <inventory_management/use_locations>` and
-   :doc:`Storage Categories <../shipping_receiving/daily_operations/storage_category>` in
-   :menuselection:`Inventory --> Configuration --> Settings`: the :guilabel:`Allow Pick from Storage
+#. In :menuselection:`Inventory --> Configuration --> Settings`, enable :guilabel:`Pick from Storage
+   Categories` in the :guilabel:`Stock Rules` section. Also enable :doc:`Storage Locations
+   <inventory_management/use_locations>` and set up :doc:`Storage Categories
+   <../shipping_receiving/daily_operations/storage_category>`: the :guilabel:`Allow Pick from Storage
    Categories` field only has an effect once locations carry a storage category.
 #. Define storage categories and assign them to locations under :menuselection:`Inventory -->
    Configuration --> Warehouse Management --> Storage Categories`, then set each location's
    :guilabel:`Storage Category` field.
 #. Set a default restriction on an operation type under :menuselection:`Inventory -->
    Configuration --> Operations Types --> (open a type) --> Allow Pick from Storage Categories`.
-#. Optionally override the restriction per transfer on the transfer form, or — with
-   ``eyssen_stock_location_pickable_sale`` installed — per sales order in the shipping information
-   before confirming the order.
+#. Optionally override the restriction per transfer on the transfer form, or per sales order in the
+   shipping information before confirming the order.
 
 Location search panel
 ---------------------
 
-No configuration is required. Once ``eyssen_stock_location_searchpanel`` is installed, the
-:guilabel:`Location` and :guilabel:`Type` facets appear on :menuselection:`Inventory -->
-Configuration --> Locations`.
+Enable :guilabel:`Location Tree` in the :guilabel:`Stock Rules` section of :menuselection:`Inventory
+--> Configuration --> Settings`. The :guilabel:`Location` and :guilabel:`Type` facets then appear on
+:menuselection:`Inventory --> Configuration --> Locations`.
 
 Removal priority strategy
 -------------------------
 
+#. In :menuselection:`Inventory --> Configuration --> Settings`, enable :guilabel:`Multi-Step Routes`
+   in the :guilabel:`Warehouse` section, then :guilabel:`Removal Priority` in the :guilabel:`Stock
+   Rules` section; the row is only visible with multi-step routes.
 #. Rank your locations under :menuselection:`Inventory --> Configuration --> Locations`: open each
    location and set its :guilabel:`Removal Priority` (lower numbers are picked first; the default
    is ``1000`` for every location).
@@ -214,22 +212,10 @@ To rank shelves for the priority removal strategy:
 
 #. Set a :guilabel:`Removal Priority` on each candidate location (lower = picked first).
 #. Set the product's category :guilabel:`Force Removal Strategy` to :guilabel:`Priority`.
-#. Deliver the product and confirm that reservation — and the printed delivery slip — picks from
-   the lowest-priority-number location first.
+#. Deliver the product and confirm that reservation — and the printed picking operations — take
+   from the lowest-priority-number location first.
 
 .. tip::
    The locations search panel makes it fast to check this setup: filter the :guilabel:`Locations`
    list to :guilabel:`Internal` locations under the relevant warehouse and compare each location's
    :guilabel:`Removal Priority` and :guilabel:`Storage Category` columns side by side.
-
-Scope and modules
-=================
-
-- ``eyssen_stock_location_pickable`` — the :guilabel:`Allow Pick from Storage Categories` field on
-  operation types and transfers, and the reservation-time storage-category filter.
-- ``eyssen_stock_location_pickable_sale`` — the same field on sales orders, propagated to the
-  delivery automatically on confirmation.
-- ``eyssen_stock_location_searchpanel`` — the :guilabel:`Location` and :guilabel:`Type` search
-  panel on the locations list view.
-- ``eyssen_stock_removal_priority`` — the :guilabel:`Removal Priority` field, the :guilabel:`Priority`
-  removal strategy, and the priority-ordered delivery slip report.

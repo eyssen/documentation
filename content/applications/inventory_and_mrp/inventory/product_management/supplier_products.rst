@@ -4,16 +4,26 @@ Supplier stock and data
 
 The **Inventory** app tracks what *your own* warehouses hold. When a large part of the catalog is
 drop-shipped or bought to order, the decisive question is a different one: **how much does the
-supplier have?** The eYssen *Supplier Product Management* module (usually shortened to *SPM*)
-records the supplier's own stock next to each vendor line of a product, uses it to warn on purchase
-and sales orders, and calculates the expected cost of the next purchase and the expected margin of
-the product and of every sales order line.
+supplier have?** *Supplier Product Management* (usually shortened to *SPM*) records the supplier's
+own stock next to each vendor line of a product, uses it to warn on purchase and sales orders, and
+calculates the expected cost of the next purchase and the expected margin of the product and of
+every sales order line.
 
-.. note::
-   An earlier module, ``eyssen_supplier_product_management``, implements the same supplier-location
-   and supplier-stock model without the minimum-order policy, the order warnings, the GTIN
-   validation, the expected cost and the supplier dashboard. ``supplier_product_management`` supersedes it; only one
-   of the two should be installed.
+To switch it on, go to :menuselection:`Purchase --> Configuration --> Settings`, enable
+:guilabel:`Supplier Product Management` in the :guilabel:`Products` section, and click
+:guilabel:`Save`. Two more settings are then displayed in the same section:
+
+- :guilabel:`Expected Margin`: the :ref:`expected margin <inventory/supplier-products/expected-margin>`
+  of the products and of the sales orders. It also installs the *Sales* app.
+- :guilabel:`Supplier Feeds`: the :doc:`supplier connector <supplier_connectors>`. It also installs the
+  *Inventory* and *eCommerce* apps.
+
+.. screenshot:: inventory-supplier-products-settings
+   :menu: Purchase ‣ Configuration ‣ Settings
+   :shows: The "Products" section of the Purchase settings with Supplier Product Management, Expected Margin and Supplier Feeds enabled.
+   :highlight: The three settings (red frame).
+   :module: supplier_product_management
+   :notes: English UI, light theme, 1440px width, crop to the section.
 
 Supplier locations
 ==================
@@ -159,7 +169,7 @@ EPR fee
 -------
 
 :guilabel:`EPR Fee per Unit` is the extended producer responsibility fee of one unit in the company
-currency. It can be entered by hand. With the Hungarian EPR module installed, it is filled from the
+currency. It can be entered by hand. With the Hungarian EPR feature, it is filled from the
 EPR components of the product, see :ref:`EPR fee in the expected cost
 <l10n_hu/epr/expected-cost>`.
 
@@ -219,6 +229,8 @@ In the product list, both amounts can be added from the optional columns menu, n
 
 Expected margin
 ---------------
+
+This feature needs the :guilabel:`Expected Margin` setting of the *Purchase* app.
 
 The expected margin compares the sales price of a product with its expected purchase cost, before
 anything is bought or sold:

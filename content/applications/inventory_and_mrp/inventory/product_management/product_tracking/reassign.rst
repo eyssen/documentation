@@ -50,27 +50,25 @@ Change traceability setting
 ===========================
 
 Return to the product form (:menuselection:`Inventory app --> Products --> Products`), and switch to
-the :guilabel:`Inventory` tab. In the :guilabel:`Traceability` section, change the
-:guilabel:`Tracking` option from :guilabel:`No Tracking` to :guilabel:`By Lots` or :guilabel:`By
-Unique Serial Number`.
+the :guilabel:`General Information` tab. Change the :guilabel:`Track Inventory` option from
+:guilabel:`By Quantity` to :guilabel:`By Lots` or :guilabel:`By Unique Serial Number`.
 
 .. seealso::
    :doc:`expiration_dates`
 
 .. screenshot:: inventory-reassign-tracking-field
-   :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ Inventory tab
-   :shows: The "Traceability" section of a product form with "Tracking" changed from "No Tracking" to "By
-      Lots".
-   :highlight: The "Tracking" field (red frame).
+   :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ General Information tab
+   :shows: The product form with "Track Inventory" changed from "By Quantity" to "By Lots".
+   :highlight: The "Track Inventory" field (red frame).
    :data: The same product as the previous screenshot, now with zero on hand.
    :module: stock
-   :notes: English UI, light theme, 1440px width, crop to the Traceability section.
+   :notes: English UI, light theme, 1440px width, crop to the General Information tab.
 
 Restore on-hand quantity
 ========================
 
-After manually changing the on-hand quantity to zero and changing the :guilabel:`Tracking` setting
-to lots or serial numbers, restore the quantities by clicking the :guilabel:`On Hand` smart button
+After manually changing the on-hand quantity to zero and changing the :guilabel:`Track Inventory`
+setting to lots or serial numbers, restore the quantities by clicking the :guilabel:`On Hand` smart button
 from the desired product form.
 
 On the :guilabel:`Update Quantity` page, because the on-hand quantity had been previously changed to

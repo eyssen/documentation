@@ -3,11 +3,10 @@ Stock productivity helpers
 =============================
 
 Preparing a stock transfer by hand — adding products one by one, retyping a list from a supplier
-e-mail, checking totals or browsing the product catalog —
-is repetitive and error-prone on transfers with many lines. eYssen ships a small set of independent
-productivity helpers that attach directly to the :guilabel:`Transfer` (``stock.picking``) form to
-speed up exactly these steps. Each helper is a separate, single-purpose module, so a warehouse can
-install only the ones it needs.
+e-mail, checking totals or browsing the product catalog — is repetitive and error-prone on transfers
+with many lines. eYssen has a small set of independent helpers on the transfer form to speed up
+exactly these steps. Each helper has its own setting, so a warehouse can switch on only the ones it
+needs.
 
 Key features
 ============
@@ -19,21 +18,46 @@ Key features
 - **Add products to a transfer from the product catalog**, the same kanban-based picker used
   elsewhere in eYssen for sales and purchase orders.
 - **Scan a product barcode** to add it to a draft transfer.
-- **See the analytic distribution** of each operation line, and find the transfer behind an
-  analytic entry.
 
 Configuration
 =============
 
-These helpers require no settings screen. Once the relevant module is installed, its button,
-field or column appears automatically on the standard :guilabel:`Transfer` form and/or the
-:guilabel:`Transfers` list view (:menuselection:`Inventory --> Transfers`). Every module builds on
-top of the eYssen :guilabel:`Inventory` layer (``eyssen_stock`` and/or ``eyssen_base``).
+Go to :menuselection:`Inventory --> Configuration --> Settings`, enable the helpers to use, and click
+:guilabel:`Save`:
 
-.. note::
-   The bulk-add-products wizard reads Excel files with the ``openpyxl`` Python library, listed in
-   the module's ``requirements.txt``. Make sure it is available in the eYssen environment before
-   using the Excel import format.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 25 45
+
+   * - Setting
+     - Section
+     - What it adds
+   * - :guilabel:`Barcode Scanner`
+     - :guilabel:`Document Line Tools`
+     - A button to add products to a draft transfer with a barcode reader or the camera
+   * - :guilabel:`Add Products in Bulk`
+     - :guilabel:`Document Line Tools`
+     - A button to paste a product list, or load it from a CSV or Excel file
+   * - :guilabel:`Add Previous Items`
+     - :guilabel:`Document Line Tools`
+     - A button to copy the products of an earlier transfer
+   * - :guilabel:`Quantity Totals`
+     - :guilabel:`Document Line Tools`
+     - The total quantities below the lines and in the list of transfers
+   * - :guilabel:`Product Catalog`
+     - :guilabel:`Transfers`
+     - The :guilabel:`Catalog` button to add products from the product catalog
+
+The settings of the :guilabel:`Document Line Tools` section are also available for the sales orders, the
+purchase orders and the invoices, in the settings of the *Sales*, *Purchase* and *Accounting*
+applications. Each application has its own settings.
+
+.. screenshot:: inventory-stock-helpers-settings
+   :menu: Inventory ‣ Configuration ‣ Settings
+   :shows: The "Document Line Tools" section of the Inventory settings with the Barcode Scanner, Add Products in Bulk, Add Previous Items and Quantity Totals settings enabled.
+   :highlight: None.
+   :module: stock
+   :notes: English UI, light theme, 1440px width, crop to the section.
 
 Usage
 =====
@@ -47,22 +71,22 @@ Add items from a previous transfer
       operations block.
    :highlight: The "Add Previous Items" button (red frame).
    :data: Draft transfer WH/INT/00001 with no lines yet.
-   :module: eyssen_add_item_from_previous_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the operations block header.
 
 On a transfer that is still in the :guilabel:`Draft` state, the :guilabel:`Add Previous Items`
-button (files icon, top-right of the operations block) opens a popup where you pick a
-:guilabel:`Previous Stock` transfer to copy lines from. Only transfers other than the current one
+button (files icon, top-right of the operations block) opens a popup where you pick the
+:guilabel:`Previous Transfer` to copy lines from. Only transfers other than the current one
 can be selected, and the picker searches by both the transfer's :guilabel:`Reference` and its
 source document (:guilabel:`Origin`).
 
 .. screenshot:: inventory-stock-helpers-previous-items-wizard
    :menu: Inventory ‣ Transfers ‣ (a draft transfer) ‣ Add Previous Items
-   :shows: The "Add Previous Items" pop-up with the "Previous Stock" field set to another transfer and the
+   :shows: The "Add Previous Items" pop-up with the "Previous Transfer" field set to another transfer and the
       "If Product Duplication" field showing its four choices (Stop, Skip, Replace, Increase).
-   :highlight: The "Previous Stock" and "If Product Duplication" fields (red frame).
+   :highlight: The "Previous Transfer" and "If Product Duplication" fields (red frame).
    :data: Source transfer WH/INT/00001, duplication behaviour "Increase".
-   :module: eyssen_add_item_from_previous_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
 
 Every product line from the selected transfer is copied over, together with its quantity and unit
@@ -87,7 +111,7 @@ Bulk-add products to a transfer
       Previous Items" button.
    :highlight: The "Add Bulk Products" button (red frame).
    :data: Draft transfer WH/INT/00002.
-   :module: eyssen_product_bulk_add_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the operations block header.
 
 The :guilabel:`Add Bulk Products` button (cubes icon), shown next to :guilabel:`Add Previous
@@ -100,7 +124,7 @@ previous transfer.
       ticked, the live Example block and the multi-line paste box filled with three lines.
    :highlight: The "Format", "Based On" and "With Quantity" fields (red frame).
    :data: Three pasted lines of internal reference plus quantity.
-   :module: eyssen_product_bulk_add_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 Three input :guilabel:`Format` options are available:
@@ -117,7 +141,7 @@ Three input :guilabel:`Format` options are available:
       file upload field.
    :highlight: The "Is there a header?" checkbox and the upload field (red frame).
    :data: A semicolon-separated CSV file with a header row.
-   :module: eyssen_product_bulk_add_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 For every format, products are matched with the :guilabel:`Based On` field, which looks products
@@ -143,7 +167,7 @@ Total quantity display
       lines, showing the number of distinct products and one total line per unit of measure.
    :highlight: The "Sum Qty (detailed)" box (red frame).
    :data: A transfer with three product lines in two different units of measure (e.g. 3 kg and 12 Units).
-   :module: eyssen_quantity_total_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the box and the lines above it.
 
 On the :guilabel:`Operations` tab of a transfer, below the product lines, a read-only
@@ -157,7 +181,7 @@ the planned quantities.
    :shows: The Transfers list view with the compact "Sum Qty" column shown next to the Status column.
    :highlight: The "Sum Qty" column (red frame).
    :data: Five transfers with different numbers of lines; the column shows values like "3 P, 42 Qty".
-   :module: eyssen_quantity_total_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, full list view.
 
 The same information is available in a compact one-line form (:guilabel:`Sum Qty`, e.g. *3 P, 42
@@ -172,7 +196,7 @@ Stock catalog
    :shows: The operations line list of a draft transfer with the "Catalog" link next to "Add a line".
    :highlight: The "Catalog" link (red frame).
    :data: Draft transfer WH/INT/00004 with one line.
-   :module: eyssen_stock_catalog
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the bottom of the operations list.
 
 On a draft transfer's :guilabel:`Operations` tab, a :guilabel:`Catalog` link next to
@@ -185,7 +209,7 @@ the same picker used on sales and purchase orders.
       unit price, and the "Back to Picking" button in the top-right.
    :highlight: The "Back to Picking" button and the absence of a price on the cards (red frames).
    :data: Six or seven products, two of them already added to the transfer.
-   :module: eyssen_stock_catalog
+   :module: stock
    :notes: English UI, light theme, 1440px width, full catalog page.
 
 Selecting a quantity for a product on a catalog tile adds or updates the matching operation line
@@ -198,15 +222,13 @@ price on the product tiles, unlike the sales and purchase catalog. Once the tran
 Scan a barcode onto a transfer
 ------------------------------
 
-With the ``eyssen_barcode_stock`` module installed, a draft transfer shows a barcode-scanner button
+With the :guilabel:`Barcode Scanner` setting, a draft transfer shows a barcode-scanner button
 in the header of the operations block. Scanning a product's barcode adds that product to the
 transfer with a quantity of one, or increases the quantity by one if the product already has a
 line; the form reloads so the new quantity is visible immediately. Scanning a code that matches no
 product leaves the transfer unchanged.
 
-The button is only shown while the transfer is in the :guilabel:`Draft` state, and it requires the
-eYssen barcode scanning layer (``eyssen_barcode_base``) and the eYssen
-:guilabel:`Inventory` layer (``eyssen_stock``).
+The button is only shown while the transfer is in the :guilabel:`Draft` state.
 
 .. screenshot:: inventory-stock-helpers-barcode-scanner
    :menu: Inventory ‣ Transfers ‣ (a draft transfer)
@@ -214,45 +236,5 @@ eYssen barcode scanning layer (``eyssen_barcode_base``) and the eYssen
       the scanning dialog it opens.
    :highlight: The barcode-scanner button (red frame).
    :data: Draft transfer WH/INT/00005 with two scanned product lines.
-   :module: eyssen_barcode_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the button and the dialog.
-
-Analytic distribution on a transfer
------------------------------------
-
-The ``analytic_accounts_on_stock_picking`` module shows an :guilabel:`Analytic` column next to the
-product on a transfer's operation lines, using the standard analytic-distribution widget. The value
-is the analytic distribution of the purchase order line the move came from, so the cost centre a
-receipt belongs to is visible without opening the purchase order.
-
-In the other direction, an analytic item gains a :guilabel:`Transfer Reference` field naming the
-transfer it relates to, which makes analytic reporting traceable back to the warehouse operation.
-
-.. screenshot:: inventory-stock-helpers-analytic-distribution
-   :menu: Inventory ‣ Receipts ‣ (a receipt from a purchase order) ‣ Operations tab
-   :shows: The operations lines of a receipt with the "Analytic" column next to the product, showing the
-      analytic distribution inherited from the purchase order line.
-   :highlight: The "Analytic" column (red frame).
-   :data: A receipt generated from a purchase order whose lines carry an analytic distribution.
-   :module: analytic_accounts_on_stock_picking
-   :notes: English UI, light theme, 1440px width, crop to the operation lines.
-
-.. note::
-   The column is read-only: the distribution is taken from the purchase order line and is empty for
-   moves that come from a sales order or that have no source document.
-
-Scope and modules
-==================
-
-- ``eyssen_add_item_from_previous_stock`` — :guilabel:`Add Previous Items` button and wizard to
-  copy product lines from an earlier transfer.
-- ``eyssen_product_bulk_add_stock`` — :guilabel:`Add Bulk Products` button and wizard to import
-  product lines from pasted text, CSV or Excel.
-- ``eyssen_quantity_total_stock`` — the :guilabel:`Sum Qty (detailed)` / :guilabel:`Sum Qty`
-  computed totals on the transfer form and list view.
-- ``eyssen_stock_catalog`` — the :guilabel:`Catalog` button that opens the product catalog picker
-  on a transfer.
-- ``eyssen_barcode_stock`` — the barcode-scanner button that adds scanned products to a draft
-  transfer.
-- ``analytic_accounts_on_stock_picking`` — the :guilabel:`Analytic` column on operation lines and
-  the :guilabel:`Transfer Reference` field on analytic items.

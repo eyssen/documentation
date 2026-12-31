@@ -103,7 +103,7 @@ Order (MTO)` route in the :guilabel:`Routes` section, along with the :guilabel:`
    :module: stock, purchase_stock
    :notes: English UI, light theme, 1440px width, crop to the Routes section.
 
-If the product is purchased from a vendor to fulfill |SOs|, enable the :guilabel:`Can be Purchased`
+If the product is purchased from a vendor to fulfill |SOs|, enable the :guilabel:`Purchase`
 checkbox under the product name. Doing so makes the :guilabel:`Purchase` tab appear alongside the
 other tabs below.
 

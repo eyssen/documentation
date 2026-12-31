@@ -36,7 +36,7 @@ Lot/serial number tracking
 The assignment of lots or serial numbers to newly manufactured products is optional. To optionally
 :doc:`assign lots or serial numbers <../../inventory/product_management/product_tracking>`
 to newly manufactured products, go to the :guilabel:`General Information` tab. In the
-:guilabel:`Tracking` field, select :guilabel:`By Unique Serial Number` or :guilabel:`By Lots`. This
+:guilabel:`Track Inventory` field, select :guilabel:`By Unique Serial Number` or :guilabel:`By Lots`. This
 field only appears once the *Lots & Serial Numbers* feature is enabled in
 :menuselection:`Inventory app --> Configuration --> Settings`.
 

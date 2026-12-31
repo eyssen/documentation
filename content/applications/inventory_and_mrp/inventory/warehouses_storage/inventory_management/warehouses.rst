@@ -19,7 +19,7 @@ Then, select an existing warehouse, or create a new one by clicking :guilabel:`N
 the warehouse form, which contains the following fields:
 
 - :guilabel:`Warehouse` (*required field*): the full name of the warehouse.
-- :guilabel:`Short Name` (*required field*): the abbreviated code for the warehouse (maximum five
+- :guilabel:`Short Name` (*required field*): the abbreviated code for the warehouse (maximum 32
   characters). The short name for the default warehouse in eYssen is `WH`.
 
   .. important::

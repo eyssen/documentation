@@ -12,9 +12,11 @@ from delivery transfers, follow every parcel through the GLS tracking states, co
 delivery (COD), and even turn parcels that bounce back to the sender into return orders (RMAs)
 automatically.
 
-The feature is delivered by the ``eyssen_delivery_gls`` module, with two optional extensions:
-``rma_delivery_gls`` for return automation and ``eyssen_stock_multi_warehouse_delivery_gls`` for
-warehouse-to-warehouse shipments.
+To switch the integration on, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`GLS Shipping Provider` in the :guilabel:`Shipping` section, and click :guilabel:`Save`.
+The setting is displayed once :guilabel:`Delivery Methods` is enabled in the same section. It also
+installs the *eCommerce* and *Inventory* apps. The return orders of parcels that come back have
+their :ref:`own setting <inventory/shipping_receiving/gls-returns>`.
 
 .. seealso::
    - :doc:`third_party_shipper`
@@ -44,11 +46,11 @@ be tried end to end against the separate GLS test system before going live.
 Shipping method configuration
 =============================
 
-Installing ``eyssen_delivery_gls`` creates two ready-made shipping methods, :guilabel:`GLS Parcel
-Shop` and :guilabel:`GLS Home delivery`. To configure them (or to create additional GLS methods),
-go to :menuselection:`Inventory app --> Configuration --> Delivery Methods` and open the method.
-With :guilabel:`Provider` set to :guilabel:`GLS`, two extra tabs appear on the form:
-:guilabel:`Pricing` and :guilabel:`GLS Configuration`.
+With the integration, eYssen creates two ready-made shipping methods, :guilabel:`GLS Parcel Shop`
+and :guilabel:`GLS Home delivery`. To configure them (or to create additional GLS methods), go to
+:menuselection:`Inventory app --> Configuration --> Delivery Methods` and open the method. With
+:guilabel:`Provider` set to :guilabel:`GLS`, two extra tabs appear on the form: :guilabel:`Pricing`
+and :guilabel:`GLS Configuration`.
 
 For the generic fields shared by all carriers — :guilabel:`Delivery Product`, availability
 countries, publishing the method on the website — refer to :doc:`third_party_shipper`. Remember to
@@ -59,7 +61,7 @@ countries, publishing the method on the website — refer to :doc:`third_party_s
    :shows: A GLS shipping method form with Provider set to "GLS" and the "GLS Configuration" tab open, showing the API User, API Password, Test API User, Test API Password and Client number fields, plus the Delivery type selection.
    :highlight: The "GLS Configuration" tab (red frame).
    :data: Shipping method "GLS Home delivery".
-   :module: eyssen_delivery_gls
+   :module: delivery_gls
    :notes: English UI, light theme, 1440px width.
 
 Credentials
@@ -127,7 +129,7 @@ happens to the order's shipping address once a shop is chosen:
    :menu: Inventory ‣ Configuration ‣ Delivery Methods ‣ GLS Parcel Shop
    :shows: The "GLS Configuration" tab of a parcel-shop method, showing the "Delivery type" field set to "Parcel Shop" and the "Create Delivery Address for PS" option below it.
    :highlight: The "Delivery type" and "Create Delivery Address for PS" fields (red frame).
-   :module: eyssen_delivery_gls
+   :module: delivery_gls
    :notes: English UI, light theme, 1440px width.
 
 Pricing
@@ -158,24 +160,22 @@ the order.
 Cash on delivery
 ----------------
 
-Installing the module also creates the GLS-specific :guilabel:`Payment on Delivery` payment
+The integration also creates the GLS-specific :guilabel:`Payment on Delivery` payment
 provider — a COD-style provider that lets the shopper place the order online and pay the courier
 or the parcel shop at handover; the sales order itself is still confirmed in the back office (see
 :doc:`../delivery_payment`). It is created disabled, like any payment provider, and must be
 enabled and published before use.
 
 Both shipped GLS methods pre-list this provider as the only entry of their :guilabel:`Enabled
-payment acquirers` list, so out of the box a GLS delivery offers *only* COD at the payment step —
-as long as no other carrier's COD provider is enabled: the whitelist reliably restricts online
-providers, while COD providers are validated on their own track (shipping-address compatibility).
-Add the shop's card or wire-transfer providers to each method to offer more.
-Shops that run in several countries can keep one :guilabel:`Payment on Delivery` provider per
-country: when the label is created, the cash on delivery amount is collected for any GLS cash on
-delivery provider chosen by the customer, not only for the one that ships with the module. How the
-per-carrier payment filtering and the COD checkout experience work is described in
-:doc:`../delivery_payment`; how the exact amount to collect for each shipment is computed
-(partial shipments, down payments, order-total cap) is described in :doc:`../cash_on_delivery`.
-To hold back deliveries until payment is actually received, see :doc:`../payment_gated_delivery`.
+payment acquirers` list, so out of the box a GLS delivery offers *only* COD at the payment step. Add
+the shop's card or wire-transfer providers to each method to offer more. Shops that run in several
+countries can keep one :guilabel:`Payment on Delivery` provider per country: when the label is
+created, the cash on delivery amount is collected for any GLS cash on delivery provider chosen by
+the customer, not only for the one created by eYssen. How the per-carrier payment filtering
+and the COD checkout experience work is described in :doc:`../delivery_payment`; how the exact
+amount to collect for each shipment is computed (partial shipments, down payments, order-total cap)
+is described in :doc:`../cash_on_delivery`. To hold back deliveries until payment is actually
+received, see :doc:`../payment_gated_delivery`.
 
 .. note::
    The :guilabel:`Payment on Delivery` option only appears at checkout when at least one GLS
@@ -307,6 +307,8 @@ the transfer form.
 - If GLS answers with an error that names one of the additional services, for example because the
   service is not available at the address, the label is created without that service. A note in the
   chatter names the rejected service.
+- The client reference on the label is the name of the package. A parcel without a package, and several
+  packages registered as one GLS shipment, get the reference of the transfer.
 - On success, the transfer stores the :guilabel:`GLS parcel ID` and the :guilabel:`GLS parcel
   number` (one number per package, comma-separated), the label PDF is saved in the :guilabel:`GLS
   label` field and attached to the chatter named after the parcel number, and each package on the
@@ -316,7 +318,8 @@ the transfer form.
   computed for the outgoing transfer at label time and sent to GLS together with the label
   request — one amount covers all packages of the transfer (see :doc:`../cash_on_delivery`). When
   the parcels are registered separately, the whole amount is collected with the first parcel, unless
-  the parcels have their own amounts.
+  the parcels have their own amounts. The reference of the cash on delivery is the number of the posted
+  invoice of the delivery; without a posted invoice, it is the same as the client reference.
 
 .. important::
    **Re-printing creates a new parcel.** The :guilabel:`Print GLS Label` button disappears once a
@@ -362,7 +365,7 @@ without a custom amount then collects nothing.
 Tracking and statuses
 =====================
 
-The module ships a catalogue of 90 GLS parcel states, editable under :menuselection:`Inventory app
+There is a catalogue of 90 GLS parcel states, editable under :menuselection:`Inventory app
 --> Configuration --> GLS Parcel States` (visible to administrators). Each state has a code, a
 translatable name, and a :guilabel:`Delivered State` checkbox; the two "parcel has been delivered"
 states (codes `05` and `92`) come pre-flagged as delivered.
@@ -373,6 +376,11 @@ batch per run, each package at most once per hour by default). The latest status
 state and the status date are stored on the transfer and on the matching package. Users can also
 refresh on demand with the :guilabel:`Update GLS Status` button in the transfer header, or the
 inline :guilabel:`Update` arrow next to the :guilabel:`Parcel state`.
+
+To let the customers follow their parcel, enter the address of the GLS tracking page in the
+:guilabel:`Tracking Link` field of the shipping method, with `<shipmenttrackingnumber>` in place of the
+parcel number. The :guilabel:`Tracking` button of the transfer, the customer portal and the shipping
+email then open the page of the parcel. Without it, they show no link.
 
 Two automations build on the state catalogue:
 
@@ -394,22 +402,25 @@ Two automations build on the state catalogue:
    mapped state name from the catalogue is translatable and is the one to rely on in multilingual
    databases.
 
+.. _inventory/shipping_receiving/gls-returns:
+
 Returns: automatic RMA on return-to-sender
 ==========================================
 
-The optional ``rma_delivery_gls`` module automates the return side of GLS shipping. It is **not**
-installed automatically together with the other modules — auto-creating return orders has
-financial consequences, so an administrator must install it deliberately per database.
+The return side of GLS shipping can be automated too. Because creating return orders automatically has
+financial consequences, it is not switched on together with the GLS integration. To switch it on, go to
+:menuselection:`Sales --> Configuration --> Settings` and enable :guilabel:`Returned GLS Parcels` in the
+:guilabel:`Shipping` section. The setting is displayed once :guilabel:`Returns and Complaints (RMA)` is
+enabled.
 
 Automatic RMA when a parcel bounces
 -----------------------------------
 
 GLS reports parcels that the customer never picked up with the state "The parcel has been returned
-to sender." (codes `23` and `40`). The module pre-flags these two states in its data; the flag is
-a technical field on the state record and is not shown in the :guilabel:`GLS Parcel States` list —
-adjust it in developer mode if a different state set is needed. The module also extends the
-tracking cron to keep polling recently shipped parcels *after* the transfer is done, until they
-reach a delivered or returned state.
+to sender." (codes `23` and `40`). These two states are flagged for it; the flag is a technical
+field of the state and is not shown in the :guilabel:`GLS Parcel States` list. The tracking then
+also follows recently shipped parcels *after* the transfer is done, until they reach a delivered or
+returned state.
 
 When an outgoing customer delivery reaches a flagged state, **one** auto-approved, return-only
 :abbr:`RMA (Return Merchandise Authorization)` is created on its sales order, covering all
@@ -421,7 +432,7 @@ status update retries cleanly. Repeated status updates never create duplicate RM
 GLS return labels
 -----------------
 
-For an approved return RMA, the module generates a GLS **return label**: the customer's address is
+For an approved return RMA, eYssen generates a GLS **return label**: the customer's address is
 the pickup side and the company's address the destination. The RMA's :guilabel:`Return Method`
 selects the GLS return service:
 
@@ -458,9 +469,8 @@ RMA.
 Multi-warehouse transfers
 =========================
 
-The optional ``eyssen_stock_multi_warehouse_delivery_gls`` module adapts the GLS carrier to the
-eYssen multi-warehouse internal-transfer flow, for companies that ship goods **between their own
-warehouses** with GLS:
+Goods moved with :doc:`transfers between warehouses <../../warehouses_storage/multi_warehouse>` can be
+shipped with GLS too. When both features are enabled, there is nothing else to switch on:
 
 - Labels printed for a transfer step of an internal transfer are addressed warehouse-to-warehouse:
   the source warehouse is the sender and the destination warehouse the recipient (each shown as
@@ -471,17 +481,13 @@ warehouses** with GLS:
 - The internal transfers list can be searched by GLS parcel number through its :guilabel:`Tracking
   Number` search field.
 
-Install this bridge only when both the multi-warehouse module and the GLS carrier are in use; it
-has no configuration of its own.
-
 Configuration
 =============
 
 A complete GLS rollout touches the following settings:
 
-#. **Modules**: install ``eyssen_delivery_gls``; add ``rma_delivery_gls`` (return automation — a
-   deliberate, per-database decision) and ``eyssen_stock_multi_warehouse_delivery_gls``
-   (warehouse-to-warehouse shipping) only where needed.
+#. **Settings** (:menuselection:`Sales --> Configuration --> Settings`): enable :guilabel:`GLS Shipping
+   Provider`, and :guilabel:`Returned GLS Parcels` where needed.
 #. **Shipping methods** (:menuselection:`Inventory app --> Configuration --> Delivery Methods`):
    on :guilabel:`GLS Parcel Shop` and :guilabel:`GLS Home delivery`, fill the :guilabel:`GLS
    Configuration` tab (credentials, :guilabel:`Client number`, :guilabel:`Delivery type`,
@@ -496,10 +502,10 @@ A complete GLS rollout touches the following settings:
    on GLS States` for the outgoing operation type.
 #. **State catalogue** (:menuselection:`Inventory app --> Configuration --> GLS Parcel States`):
    review the :guilabel:`Delivered State` flags (codes `05` and `92` by default). With
-   ``rma_delivery_gls``, the non-pickup RMA trigger flags (codes `23` and `40` by default) are
+   :guilabel:`Returned GLS Parcels`, the non-pickup RMA trigger flags (codes `23` and `40` by default) are
    technical fields on the state records, not shown in the list — adjust them in developer mode.
 #. **Scheduled actions**: the transfer- and package-tracking crons run every three hours; the
-   return-tracking cron (with ``rma_delivery_gls``) runs daily.
+   return-tracking cron (with :guilabel:`Returned GLS Parcels`) runs daily.
 #. **System parameters** (:menuselection:`Settings --> Technical --> System Parameters`) tune the
    polling volume. None of these parameters exists by default — the built-in default applies
    until the parameter is created manually with a different value:
@@ -516,8 +522,8 @@ A complete GLS rollout touches the following settings:
         - Minimum minutes between two checks of the same package by the package-tracking cron.
       * - ``gls_done_tracking_batch_size``
         - 25
-        - Maximum done transfers re-polled per run once ``rma_delivery_gls`` enables
-          post-handover polling (60-day window).
+        - Maximum done transfers re-polled per run with :guilabel:`Returned GLS Parcels`
+          (60-day window).
       * - ``gls_return_tracking_check_interval_minutes``
         - 720
         - Minimum minutes between two checks of the same return parcel.
@@ -553,21 +559,8 @@ A typical GLS order runs end to end as follows:
    (see :doc:`../delivery_status_and_dates`) and, if configured on the operation type, the
    transfer validates itself.
 #. If the customer never picks the parcel up and GLS returns it to the sender, an auto-approved
-   return RMA appears on the sales order (with ``rma_delivery_gls``), ready for the refund
+   return RMA appears on the sales order (with :guilabel:`Returned GLS Parcels`), ready for the refund
    decision.
 #. For returns initiated by the customer, the RMA produces a GLS return label — with a locker PIN,
    a parcel-shop drop-off or a courier collection — and the return parcel is tracked daily until
    it arrives back.
-
-Scope and modules
-=================
-
-- ``eyssen_delivery_gls`` — the GLS carrier itself: parcel-shop and home-delivery shipping
-  methods, the checkout and backend map picker, label generation, the 90-state tracking catalogue
-  with auto-validation, the :guilabel:`Payment on Delivery` COD provider and the return-label API.
-- ``rma_delivery_gls`` — return automation on top of the carrier: automatic non-pickup RMAs for
-  returned-to-sender parcels, GLS return labels (locker PIN, parcel shop, courier collection) and
-  daily return-parcel tracking.
-- ``eyssen_stock_multi_warehouse_delivery_gls`` — GLS support for internal transfers between
-  warehouses: warehouse-to-warehouse label addresses, parcel-number continuity across transfer
-  legs and tracking-number search.

@@ -7,11 +7,10 @@ Custom carrier
 Not every parcel leaves the warehouse with an external courier. Goods delivered by the company's
 **own fleet** — a van route, a local driver, a one-off transport — still need a shipping cost on the
 order and a proper address label on every box, but there is no courier API to call and no tracking
-number to fetch. The **Custom** carrier, added by the ``eyssen_delivery_custom`` module, covers
-exactly this case: it behaves like any other delivery method on quotations, in the webshop and on
-delivery orders, while the address labels are generated *in-house* as a printable PDF, with no
-external service involved. A small bridge module, ``eyssen_stock_multi_warehouse_delivery_custom``,
-extends the same labels to warehouse-to-warehouse internal transfers.
+number to fetch. The **Custom** carrier covers exactly this case: it behaves like any other delivery
+method on quotations, in the webshop and on delivery orders, while the address labels are generated
+*in-house* as a printable PDF, with no external service involved. The same labels can be printed for
+internal transfers between warehouses.
 
 .. seealso::
    - :doc:`Add a new delivery method <new_delivery_method>` — the standard fixed-price and
@@ -66,21 +65,24 @@ Configuration
 Carrier record
 --------------
 
-Installing ``eyssen_delivery_custom`` creates a ready-to-use shipping method named
-:guilabel:`Custom`, visible under :menuselection:`Inventory app --> Configuration --> Delivery
-Methods`. Its :guilabel:`Provider` is :guilabel:`Custom` and its :guilabel:`Delivery Product` is
-the :guilabel:`Custom Shipping Product` described below. Additional methods using the same provider
-can be created with :guilabel:`New` by selecting :guilabel:`Custom` in the :guilabel:`Provider`
-field — each with its own delivery product, and therefore its own pricing.
+Go to :menuselection:`Sales --> Configuration --> Settings`, enable :guilabel:`Own Delivery Labels`
+in the :guilabel:`Shipping` section, and click :guilabel:`Save`. The setting is displayed once
+:guilabel:`Delivery Methods` is enabled in the same section. It also installs the *eCommerce* and
+*Inventory* apps. eYssen creates a ready-to-use shipping method named :guilabel:`Custom`, visible
+under :menuselection:`Inventory app --> Configuration --> Delivery Methods`. Its
+:guilabel:`Provider` is :guilabel:`Custom` and its :guilabel:`Delivery Product` is the
+:guilabel:`Custom Shipping Product` described below. Additional methods using the same provider can
+be created with :guilabel:`New` by selecting :guilabel:`Custom` in the :guilabel:`Provider` field —
+each with its own delivery product, and therefore its own pricing.
 
 To offer the method in the webshop, it must also be **published**, like any other carrier.
 
 Shipping product and pricing
 ----------------------------
 
-The module ships a service product, :guilabel:`Custom Shipping Product`, that is added to the sales
-order as the delivery line. The shipping fee charged to the customer is simply **the price of this
-product on the order's pricelist**:
+The service product :guilabel:`Custom Shipping Product` is added to the sales order as the delivery
+line. The shipping fee charged to the customer is simply **the price of this product on the order's
+pricelist**:
 
 - setting the product's :guilabel:`Sales Price` defines a flat default fee;
 - adding :doc:`pricelist rules <../../../../sales/sales/products_prices/prices/pricing>` on the
@@ -96,17 +98,15 @@ product on the order's pricelist**:
 Package types
 -------------
 
-Labels are generated **per package**, so goods must be packed before a label can be printed. The
-module adds a package type, :guilabel:`Custom Box`, whose :guilabel:`Carrier` is set to
-:guilabel:`Custom`; further package types (different box sizes, pallets) can be created under
-:menuselection:`Inventory app --> Configuration --> Package Types` and tagged with the
+One label is printed **per package**. The package type :guilabel:`Custom Box` has :guilabel:`Custom`
+as its :guilabel:`Carrier`; further package types (different box sizes, pallets) can be created
+under :menuselection:`Inventory app --> Configuration --> Package Types` and tagged with the
 :guilabel:`Custom` carrier the same way.
 
-.. important::
-   Always use :guilabel:`Put in Pack` on the delivery order before validating it or printing the
-   label. The label PDF contains one label per package; on a delivery order without packages,
-   label generation fails with an error — no PDF is produced — and validating the transfer fails
-   with it.
+.. note::
+   Use :guilabel:`Put in Pack` on the delivery order before validating it or printing the label if the
+   goods leave in several boxes. A delivery order without packages gets a single label, without a package
+   name.
 
 Paper format
 ------------
@@ -136,7 +136,7 @@ created*), named after the transfer reference, so it can be reprinted at any tim
    :menu: Inventory ‣ Delivery Orders
    :shows: A delivery order whose carrier is a Custom method, showing the "Print Custom Label" button next to the Carrier field, and the "Custom label" field below it.
    :highlight: The "Print Custom Label" button (red frame).
-   :module: eyssen_delivery_custom
+   :module: delivery_custom
    :notes: English UI, light theme, 1440px width.
 
 Each label shows:
@@ -146,13 +146,11 @@ Each label shows:
 - the **package name**, as text and as a barcode, with a counter (for example `2/3` for the second
   of three packages);
 - the transfer's effective date (or its scheduled date when not yet done);
-- the **sender** block (printed as *Feladó:*) — the address of the warehouse the goods leave from,
+- the **sender** block — the address of the warehouse the goods leave from,
   falling back to the company address;
-- the **recipient** block (printed as *Címzett:*) — the customer's delivery address.
-
-.. note::
-   The sender and recipient captions on the printed label are in Hungarian (*Feladó* / *Címzett*),
-   matching the domestic own-fleet use case the label was designed for.
+- the **recipient** block — the customer's delivery address; and
+- the :guilabel:`Quantity Totals` of the transfer, if that :doc:`setting
+  <../../product_management/stock_helpers>` is enabled.
 
 .. important::
    Generate the label from the :guilabel:`Print Custom Label` button or by validating the delivery
@@ -162,19 +160,15 @@ Each label shows:
 Multi-warehouse transfers
 =========================
 
-Companies that move stock between their own warehouses with the eYssen internal-transfer flow can
-use the Custom carrier on those transfers too. The bridge module
-``eyssen_stock_multi_warehouse_delivery_custom`` adjusts only the addresses printed on the label:
-when the delivery order belongs to an internal transfer, the sender block shows the **source
-warehouse's** address and the recipient block the **destination warehouse's** address, instead of
-the company and a customer. Everything else — packing, generation, storage in the
-:guilabel:`Custom label` field — works as described above. Automatic generation at validation
-additionally requires the transfer's operation type to have :guilabel:`Generate Shipping Labels`
-enabled (on by default only for delivery-type operations); the :guilabel:`Print Custom Label`
-button works in any case.
-
-The bridge has no configuration of its own; install it when both the multi-warehouse
-internal-transfer module and ``eyssen_delivery_custom`` are in use.
+Companies that move stock with :doc:`transfers between warehouses
+<../../warehouses_storage/multi_warehouse>` can use the Custom carrier on those transfers too. Only
+the addresses printed on the label differ: when the delivery order belongs to an internal transfer,
+the sender block shows the **source warehouse's** address and the recipient block the **destination
+warehouse's** address, instead of the company and a customer. Everything else — packing, generation,
+storage in the :guilabel:`Custom label` field — works as described above. Automatic generation at
+validation additionally requires the transfer's operation type to have :guilabel:`Generate Shipping
+Labels` enabled (on by default only for delivery-type operations); the :guilabel:`Print Custom
+Label` button works in any case.
 
 Usage
 =====
@@ -191,12 +185,3 @@ Usage
    parcels to the driver.
 #. The sales order's delivery status updates from the validated transfer as usual (see
    :doc:`../delivery_status_and_dates`).
-
-Scope and modules
-=================
-
-- ``eyssen_delivery_custom`` — the :guilabel:`Custom` delivery provider: the seeded shipping
-  method, shipping product, package type and paper format, pricelist-based rating, and the in-house
-  A4 label report with its :guilabel:`Print Custom Label` button.
-- ``eyssen_stock_multi_warehouse_delivery_custom`` — prints source- and destination-warehouse
-  addresses on Custom labels generated for multi-warehouse internal transfers.

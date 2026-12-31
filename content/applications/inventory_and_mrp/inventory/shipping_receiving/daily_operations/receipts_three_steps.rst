@@ -30,8 +30,8 @@ Next, the warehouse needs to be configured for three-step receipts. To do that, 
 :menuselection:`Inventory app --> Configuration --> Warehouses`, and select the desired warehouse to
 be edited. Doing so reveals the detail form for that specific warehouse.
 
-On that :guilabel:`Warehouse` detail form page, select :guilabel:`Receive goods in input, then
-quality and then stock (3 steps)` for :guilabel:`Incoming Shipments`.
+On that :guilabel:`Warehouse` detail form page, select :guilabel:`Receive, Quality Control, then
+Store (3 steps)` for :guilabel:`Incoming Shipments`.
 
 .. screenshot:: daily-operations-receipts-three-steps-incoming-shipments
    :menu: Inventory app ‣ Configuration ‣ Warehouses

@@ -37,13 +37,12 @@ Configuration --> Settings` by clicking the :guilabel:`Attributes` button, or by
 Once on the :guilabel:`Attributes` page, either click into an existing attribute to edit it, or
 click :guilabel:`New` to create a new one, which opens a blank form for customizing an attribute.
 
-Assign an :guilabel:`Attribute Name`, and choose a category from the :guilabel:`Category` field's
-drop-down menu. Then, select the desired options next to the :guilabel:`Display Type` and
-:guilabel:`Variants Creation Mode` fields. Once the desired options are selected, click
+Assign an :guilabel:`Attribute Name`. Then, select the desired options next to the :guilabel:`Display Type` and
+:guilabel:`Variant Creation` fields. Once the desired options are selected, click
 :guilabel:`Add a line` under the :guilabel:`Attribute Values` tab to add a new value.
 
 .. tip::
-   Included on the :guilabel:`Value` row is a :guilabel:`Is custom value` checkbox. If selected,
+   Included on the :guilabel:`Value` row is a :guilabel:`Free text` checkbox. If selected,
    this value will be recognized as a custom value, which allows customers to type special
    customization requests upon ordering a custom variant of a product.
 
@@ -152,7 +151,7 @@ field to add a customer.
 
 Then, under the :guilabel:`Order Lines` tab, click :guilabel:`Add a product`, and select the
 previously-created :abbr:`BoM (bill of materials)` product with variants from the drop-down menu.
-Doing so reveals a :guilabel:`Configure a product` pop-up.
+Doing so reveals a :guilabel:`Configure your product` pop-up.
 
 From the pop-up window, click the desired attribute options to configure the correct variant of the
 product to manufacture. Then, click the green :guilabel:`+` or :guilabel:`-` icons next to the `1`
@@ -160,14 +159,13 @@ to change the quantity to sell and manufacture, if desired.
 
 .. screenshot:: manufacturing-product-variants-variant-popup
    :menu: Sales ‣ Orders ‣ Quotations ‣ New ‣ Order Lines ‣ Add a product
-   :shows: The "Configure a product" pop-up with attribute options selected (e.g. Color: Red) and a quantity of 1.
+   :shows: The "Configure your product" pop-up with attribute options selected (e.g. Color: Red) and a quantity of 1.
    :data: Product "T-Shirt"; variant "Red".
    :module: sale, product
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
-Once all the specifications have been chosen, click :guilabel:`Add`. This will change the pop-up to
-a second :guilabel:`Configure` pop-up, where available optional products will appear, if they have
-been created previously.
+The optional products of the product, if any have been set, are listed at the bottom of the same
+pop-up window.
 
 Once ready, click :guilabel:`Confirm` to close the pop-up.
 
@@ -200,9 +198,9 @@ manufacturing order form to complete the order.
 Then, navigate back to the :abbr:`SO (sales order)` via the breadcrumbs at the top of the page.
 
 Now that the product has been manufactured, click the :guilabel:`Delivery` smart button to deliver
-the product to the customer. From the :guilabel:`Delivery Order` form, click :guilabel:`Validate`,
-then click :guilabel:`Apply` to deliver the product.
+the product to the customer. From the :guilabel:`Delivery Order` form, click :guilabel:`Validate`
+to deliver the product.
 
-To finish the sale, click back to the :abbr:`SO (sales order)` via the :guilabel:`breadcrumbs` at
+To finish the sale, click back to the :abbr:`SO (sales order)` via the breadcrumbs at
 the top of the page again. Then, click :guilabel:`Create Invoice` followed by :guilabel:`Create
-Invoice` again to invoice the customer for the order.
+Draft` to invoice the customer for the order.

@@ -28,7 +28,7 @@ and tick the checkbox next to :guilabel:`Allocation Report for Manufacturing Ord
 For products that are sold, it is also necessary to configure them so they can be included in |SOs|.
 To do so, begin by navigating to :menuselection:`Inventory --> Products --> Products`, and select a
 product. Under the :guilabel:`Product Name` field on the product form, make sure that the
-:guilabel:`Can Be Sold` checkbox is ticked.
+:guilabel:`Sales` checkbox is ticked.
 
 Allocate products
 =================

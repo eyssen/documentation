@@ -443,6 +443,15 @@ in the :guilabel:`Lot/Serial Number` column.
    :notes: English UI, light theme; crop of the PDF page to the order-lines table. Requires "Display Lots &
       Serial Numbers on Delivery Slips" to be enabled.
 
+Display lots on invoices
+========================
+
+To print the delivered lots and serial numbers on the customer invoices too, enable
+:guilabel:`Display Lots & Serial Numbers on Invoices` in the :guilabel:`Valuation` section of
+:menuselection:`Inventory --> Configuration --> Settings`, and click :guilabel:`Save`. The posted
+invoice of a sales order then ends with a table of the products, their quantities, and their lot or
+serial numbers. The numbers of a product appear once it is delivered.
+
 .. _inventory/product_management/lot-labels:
 
 Print lot labels

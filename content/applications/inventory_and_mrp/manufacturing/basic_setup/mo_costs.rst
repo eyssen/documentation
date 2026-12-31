@@ -69,7 +69,7 @@ center; eYssen does not track a hourly cost per individual employee.
 
 .. tip::
    With the accounting features of the *Manufacturing* app enabled, an :guilabel:`Expense Account`
-   field also becomes available on the work center's form, under the :guilabel:`Costing` section.
+   field also becomes available on the work center's form, under the :guilabel:`Costing Information` section.
    This is the account the work center's operating cost is posted to when the |MO| is marked as
    *Done*. If left blank, the expense account of the finished product is used instead.
 

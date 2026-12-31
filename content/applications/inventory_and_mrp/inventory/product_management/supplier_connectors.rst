@@ -14,7 +14,10 @@ Telekom*, *Rodeshop*, *Thomax*, and *Vision Software* (see :ref:`supplier-connec
 Each of them is an ordinary connection created from a template.
 
 .. note::
-   - The connector requires the *Purchase*, *Inventory*, and *eCommerce* apps.
+   - To switch the connector on, enable :guilabel:`Supplier Feeds` in the :guilabel:`Products` section
+     of :menuselection:`Purchase --> Configuration --> Settings`. The setting is displayed once
+     :guilabel:`Supplier Product Management` is enabled. It also installs the *Inventory* and
+     *eCommerce* apps.
    - Its menus are under :menuselection:`Purchase --> SPM --> Connector`.
    - Purchase users can consult the connections, items, runs, and documents. Setting up the
      connections, feeds, and field mappings, launching runs, and seeing the credentials is reserved

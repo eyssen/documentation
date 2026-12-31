@@ -18,8 +18,8 @@ select :menuselection:`Configuration --> Settings`. Under the :guilabel:`Logisti
 the :guilabel:`Dropshipping` checkbox, and :guilabel:`Save` to finish.
 
 Next, go to the :menuselection:`Sales` app, click :menuselection:`Products --> Products` and choose
-an existing product or select :guilabel:`Create` to configure a new one. On the :guilabel:`Product`
-page, make sure that the :guilabel:`Can be Sold` and :guilabel:`Can be Purchased` checkboxes are
+an existing product or select :guilabel:`New` to configure a new one. On the :guilabel:`Product`
+page, make sure that the :guilabel:`Sales` and :guilabel:`Purchase` checkboxes are
 enabled.
 
 .. screenshot:: daily-operations-dropshipping-sold-purchased-checkboxes

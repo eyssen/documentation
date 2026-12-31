@@ -30,8 +30,9 @@ To split items in the same delivery order across multiple packages, begin by nav
 :menuselection:`Inventory --> Delivery Orders`, then select a delivery order that has multiple
 items, a multiple quantity of the same item, or both.
 
-On the :guilabel:`Operations` tab, select the :guilabel:`⁞≣ (menu)` icon in the line of the product
-that will be shipped in the first package.
+On the :guilabel:`Operations` tab, enter in the :guilabel:`Quantity` column how much of each product
+goes in the first package, and `0` for the products that are not in it. For details, such as the lots
+or the location, click the :icon:`fa-list` :guilabel:`(list)` icon at the end of the line.
 
 .. screenshot:: setup-configuration-multipack-product-menu-icon
    :menu: Inventory ‣ Delivery Orders
@@ -40,15 +41,8 @@ that will be shipped in the first package.
    :module: stock
    :notes: English UI, light theme, 1440px width.
 
-This makes a :guilabel:`Detailed Operations` pop-up window appear. In the table at the bottom of the
-pop-up window, the :guilabel:`Reserved` column shows the total quantity of the product included in
-the delivery order.
-
-If the full quantity will be shipped in the first package, enter the number from the
-:guilabel:`Done` column in the :guilabel:`Reserved` column. If less than the full quantity will be
-shipped in the first package, enter a smaller number than the one that appears in the
-:guilabel:`Reserved` column. Click :guilabel:`Confirm` to confirm the :guilabel:`Done` quantities
-and close the pop-up.
+The pop-up window shows the :guilabel:`Demand` of the product, and a table with the quantity taken
+from each location. The :guilabel:`Quantity` can be changed here too.
 
 .. screenshot:: setup-configuration-multipack-detailed-operations
    :menu: Inventory ‣ Delivery Orders
@@ -57,8 +51,7 @@ and close the pop-up.
    :module: stock
    :notes: English UI, light theme, 1440px width.
 
-Repeat the same steps for every item quantity that is included in the first package. Then, click
-:guilabel:`Put In Pack` to create a package with all of the selected items.
+Then, click :guilabel:`Put in Pack` to create a package with these quantities.
 
 .. screenshot:: setup-configuration-multipack-put-in-pack
    :menu: Inventory ‣ Delivery Orders
@@ -67,9 +60,9 @@ Repeat the same steps for every item quantity that is included in the first pack
    :module: stock
    :notes: English UI, light theme, 1440px width.
 
-For the next package, follow the same steps as detailed above, marking the quantity of each item to
-be included in the package as :guilabel:`Done` before clicking :guilabel:`Put In Pack` on the
-delivery order. Continue doing so until the full quantity of all items are added to a package.
+For the next package, raise the :guilabel:`Quantity` of the products by the quantity that goes in it,
+and click :guilabel:`Put in Pack` again: only what is not packed yet goes in the new package. Continue
+doing so until the full quantity of all items is packed.
 
 Finally, after all of the packages have been shipped, click :guilabel:`Validate` to confirm that the
 delivery order has been completed.
@@ -95,10 +88,10 @@ until they are ready to be shipped. Instead, create a backorder for the items be
 
 Begin by shipping the items that will be shipped immediately. If they will be shipped in multiple
 packages, follow the :ref:`steps above <inventory/shipping/multiple-packages>` to package them as
-required. If they will be shipped in a single package, simply mark in the :guilabel:`Done` column
-the quantity of each item being shipped, but **do not** click the :guilabel:`Put In Pack` button.
+required. If they will be shipped in a single package, simply enter in the :guilabel:`Quantity` column
+the quantity of each item being shipped, but **do not** click the :guilabel:`Put in Pack` button.
 
-After all quantities being shipped immediately are marked as :guilabel:`Done`, click the
+After all quantities being shipped immediately are entered, click the
 :guilabel:`Validate` button, and a :guilabel:`Create Backorder?` pop-up window appears. Then, click
 the :guilabel:`Create Backorder` button. Doing so confirms the items being shipped immediately and
 creates a new delivery order for the items that will be shipped later.
@@ -133,9 +126,8 @@ the delivery order.
    :notes: English UI, light theme, 1440px width.
 
 Once the remaining items are ready to be shipped, navigate to the backorder delivery order. The
-items can be shipped in a single package by clicking :guilabel:`Validate` and selecting
-:guilabel:`Apply` on the :guilabel:`Immediate Transfer?` pop-up window that appears, or shipped in
-multiple packages by following the steps detailed in the section above.
+items can be shipped in a single package by clicking :guilabel:`Validate`, or shipped in multiple
+packages by following the steps detailed in the section above.
 
 It is also possible to ship out some of the items while creating another backorder for the rest. To
 do so, simply follow the same steps used to create the first backorder.

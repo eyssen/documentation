@@ -2,9 +2,12 @@
 Count inventory with the scanner
 =================================
 
-The ``eyssen_barcode_app`` module adds an :guilabel:`Inventory Adjustment` flow that lets a
+The *Barcode* app has an :guilabel:`Inventory Adjustment` flow that lets a
 warehouse user pick a location and count what is on the shelf by scanning products, without typing
 quantities into the standard :guilabel:`Physical Inventory` list directly.
+
+To display the app, enable :guilabel:`Barcode App` in the :guilabel:`Operations` section of
+:menuselection:`Inventory --> Configuration --> Settings`.
 
 Select a location
 ==================
@@ -19,7 +22,7 @@ selector.
       warehouse and location-type filters, and a list of matching locations below.
    :highlight: The search field and the location list (red frame).
    :data: A handful of internal locations under warehouse WH.
-   :module: eyssen_barcode_app
+   :module: warehouse_barcode_app
    :notes: English UI, light theme, 1440px width.
 
 Narrow down the list by scanning or typing a location's barcode or name into the search field, by
@@ -42,7 +45,7 @@ location during this session.
       column, and the +/- buttons.
    :highlight: The counted-quantity column and the +/- buttons (red frame).
    :data: Location WH/Stock/Shelf 1 with two demo products already counted.
-   :module: eyssen_barcode_app
+   :module: warehouse_barcode_app
    :notes: English UI, light theme, 1440px width.
 
 Scanning a product's barcode adds it to the table (starting the count at `1`) or increases its

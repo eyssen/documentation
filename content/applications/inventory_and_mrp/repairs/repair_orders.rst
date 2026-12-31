@@ -228,21 +228,21 @@ Once all products have been successfully repaired, the |RO| is completed. To reg
 database, click :guilabel:`End Repair`.
 
 .. note::
-   If all parts added to the |RO| were not used, clicking :guilabel:`End Repair` causes an
-   :guilabel:`Uncomplete Move(s)` pop-up window to appear.
+   If the quantity used of a part differs from the initial demand, clicking :guilabel:`End Repair`
+   causes a confirmation pop-up window to appear.
 
    .. screenshot:: repairs-uncomplete-moves
       :menu: Repairs ‣ (order) ‣ End Repair
-      :shows: The "Uncomplete Move(s)" pop-up window listing a part line with a difference between
-        the initial demand and the quantity used, and "Discard" and "Validate" buttons.
+      :shows: The confirmation pop-up window warning that there is a difference between the initial
+        demand and the quantity used, with its "Ok" and "Cancel" buttons.
       :module: repair
       :notes: English UI, light theme, 1440px width, crop to the pop-up window.
 
    The pop-up window informs the user that there is a difference between the initial demand and the
    actual quantity used for the order.
 
-   If the :guilabel:`Used` quantity should be changed, click :guilabel:`Discard` or close the pop-up
-   window. If the order should be confirmed, click :guilabel:`Validate`.
+   If the :guilabel:`Used` quantity should be changed, click :guilabel:`Cancel` or close the pop-up
+   window. If the order should be confirmed, click :guilabel:`Ok`.
 
 This moves the |RO| to the :guilabel:`Repaired` stage. A :guilabel:`Product Moves` smart button also
 appears above the form.
@@ -377,7 +377,7 @@ documents linked to it:
 .. seealso::
    - :doc:`../../sales/sales/products_prices/returns`
    - :doc:`../../services/equipment/equipment_measuring`
-     for the eYssen *Equipment Management - Measuring Devices* module, which extends the repair
+     for the measuring devices of the *Equipment* app, which extend the repair
      order form with a :guilabel:`Calibration` mode for measuring equipment: see
      :ref:`repairs/repair_orders/calibration` below.
 
@@ -387,13 +387,13 @@ Calibration repair orders
 =========================
 
 .. note::
-   Requires the *Equipment Management - Measuring Devices* module, which depends on the eYssen
-   *Equipment Management* app. See :doc:`../../services/equipment/equipment_measuring` for the
-   module itself.
+   Requires the *Equipment* app with the :guilabel:`Measuring Devices` setting enabled in the
+   :guilabel:`Equipment Types` section of its settings. See
+   :doc:`../../services/equipment/equipment_measuring`.
 
-When this module is installed, ticking the :guilabel:`Calibration` checkbox near the top of a |RO|
-form turns it into a calibration record for a measuring device, and reveals a :guilabel:`Calibration`
-group with the following fields:
+Ticking the :guilabel:`Calibration` checkbox near the top of a |RO| form turns it into a calibration
+record for a measuring device, and reveals a :guilabel:`Calibration` group with the following
+fields:
 
 - :guilabel:`Equipment`: the measuring device being calibrated; required, and restricted to
   equipment of the :guilabel:`Measuring Device` category of the eYssen *Equipment Management* app

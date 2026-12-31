@@ -117,7 +117,7 @@ On the product category's form, in the :guilabel:`Logistics` section, :guilabel:
 can be set to :guilabel:`Reserve Only Full Packagings` or :guilabel:`Reserve Partial Packagings`.
 
 .. important::
-   To see the :guilabel:`Reserve Packaging` field, the :guilabel:`Product Packaging` feature
+   To see the :guilabel:`Reserve Packagings` field, the :guilabel:`Product Packaging` feature
    **must** be enabled. To enable this feature, go to :menuselection:`Inventory app -->
    Configuration --> Settings`, scroll to the :guilabel:`Products` section, tick the
    :guilabel:`Product Packagings` checkbox, and click :guilabel:`Save`.
@@ -185,7 +185,7 @@ Create route
 ------------
 
 On the :guilabel:`Routes` page, click :guilabel:`New`, or select a route that is **not** for a
-warehouse. Next, in the :guilabel:`Applicable on` section, tick the :guilabel:`Packagings` checkbox.
+warehouse. Next, in the :guilabel:`Applicable On` section, tick the :guilabel:`Packagings` checkbox.
 
 .. screenshot:: inventory-packaging-route-form
    :menu: Inventory ‣ Configuration ‣ Routes ‣ New

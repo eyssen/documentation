@@ -118,5 +118,5 @@ frequency of the piece of equipment:
 .. seealso::
    - :doc:`../../services/equipment`
      for the eYssen *Equipment Management* app (product-facing equipment, measuring devices and
-     printers), which can be linked to a maintenance equipment record from this module: see
+     printers), which can be linked to a maintenance equipment record: see
      :doc:`../../services/equipment/integrations`.

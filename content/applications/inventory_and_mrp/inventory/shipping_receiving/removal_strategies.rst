@@ -36,6 +36,10 @@ eYssen automatically select how products are selected for orders:
      - Alphanumeric name of location
      - Quantity closest to fulfilling demand
 
+A further strategy, :guilabel:`Priority`, takes stock from the locations in the order of a number that
+is set on each location. It has to be enabled first, see
+:doc:`../warehouses_storage/locations_and_picking`.
+
 For comprehensive examples for how to use each removal strategy, refer to each individual
 documentation page.
 
@@ -121,8 +125,8 @@ Serial Numbers` to enable the feature.
 
 Next, ensure the intended product is tracked by lots or serial numbers by navigating to the product
 form through :menuselection:`Inventory --> Products --> Products`, and selecting the desired
-product. On the product form, switch to the :guilabel:`Inventory` tab, and under the
-:guilabel:`Tracking` field, select either the :guilabel:`By Unique Serial Number` or :guilabel:`By
+product. On the product form, switch to the :guilabel:`General Information` tab, and in the
+:guilabel:`Track Inventory` field, select either the :guilabel:`By Unique Serial Number` or :guilabel:`By
 Lots` options.
 
 After enabling the features, assign lot or serial numbers to products using an :doc:`inventory
@@ -137,7 +141,7 @@ removal strategies on a location. However, these features are specifically requi
 location removal strategy since it is only applied at the location level.
 
 To activate these features, navigate to :menuselection:`Inventory --> Configuration --> Settings`.
-Under the :guilabel:`Warehouse` heading, enable the :guilabel:`Storage Location` and
+Under the :guilabel:`Warehouse` heading, enable the :guilabel:`Storage Locations` and
 :guilabel:`Multi-Step Routes` features.
 
 .. screenshot:: removal-strategies-enable-location

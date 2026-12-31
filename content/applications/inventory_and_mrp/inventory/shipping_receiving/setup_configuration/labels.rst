@@ -40,15 +40,14 @@ delivery <../daily_operations/delivery_three_steps>`, labels can be triggered to
 validating the picking or packing operation. To do that, go to :menuselection:`Inventory app -->
 Configuration --> Operations Types`, and choose the desired operation.
 
-On the :guilabel:`Operation Type` configuration page, tick the :guilabel:`Print Label` checkbox.
-Enabling this feature ensures that the carrier's shipping label is printed upon validating this
-operation.
+On the operation type form, tick the :guilabel:`Generate Shipping Labels` checkbox. Enabling this
+feature ensures that the carrier's shipping label is generated upon validating this operation.
 
 .. example::
    For :doc:`two-step delivery <../daily_operations/receipts_delivery_two_steps>`, where products
    are placed directly in packages during picking, companies can print shipping labels during
-   picking instead of delivery. eYssen allows users to enable the :guilabel:`Print Label` feature on
-   the `Pick` operation itself to achieve this flexibility.
+   picking instead of delivery. eYssen allows users to enable the :guilabel:`Generate Shipping
+   Labels` feature on the `Pick` operation itself to achieve this flexibility.
 
    .. screenshot:: setup-configuration-labels-pick-print-label
       :menu: Inventory ‣ Configuration ‣ Operations Types

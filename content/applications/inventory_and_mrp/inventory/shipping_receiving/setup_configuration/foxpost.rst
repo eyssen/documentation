@@ -5,15 +5,19 @@ Foxpost integration
 ===================
 
 Foxpost is a Hungarian parcel carrier best known for its nationwide network of parcel machines
-(lockers). The **Delivery Foxpost** module (``eyssen_delivery_foxpost``) connects eYssen to the
-Foxpost web API: it adds a :guilabel:`Foxpost` shipping provider with a *parcel machine (APM)* mode
-and a *home delivery* mode, registers each parcel and downloads its PDF label when the delivery
-order is validated, keeps the parcel status in sync with Foxpost, and ships a dedicated *FoxPost
-COD* cash on delivery (COD) payment provider capped at 150 000 HUF. On the webshop, customers pick
-their parcel machine on the official Foxpost map without leaving checkout.
+(lockers). The integration connects eYssen to the Foxpost web API: it adds a :guilabel:`Foxpost`
+shipping provider with a *parcel machine (APM)* mode and a *home delivery* mode, registers each
+parcel and downloads its PDF label when the delivery order is validated, keeps the parcel status in
+sync with Foxpost, and ships a dedicated *FoxPost COD* cash on delivery (COD) payment provider
+capped at 150 000 HUF. On the webshop, customers pick their parcel machine on the official Foxpost
+map without leaving checkout.
 
 To configure the integration, complete these steps:
 
+#. Go to :menuselection:`Sales --> Configuration --> Settings`, enable :guilabel:`Foxpost Shipping
+   Provider` in the :guilabel:`Shipping` section, and click :guilabel:`Save`. The setting is
+   displayed once :guilabel:`Delivery Methods` is enabled in the same section. It also installs the
+   *eCommerce* and *Inventory* apps.
 #. Get the :ref:`Foxpost API credentials <inventory/shipping_receiving/foxpost-account>`.
 #. :ref:`Set up the shipping method(s) in eYssen <inventory/shipping_receiving/foxpost-method>`.
 #. Optionally, enable the :ref:`FoxPost COD payment provider
@@ -48,8 +52,8 @@ rehearsed without real parcels being created in the production network.
 Shipping method configuration
 =============================
 
-Installing the module creates two ready-made shipping methods: *Foxpost Parcelmachine* (parcel
-machine mode) and *Foxpost Home delivery* (home delivery mode). Both install **unpublished**, with
+The integration creates two ready-made shipping methods: *Foxpost Parcelmachine* (parcel
+machine mode) and *Foxpost Home delivery* (home delivery mode). Both are **unpublished**, with
 a zero price and empty credentials — they are templates to complete rather than working methods.
 
 To configure them (or to create additional ones), go to :menuselection:`Inventory app -->
@@ -70,7 +74,7 @@ For the fields shared by every third-party carrier, such as :guilabel:`Delivery 
    :shows: A Foxpost shipping method form with Provider set to "Foxpost" and the "Foxpost Configuration" tab open, showing the API User, API Password and API key fields and the delivery type selection.
    :highlight: The "Foxpost Configuration" tab (red frame).
    :data: Shipping method "Foxpost Parcelmachine"; use throw-away credentials.
-   :module: eyssen_delivery_foxpost
+   :module: delivery_foxpost
    :notes: English UI, light theme, 1440px width.
 
 Credentials
@@ -158,9 +162,9 @@ either strategy.
 Cash on delivery
 ----------------
 
-The module ships a payment provider named :guilabel:`FoxPost COD, with credit card at parcelmachine
+eYssen creates a payment provider named :guilabel:`FoxPost COD, with credit card at parcelmachine
 or at delivery`, letting the customer pay in cash or by card when picking up the parcel. Like every
-payment provider, it installs disabled: enable and publish it under :menuselection:`Website -->
+payment provider, it is disabled at first: enable and publish it under :menuselection:`Website -->
 Configuration --> eCommerce: Payment Providers` to offer it at checkout.
 
 The provider only appears on the payment step when a published Foxpost shipping method serves the
@@ -187,10 +191,9 @@ account.
 .. important::
    Both preinstalled Foxpost methods list **only** the FoxPost COD provider in their
    :guilabel:`Enabled payment acquirers` whitelist. Out of the box, a customer choosing Foxpost can
-   therefore *only* pay on delivery — as long as no other carrier's COD provider is enabled, since
-   COD providers are validated on their own track (see :doc:`../delivery_payment`). Add the shop's
-   card and wire-transfer providers to each Foxpost method's :guilabel:`Payment Providers` tab to
-   offer them as well.
+   therefore *only* pay on delivery (see :doc:`../delivery_payment`). Add the shop's card and
+   wire-transfer providers to each Foxpost method's :guilabel:`Payment Providers` tab to offer them
+   as well.
 
 Website checkout: choosing a parcel machine
 ===========================================
@@ -282,8 +285,8 @@ Configuration
 
 Summary checklist for a working Foxpost setup:
 
-#. Install the **Delivery Foxpost** module (``eyssen_delivery_foxpost``); the shared delivery,
-   payment, and delivery-status layers install automatically as dependencies.
+#. Enable :guilabel:`Foxpost Shipping Provider` in :menuselection:`Sales --> Configuration -->
+   Settings`.
 #. Get :ref:`test and production API credentials <inventory/shipping_receiving/foxpost-account>`
    from Foxpost.
 #. In :menuselection:`Inventory app --> Configuration --> Delivery Methods`, open *Foxpost
@@ -323,16 +326,3 @@ Usage
 #. The tracking cron keeps the :guilabel:`Parcel state` up to date. When the customer receives the
    parcel, the receipt date is recorded and the order's delivery status updates accordingly (see
    :doc:`../delivery_status_and_dates`).
-
-Scope and modules
-=================
-
-- ``eyssen_delivery_foxpost`` — the Foxpost carrier connector: the *Foxpost* shipping provider with
-  parcel machine (APM) and home delivery modes, the map-based parcel machine picker (checkout and
-  backend), banded/fixed pricing, parcel registration and PDF labels, tracking synchronization, and
-  the *FoxPost COD* payment provider record.
-
-The connector builds on shared eYssen modules documented on their own pages: the per-carrier
-payment filtering and COD checkout experience (:doc:`../delivery_payment`), the dynamic
-per-delivery COD amount (:doc:`../cash_on_delivery`), and the delivered-date tracking
-(:doc:`../delivery_status_and_dates`).

@@ -91,8 +91,9 @@ per metre), plates in kilograms or pieces according to the setting, bolts in uni
   on. The weight of the product therefore equals area x density and follows later changes of the
   material density.
 
-The importer never writes the internal reference itself. When the rules of the *default code* module
-are installed, they code the new product; otherwise the reference stays empty.
+The importer never writes the internal reference itself. When the :ref:`reference rules
+<inventory/product_data/reference-rules>` are switched on, they code the new product; otherwise the
+reference stays empty.
 
 The **bill of materials** is made for a finished product named after the project or the import. It has
 one line per product (quantities of equal products are added up) and the reference ``CAD v1``,
@@ -125,7 +126,7 @@ Create requests for quotation
 -----------------------------
 
 Click :guilabel:`Create RFQs`, choose a :guilabel:`Default vendor` for the products that have no
-vendor, review the materials and confirm. The module creates the missing products, then one **draft**
+vendor, review the materials and confirm. eYssen creates the missing products, then one **draft**
 purchase order per vendor (the first vendor of each product, with its price and the packaging as the
 line packaging), converting the quantities to the purchase unit of measure. Lines without any vendor are
 reported to you. Nothing is confirmed: you confirm the requests for quotation yourself. They are listed

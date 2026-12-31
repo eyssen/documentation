@@ -22,35 +22,35 @@ The following carrier connectors are available:
    :stub-columns: 1
 
    * - Carrier
-     - Module
+     - Setting
      - Region availability
    * - :doc:`GLS <gls>`
-     - *Delivery GLS* (`eyssen_delivery_gls`)
+     - :guilabel:`GLS Shipping Provider`
      - Hungary and GLS parcel-shop countries
    * - :doc:`MPL <mpl>` (Magyar Posta)
-     - *Delivery MPL* (`eyssen_delivery_mpl`)
+     - :guilabel:`MPL (Magyar Posta) Shipping Provider`
      - Hungary
    * - :doc:`Foxpost <foxpost>`
-     - *Delivery Foxpost* (`eyssen_delivery_foxpost`)
+     - :guilabel:`Foxpost Shipping Provider`
      - Hungary
    * - :doc:`Custom carrier <custom>`
-     - *Delivery Custom* (`eyssen_delivery_custom`)
+     - :guilabel:`Own Delivery Labels`
      - Any carrier that accepts a printed label
    * - Mondial Relay
-     - *Mondial Relay* (`delivery_mondialrelay`)
+     - :guilabel:`Mondial Relay` (*Website* settings)
      - France and neighboring countries
 
 .. note::
    Carriers without a connector are still usable: configure them as a :ref:`Fixed Price
    <inventory/shipping/fixed>` or :ref:`Based on Rules <inventory/shipping/rules>` delivery method,
-   or use the :doc:`custom carrier <custom>` module to print a label with the carrier's own layout.
+   or use the :doc:`custom carrier <custom>` to print a label with the carrier's own layout.
 
 Configuration
 =============
 
 To set up a carrier connector, follow these steps:
 
-#. :ref:`Install the shipping connector <inventory/shipping_receiving/shipping-connector>`.
+#. :ref:`Switch on the shipping connector <inventory/shipping_receiving/shipping-connector>`.
 #. :ref:`Set up delivery method <inventory/shipping_receiving/configure-delivery-method>`.
 #. :ref:`Activate production environment <inventory/shipping_receiving/production-env>`.
 #. :ref:`Configure warehouse <inventory/shipping_receiving/configure-source-address>`.
@@ -58,17 +58,22 @@ To set up a carrier connector, follow these steps:
 
 .. _inventory/shipping_receiving/shipping-connector:
 
-Install shipping connector
---------------------------
+Switch on the shipping connector
+--------------------------------
 
-Each carrier connector is a separate module. To install one, :ref:`install the module
-<general/install>` listed in the table above from the :menuselection:`Apps` application (for example,
-`Delivery GLS`). Installing a connector also installs the *Delivery Costs* module it depends on.
+Go to :menuselection:`Sales --> Configuration --> Settings`. In the :guilabel:`Shipping` section,
+enable :guilabel:`Delivery Methods`, and click :guilabel:`Save`. Then enable the setting listed in
+the table above, and save again. A connector also installs the *eCommerce* and *Inventory* apps if
+they are not installed yet. :guilabel:`Mondial Relay` is in the :guilabel:`Delivery` section of
+:menuselection:`Website --> Configuration --> Settings` instead.
 
-.. note::
-   The :guilabel:`Shipping Connectors` block on the :menuselection:`Inventory app --> Configuration
-   --> Settings` page lists connectors that are not part of this database; install the connector
-   modules from :menuselection:`Apps` instead.
+.. screenshot:: setup-configuration-carrier-settings
+   :menu: Sales ‣ Configuration ‣ Settings
+   :shows: The "Shipping" section of the Sales settings with Delivery Methods, GLS Shipping Provider, Foxpost Shipping Provider, MPL (Magyar Posta) Shipping Provider and Own Delivery Labels.
+   :highlight: The four carrier settings (red frame).
+   :data: GLS and MPL enabled.
+   :module: delivery, delivery_gls, delivery_mpl
+   :notes: English UI, light theme, 1440px width, crop to the section.
 
 .. note::
    :doc:`Delivery methods <../setup_configuration>` are also used by the *Sales*, *eCommerce*, and
@@ -80,7 +85,7 @@ Delivery method
 ---------------
 
 To configure the API credentials, and activate the shipping carrier, begin by going to
-:menuselection:`Inventory app --> Configuration --> Shipping Methods`, and select the desired
+:menuselection:`Inventory app --> Configuration --> Delivery Methods`, and select the desired
 delivery method.
 
 .. note::
@@ -101,9 +106,9 @@ delivery method.
 
 .. _inventory/shipping_receiving/shipping-methods-details:
 
-The :guilabel:`Shipping Method` page contains details about the provider, including:
+The form of the delivery method contains details about the provider, including:
 
-- :guilabel:`Shipping Method` (*Required field*): the name of the delivery method (e.g. `GLS Home
+- :guilabel:`Delivery Method` (*Required field*): the name of the delivery method (e.g. `GLS Home
   Delivery`, `GLS ParcelShop`, etc.).
 - :guilabel:`Website`: configure shipping methods for an *eCommerce* page that is connected to a
   specific website in the database. Select the applicable website from the drop-down menu, or leave
@@ -137,15 +142,15 @@ The :guilabel:`Shipping Method` page contains details about the provider, includ
    :menu: Inventory ‣ Configuration ‣ Shipping Methods
    :shows: A delivery method form of a carrier connector, showing the Provider, Integration Level, Delivery Product, Invoicing Policy and Margin on Rate fields.
    :data: Delivery method "GLS Home Delivery", provider GLS.
-   :module: eyssen_delivery_gls
+   :module: delivery_gls
    :notes: English UI, light theme, 1440px width.
 
 **Shipping Method** configuration page for `GLS Home Delivery`.
 
-In the :guilabel:`Configuration` tab, fill out the API credential fields (e.g. API key, password,
-account number, etc.). Depending on the carrier chosen in the :guilabel:`Provider` field, the
-:guilabel:`Configuration` tab contains different required fields. For details about configuring a
-specific carrier's credentials, refer to the following documents:
+In the configuration tab of the carrier (e.g. :guilabel:`GLS Configuration`), fill out the API
+credential fields (e.g. user, password, client number, etc.). The required fields depend on the
+carrier chosen in the :guilabel:`Provider` field. For details about configuring a specific carrier's
+credentials, refer to the following documents:
 
 .. seealso::
    - :doc:`GLS configuration <gls>`
@@ -249,13 +254,10 @@ add the cost of shipping through a carrier connector to a quotation, by clicking
    :notes: English UI, light theme, 1440px width.
 
 In the resulting :guilabel:`Add a shipping method` pop-up window, select the intended carrier from
-the :guilabel:`Shipping Method` drop-down menu. The :guilabel:`Cost` field is automatically filled
-based on:
-
-- the amount specified in the :guilabel:`Total Order Weight` field (if it is not provided, the sum
-  of :ref:`product weights <inventory/shipping_receiving/configure-weight>` in the order is used)
-- the distance between the warehouse's :ref:`source address
-  <inventory/shipping_receiving/configure-source-address>` and the customer's address.
+the :guilabel:`Shipping Method` drop-down menu. The :guilabel:`Cost` is calculated from the pricing
+of the delivery method. A pricing rule based on weight uses the :guilabel:`Total Order Weight`, which
+is filled in with the sum of the :ref:`product weights
+<inventory/shipping_receiving/configure-weight>` in the order.
 
 .. _inventory/shipping_receiving/third-party-rate:
 
@@ -278,7 +280,7 @@ delivery order, by first going to the :menuselection:`Inventory` app. Then, from
 choose the desired delivery order that is not already marked as :guilabel:`Done` or
 :guilabel:`Cancelled`.
 
-In the :guilabel:`Additional info` tab, set the :guilabel:`Carrier` field to the desired shipping
+In the :guilabel:`Additional Info` tab, set the :guilabel:`Carrier` field to the desired shipping
 carrier. When the delivery method is set to :ref:`production mode
 <inventory/shipping_receiving/configure-delivery-method>`, a :guilabel:`Tracking Reference` is
 provided.
@@ -322,10 +324,10 @@ things are not working as expected:
 Debug log
 ---------
 
-Track shipping data inconsistencies by activating debug logging. To do that, go to the delivery
-method's configuration page (:menuselection:`Inventory app --> Configuration --> Shipping
-Method`), and select the desired shipping method. Click the :guilabel:`No Debugging` smart button to
-activate :guilabel:`Debug Requests`.
+A connector that supports debug logging can record what it exchanges with the carrier. The GLS, MPL
+and Foxpost connectors do not record their requests. To activate the logging, go to
+:menuselection:`Inventory app --> Configuration --> Delivery Methods`, select the desired delivery
+method, and click the :guilabel:`No debug` smart button. It changes to :guilabel:`Debug requests`.
 
 .. screenshot:: setup-configuration-third-party-shipper-no-debug
    :menu: Inventory ‣ Configuration ‣ Shipping Methods
@@ -334,7 +336,7 @@ activate :guilabel:`Debug Requests`.
    :module: delivery
    :notes: English UI, light theme, 1440px width.
 
-With :guilabel:`Debug Requests` activated, each time the shipping connector is used to estimate the
+With :guilabel:`Debug requests` activated, each time the shipping connector is used to estimate the
 cost of shipping, records are saved in the :guilabel:`Logging` report. To access the report, turn on
 :ref:`developer mode <developer-mode>`, and go to :menuselection:`Settings app --> Technical -->
 Database Structure section --> Logging`.

@@ -96,17 +96,17 @@ Once ready, confirm the bill by clicking :guilabel:`Confirm` on the :guilabel:`V
    Since the bill control policy is set to *Ordered quantities*, the draft bill can be confirmed as
    soon as it is created, before any products have been received.
 
-Once a payment has been received, click :guilabel:`Register Payment` at the top of the bill to
+Once a payment has been received, click :guilabel:`Pay` at the top of the bill to
 record it.
 
-Doing so causes a :guilabel:`Register Payment` pop-up window to appear, wherein a payment
+Doing so causes a :guilabel:`Pay` pop-up window to appear, wherein a payment
 :guilabel:`Journal` can be chosen, and a :guilabel:`Payment Method` selected.
 
 Additionally, the bill :guilabel:`Amount`, :guilabel:`Payment Date`, and :guilabel:`Memo`
 (:dfn:`Reference Number`) can be edited from this pop-up window, if necessary.
 
 Once ready, click :guilabel:`Create Payment` to finish creating the :guilabel:`Vendor Bill`. Doing
-so displays a green :guilabel:`Paid` banner on the |RfQ| form.
+so displays a green :guilabel:`Paid` banner on the bill.
 
 .. screenshot:: purchase-manage-draft-vendor-bill
    :menu: Purchase ‣ Orders ‣ Purchase Orders ‣ (open a PO) ‣ Create Bill
@@ -157,17 +157,17 @@ This opens a :guilabel:`Vendor Bill` form in the :guilabel:`Draft` state. From h
 date in the :guilabel:`Bill Date` field. Once ready, confirm the bill by clicking
 :guilabel:`Confirm` at the top of the draft.
 
-Once a payment has been received, click :guilabel:`Register Payment` at the top of the bill to
+Once a payment has been received, click :guilabel:`Pay` at the top of the bill to
 record it.
 
-Doing so causes a :guilabel:`Register Payment` pop-up window to appear, wherein a payment
+Doing so causes a :guilabel:`Pay` pop-up window to appear, wherein a payment
 :guilabel:`Journal` can be chosen, and a :guilabel:`Payment Method` selected.
 
 Additionally, the bill :guilabel:`Amount`, :guilabel:`Payment Date`, and :guilabel:`Memo`
 (:dfn:`Reference Number`) can be edited from this pop-up window, if necessary.
 
 Once ready, click :guilabel:`Create Payment` to finish creating the :guilabel:`Vendor Bill`. Doing
-so displays a green :guilabel:`Paid` banner on the |RfQ| form.
+so displays a green :guilabel:`Paid` banner on the bill.
 
 Manage vendor bills in Accounting
 =================================
@@ -194,7 +194,7 @@ These journals are populated based on the configuration on the corresponding :gu
 If necessary, click :guilabel:`Credit Note` to add a credit note to the bill. Additionally, a
 :guilabel:`Bill Reference` number can be added.
 
-Once ready, click :guilabel:`Register Payment`, followed by :guilabel:`Create Payment`, to complete
+Once ready, click :guilabel:`Pay`, followed by :guilabel:`Create Payment`, to complete
 the :guilabel:`Vendor Bill`.
 
 .. tip::
@@ -229,28 +229,27 @@ This selects all existing vendor bills with a :guilabel:`Status` of :guilabel:`P
 
 Click the :icon:`fa-print` :guilabel:`Print` button to print the selected invoices or bills.
 
-Click :guilabel:`Register Payment` to create and process payments for multiple vendor bills at once.
+Click :guilabel:`Pay` to create and process payments for multiple vendor bills at once.
 
 .. note::
    Only payments with their :guilabel:`Status` listed as :guilabel:`Posted` can be billed in
    batches. Payments in the :guilabel:`Draft` stage **must** be posted before they can be included
    in a batch billing.
 
-Clicking :guilabel:`Register Payment` opens a :guilabel:`Register Payment` pop-up window. From the
+Clicking :guilabel:`Pay` opens a :guilabel:`Pay` pop-up window. From the
 pop-up window, select the :guilabel:`Journal` the bills should post to, choose a :guilabel:`Payment
 Date`, and select a :guilabel:`Payment Method`.
 
 There is also the option to :guilabel:`Group Payments` together from this pop-up window, as well. If
 this checkbox is ticked, only one payment is created, instead of one per bill. This option only
-appears if the *Batch Payments* feature is enabled in the settings of the
-:menuselection:`Accounting` app.
+appears if several bills of the same vendor are selected.
 
 Once ready, click the :guilabel:`Create Payment` button. This creates a list of journal entries on a
 separate page. The journal entries on this list are all tied to their corresponding vendor bills.
 
 .. screenshot:: purchase-manage-batch-billing
-   :menu: Accounting ‣ Vendors ‣ Bills ‣ (select several) ‣ Register Payment
-   :shows: The Register Payment pop-up window for several selected vendor bills, with the Journal,
+   :menu: Accounting ‣ Vendors ‣ Bills ‣ (select several) ‣ Pay
+   :shows: The Pay pop-up window for several selected vendor bills, with the Journal,
            Payment Date, and Group Payments fields visible.
    :highlight: The "Group Payments" checkbox (red frame).
    :data: Demo company "YourCompany"; three selected vendor bills.

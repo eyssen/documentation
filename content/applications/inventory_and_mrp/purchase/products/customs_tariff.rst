@@ -5,16 +5,20 @@ Customs tariff and import duty
 Goods bought from outside the European Union pay import duty when they are released for free
 circulation. The rate depends on the **customs tariff code** of the goods and on their **origin**,
 and it changes over time: new free trade agreements, anti-dumping duties, safeguard measures. The
-eYssen *Customs Tariff (EU TARIC)* module (``product_customs_tariff``) keeps the official EU tariff
-in the database, shows the expected import duty on the product form, and gives the duty to the
-:ref:`expected cost <inventory/supplier-products/expected-cost>` of the vendor pricelists.
+*Customs Tariff (EU TARIC)* feature keeps the official EU tariff in the database, shows the expected
+import duty on the product form, and gives the duty to the :ref:`expected cost
+<inventory/supplier-products/expected-cost>` of the vendor pricelists.
 
 Customs duties are the same in every EU country: the Hungarian (NAV) and Spanish (AEAT) tariff
 consultations show the same TARIC data. VAT and excise duties are national and are not part of the
 tariff.
 
+To switch it on, go to :menuselection:`Purchase --> Configuration --> Settings`, enable
+:guilabel:`Customs Tariff (EU TARIC)` in the :guilabel:`Products` section, and click
+:guilabel:`Save`. It also installs the *Sales* and *Inventory* apps and the delivery methods.
+
 .. note::
-   The module gives an estimate for planning, not a customs declaration. Tariff quotas,
+   The feature gives an estimate for planning, not a customs declaration. Tariff quotas,
    company-specific anti-dumping rates (additional codes) and end-use relief are not applied
    automatically; the estimate uses the general rate and says so.
 
@@ -23,7 +27,7 @@ Where the data comes from
 
 The European Commission (DG TAXUD) publishes the TARIC database every month as XLSX extractions in
 the public CIRCABC library *TARIC & Quota Data and Information*. Reuse is authorised under Commission
-Decision 2011/833/EU. The module imports:
+Decision 2011/833/EU. eYssen imports:
 
 - the **nomenclature**: every Combined Nomenclature (CN, 8 digits) and TARIC (10 digits) line with
   its description and its place in the hierarchy;
@@ -113,7 +117,7 @@ vendor pricelist takes them into account (see below).
 How the duty is determined
 ==========================
 
-For a tariff code, an origin and a date, the module takes the measures of the code and of all its
+For a tariff code, an origin and a date, eYssen takes the measures of the code and of all its
 parent lines that are valid on that date and apply to the origin (the country itself, a group it
 belongs to, or ERGA OMNES, unless the country is excluded):
 
@@ -135,6 +139,6 @@ duties in EUR per unit, per 100 kg, per hectolitre and so on.
 Use in the expected purchase cost
 =================================
 
-With the *Supplier Product Management* module installed, every vendor pricelist line calculates its
-import duty from the tariff code of the product. See :ref:`Expected cost
-<inventory/supplier-products/expected-cost>`.
+When :guilabel:`Supplier Product Management` is enabled in the *Purchase* settings, every vendor
+pricelist line calculates its import duty from the tariff code of the product. See :ref:`Expected
+cost <inventory/supplier-products/expected-cost>`.

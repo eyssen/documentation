@@ -96,15 +96,15 @@ name of the new package, then select :guilabel:`Create...`.
 .. screenshot:: inventory-package-destination-package
    :menu: Inventory ‣ Transfers ‣ (a delivery order) ‣ (detailed operations icon)
    :shows: The "Detailed Operations" pop-up for a product, with one line whose "Destination Package" is set
-      to PACK0000001 and "Done" quantity is 12.
+      to PACK0000001 and "Quantity" is 12.
    :highlight: The "Destination Package" cell (red frame).
    :data: Twelve units of "Acoustic Bloc Screen" assigned to package PACK0000001.
    :module: stock
    :notes: English UI, light theme, 1440px width, crop to the pop-up. Caption to convey: twelve units of
       Acoustic Bloc Screen are placed in PACK0000001.
 
-Then, specify the quantity of items to go into the package in the :guilabel:`Done` column. Repeat
-the above steps to place the :guilabel:`Product` in different packages. Once finished, click
+Then, specify the quantity of items to go into the package in the :guilabel:`Quantity` column.
+Repeat the above steps to place the :guilabel:`Product` in different packages. Once finished, click
 :guilabel:`Confirm` to close the window.
 
 .. seealso::

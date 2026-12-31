@@ -12,24 +12,27 @@ This feature adds an :guilabel:`Invoicing` action directly on stock transfers, a
 indicator per transfer, and a permanent two-way link between pickings and the invoices/vendor bills
 generated from them.
 
+To switch the feature on, go to :menuselection:`Inventory app --> Configuration --> Settings`, enable
+:guilabel:`Invoicing from Picking` in the :guilabel:`Operations` section, and click :guilabel:`Save`.
+
 
 Invoice status on stock transfers
 ==================================
 
 .. screenshot:: invoicing-from-transfers-picking-list-status
-   :menu: Inventory ‣ Deliveries ‣ Filters ‣ To be Invoice
-   :shows: Inventory app, Deliveries list view, with the "Invoice Status" column visible (badges: Not invoiced / To Invoice / Fully Invoiced / Over Invoiced) and the "To be Invoice" filter applied.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :menu: Inventory ‣ Operations ‣ Deliveries
+   :shows: Inventory app, Deliveries list view, with the "Invoice Status" column visible (badges: Not invoiced / To Invoice / Fully Invoiced / Over Invoiced).
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
-Every :guilabel:`stock.picking` (delivery, receipt or internal transfer) gets an
+Every transfer (delivery, receipt or internal transfer) gets an
 :guilabel:`Invoice Status` field with five possible values: :guilabel:`Not invoiced`,
 :guilabel:`To Invoice`, :guilabel:`Fully Invoiced`, :guilabel:`Over Invoiced`, and
 :guilabel:`No need to invoice`. It is computed by comparing the total quantity moved on the
 transfer's operations against the quantity already picked up by invoice lines, and is shown as a
 colored badge on both the transfers list and the transfer form.
 
-The list view also gets a :guilabel:`Direction` concept exposed as :guilabel:`Type of Operation`
+The list view also gets a :guilabel:`Type of Operation`
 (:guilabel:`Receipt`, :guilabel:`Delivery` or :guilabel:`Internal Transfer`), a
 :guilabel:`To be Invoice` quick filter, and a :guilabel:`Group By: Invoice State` option, so
 accounting can quickly find every completed transfer that is still waiting to be billed.
@@ -43,8 +46,8 @@ Creating an invoice directly from one or more transfers
 
 .. screenshot:: invoicing-from-transfers-picking-form-button
    :menu: Inventory ‣ Deliveries ‣ open a Done transfer
-   :shows: A validated (Done) outgoing delivery form, showing the "Számlázás" header button, the "Invoice Status" field next to Source Document, and the "Invoiced" quantity column on the operations list.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :shows: A validated (Done) outgoing delivery form, showing the "Invoicing" header button, the "Invoice Status" field next to Source Document, and the "Invoiced" quantity column on the operations list.
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 A completed transfer whose :guilabel:`Invoice Status` is :guilabel:`Not invoiced` or
@@ -53,8 +56,8 @@ transfers can be selected and invoiced together in one click.
 
 .. screenshot:: invoicing-from-transfers-bulk-invoice-action
    :menu: Inventory ‣ Deliveries ‣ select rows ‣ Actions (gear icon)
-   :shows: Deliveries list view with several Done rows for the same customer selected via checkboxes, and the gear/Actions menu open showing the "Számlázás" action.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :shows: Deliveries list view with several Done rows for the same customer selected via checkboxes, and the gear/Actions menu open showing the "Invoicing" action.
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 When triggered — on one picking or on a multi-selection — the action:
@@ -83,7 +86,7 @@ Adding delivery-note lines to an existing invoice
 .. screenshot:: invoicing-from-transfers-add-from-deliveries
    :menu: Accounting ‣ Customer Invoices ‣ New ‣ set Customer
    :shows: A draft customer invoice (or vendor bill) form with a customer set, showing the "Add Products from Delivery Notes" button above the invoice lines table.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 Invoices do not have to originate from a transfer. Any draft invoice or vendor bill that already has
@@ -94,7 +97,7 @@ to that partner's **Done** transfers that are not yet fully invoiced (excluding 
 .. screenshot:: invoicing-from-transfers-select-deliveries-wizard
    :menu: from the invoice form, click "Add Products from Delivery Notes"
    :shows: The "Selection of Delivery Notes" popup wizard, listing candidate Done/unbilled transfers for the invoice's partner, with one or more rows selected and the "Loading Items" button visible.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 After picking one or more transfers and clicking :guilabel:`Loading Items`, the wizard adds one
@@ -132,7 +135,7 @@ Picking–invoice traceability
 .. screenshot:: invoicing-from-transfers-invoice-lines-detail
    :menu: invoice form ‣ Invoice Lines tab, after loading lines from the wizard
    :shows: The resulting invoice's Invoice Lines tab, with the "Delivery Note" column and the green/red truck "fully delivered" icon column visible next to the product lines.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 Every invoice line created from a transfer — whether through the :guilabel:`Invoicing` button above,
@@ -151,9 +154,9 @@ places:
   there is only one, or as a filtered list when there are several;
 
 .. screenshot:: invoicing-from-transfers-invoice-picking-smart-buttons
-   :menu: open an already-invoiced transfer, and the invoice created from it
-   :shows: Two linked records side by side (or two crops): the picking form with the "Invoices" smart button (pencil-square icon) in the button box, and the invoice form with the "Pickings" smart button (truck icon) in its button box.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :menu: open an already-invoiced transfer
+   :shows: An invoiced delivery with the "Invoices" smart button (pencil-square icon) in the button box.
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 - once a stock move is done and has an invoice line linked to it, its quantity can no longer be
@@ -172,7 +175,7 @@ Purchase order invoicing
 .. screenshot:: invoicing-from-transfers-purchase-bill-link
    :menu: Purchase ‣ a confirmed order ‣ Create Bill ‣ post the bill ‣ open the bill form
    :shows: A posted vendor bill created from a confirmed purchase order, with the "Pickings" smart button in the button box.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 The same traceability applies on the purchase side: creating a vendor bill from a purchase order
@@ -191,9 +194,9 @@ Excluding a transfer from invoicing
 =======================================
 
 .. screenshot:: invoicing-from-transfers-no-need-to-invoice
-   :menu: open a transfer ‣ Other Info tab ‣ scroll to the Számlázás group
-   :shows: Picking form, "Other Info" tab, "Számlázás" group, with "No need to invoice" checked and a "Reason" filled in.
-   :module: eyssen_stock_picking_invoice_link, eyssen_purchase_stock_picking_invoice_link
+   :menu: open a transfer ‣ Other Info tab ‣ scroll to the Invoicing group
+   :shows: Picking form, "Other Info" tab, "Invoicing" group, with "No need to invoice" checked and a "Reason" filled in.
+   :module: stock_picking_invoice_link, purchase_stock_picking_invoice_link
    :notes: English UI, light theme, 1440px width.
 
 A transfer that will never be billed — a sample shipment, an internal correction, and so on — can be
@@ -203,7 +206,7 @@ and removes it from the :guilabel:`To be Invoice` filter and from the :guilabel:
 scope.
 
 .. important::
-   Only users in the **Invoicing/Accounting Manager** group (``account.group_account_manager``) are
+   Only users in the **Invoicing/Accounting Manager** group are
    allowed to set or clear this flag; anyone else attempting to edit it gets a permission error.
 
 Delivery notes on the printed invoice
@@ -211,10 +214,10 @@ Delivery notes on the printed invoice
 
 .. screenshot:: invoicing-from-transfers-delivery-note-on-invoice
    :menu: Invoicing ‣ Configuration ‣ Settings ‣ Customer Invoices
-   :shows: The "Display Delivery Notes on Invoices" setting enabled in the "Customer Invoices" block, next to a printed invoice whose lines show "Delivery Note: " followed by the delivery note number in small print under the product name.
-   :highlight: The "Display Delivery Notes on Invoices" setting and the delivery note line on the PDF (red frames).
-   :module: eyssen_stock_picking_invoice
-   :notes: English UI, light theme, 1440px width; two crops side by side.
+   :shows: The "Display Delivery Notes on Invoices" setting enabled in the "Customer Invoices" block.
+   :highlight: The "Display Delivery Notes on Invoices" setting (red frame).
+   :module: stock_picking_invoice
+   :notes: English UI, light theme, 1440px width, crop to the setting.
 
 The :guilabel:`Delivery Note` column of the invoice lines can also be printed. Go to
 :menuselection:`Invoicing --> Configuration --> Settings`, and in the :guilabel:`Customer Invoices`
@@ -230,7 +233,7 @@ Blocking the invoicing of undelivered quantities
    :menu: Inventory ‣ Products ‣ Products ‣ open a product ‣ Accounting tab
    :shows: The Accounting tab of a product form with the "Prevent Invoicing of Undelivered Quantity" toggle enabled.
    :highlight: The "Prevent Invoicing of Undelivered Quantity" toggle (red frame).
-   :module: eyssen_stock_picking_invoice
+   :module: stock_picking_invoice
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 On the :guilabel:`Accounting` tab of a product, the :guilabel:`Prevent Invoicing of Undelivered
@@ -253,16 +256,34 @@ quantity) and post the invoice again.
 Configuration
 ================
 
-The feature has no dedicated settings screen of its own, apart from the printing of delivery notes
-on invoices and the per-product blocking described above. It activates automatically once the
-modules described below are installed on top of ``sale_stock`` and/or ``purchase``. It does rely on
-a couple of fields owned by other eYssen modules:
+The settings are all in :menuselection:`Inventory app --> Configuration --> Settings`, in the
+:guilabel:`Operations` section, or on the vendor side in :menuselection:`Purchase app --> Configuration
+--> Settings`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
+
+   * - Setting
+     - Effect
+   * - :guilabel:`Invoicing from Picking`
+     - Everything described on this page: the :guilabel:`Invoicing` button, the invoice status, the
+       selection of delivery notes on the invoice, and the links between transfers and invoices. It
+       also switches on the settings below and the :doc:`priced transfers <delivery_slips>`.
+   * - :guilabel:`Invoices of Transfers`
+     - Only the traceability: the :guilabel:`Invoices` and :guilabel:`Pickings` smart buttons and the
+       links between stock moves and customer invoice lines. It also installs the *Sales* app.
+   * - :guilabel:`Vendor Bills of Receipts` (Purchase settings, :guilabel:`Products` section)
+     - The same traceability between receipts and vendor bills. It also installs the *Sales* and
+       *Inventory* apps.
+
+The following options influence the result:
 
 - with the Hungarian localization, the customer's :guilabel:`Aggregate Invoice Agreement` checkbox
   must be enabled on :menuselection:`Contacts` before that customer's transfers with different
   fulfillment dates can be combined onto one invoice;
-- the receipt's own partner document reference (``eyssen_stock_deliveryslip``), when filled in, is
-  appended to the :guilabel:`Delivery Note` label shown on invoice lines.
+- the :guilabel:`Partner Delivery Note Number` of the receipt (see :doc:`delivery_slips`), when filled
+  in, is appended to the :guilabel:`Delivery Note` label shown on invoice lines.
 
 .. note::
    Only the **Invoicing/Accounting Manager** group can toggle :guilabel:`No need to invoice` on a
@@ -287,29 +308,6 @@ Usage
    transfers it covers.
 #. If a transfer should never be invoiced, open it, go to :guilabel:`Other Info`, tick
    :guilabel:`No need to invoice` and fill in the :guilabel:`Reason`.
-
-Scope and modules
-=====================
-
-The feature is delivered by the following modules:
-
-- ``eyssen_stock_picking_invoice`` — the :guilabel:`Invoicing` button and bulk action on transfers,
-  the transfer :guilabel:`Invoice Status`/:guilabel:`No need to invoice` fields, the
-  :guilabel:`Add Products from Delivery Notes` wizard, and the :guilabel:`Delivery Note` /
-  fully-delivered columns on invoice lines.
-- ``eyssen_stock_picking_invoice_link`` — the underlying many-to-many link between stock moves and
-  invoice lines, the :guilabel:`Invoices`/:guilabel:`Pickings` smart buttons, the protection against
-  editing an already-invoiced move, the automatic linking when invoicing from a sale order, and
-  correct re-linking when a credit note is created (fork of the OCA
-  ``stock_picking_invoice_link`` module).
-- ``eyssen_purchase_stock_picking_invoice_link`` — extends the same link to purchase orders and
-  vendor bills, including the retroactive link for goods invoiced before receipt (fork of the OCA
-  ``purchase_stock_picking_invoice_link`` module).
-- ``account_invoice_line_toolbar`` — the toolbar above the invoice lines that holds the
-  :guilabel:`Add Products from Delivery Notes` button; installed automatically.
-- ``eyssen_stock_picking_invoice_l10n_hu`` — the Hungarian rules (aggregate invoice agreement,
-  fulfillment date of the invoice lines, unchanged dates of aggregate and corrective invoices);
-  installed automatically when the Hungarian localization is installed.
 
 .. seealso::
    :ref:`accounting/invoice-from-delivery/options`

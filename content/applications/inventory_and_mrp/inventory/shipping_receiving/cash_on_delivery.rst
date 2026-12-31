@@ -8,11 +8,10 @@ online at checkout. Because a single sales order can ship in several
 separate shipments — a multi-step warehouse route, an out-of-stock
 backorder, a partial delivery — the amount to collect on *each* shipment
 must be computed individually, and the risk of an unreliable COD customer
-must be screened *before* the order is confirmed. eYssen covers both problems with
-two focused modules: one computes the correct COD amount per shipment for
-the carrier integrations, the other gates cash-on-delivery-style payment
-methods at checkout against the shared **utanvet-ellenor.hu** fraud
-database.
+must be screened *before* the order is confirmed. eYssen covers both problems:
+it computes the correct COD amount per shipment for the carrier integrations,
+and it can check the customer at checkout in the shared
+**utanvet-ellenor.hu** fraud database before cash on delivery is offered.
 
 .. seealso::
    - :doc:`delivery_payment` — how payment providers are filtered per
@@ -26,7 +25,7 @@ database.
 .. screenshot:: cash-on-delivery-checkout-payment-methods
    :menu: Website app ‣ open the shop ‣ add a product to the cart ‣ proceed to checkout ‣ reach the Payment step
    :shows: The website checkout payment step for a logged-in customer whose reputation is above the configured threshold, showing the "Payment on Delivery" option next to the other payment methods.
-   :module: eyssen_delivery_cod, utanvetellenor
+   :module: stock_delivery, utanvetellenor
    :notes: English UI, light theme, 1440px width.
 
 Key features
@@ -53,45 +52,38 @@ Key features
 How the COD amount is computed
 ==============================
 
-The ``eyssen_delivery_cod`` module adds a read-only ``cod_amount`` field to
-:guilabel:`Transfers` (``stock.picking``) and a single method,
-``_compute_dynamic_cod()``, that carrier integrations call while preparing a
-shipment. It is not triggered automatically — GLS (``eyssen_delivery_gls``),
-Foxpost (``eyssen_delivery_foxpost``) and MPL (``eyssen_delivery_mpl``) each
-depend on ``eyssen_delivery_cod`` and call the method with their own
-"Payment on Delivery" provider's XML ID when they build the shipping label
-request for a picking.
+Transfers have a read-only :guilabel:`COD Amount` field. GLS, Foxpost and MPL
+fill it in when they build the shipping label request of a transfer.
 
 .. screenshot:: cash-on-delivery-picking-cod-amount
    :menu: Inventory app ‣ Transfers ‣ open the outgoing delivery for a COD sale order (after it has produced a shipping label)
    :shows: An outgoing delivery transfer form for an order paid through a carrier's "Payment on Delivery" method, with the read-only COD Amount field visible next to the Carrier field.
-   :module: eyssen_delivery_cod, utanvetellenor
+   :module: stock_delivery, utanvetellenor
    :notes: English UI, light theme, 1440px width.
 
-The method only computes an amount when the sales order's **last payment
-transaction** is on that carrier's own "Payment on Delivery" provider; for
-any other payment method it returns ``0.0`` and logs a warning. When it does
-apply, the amount is built up as follows:
+An amount is only computed when the **last payment transaction** of the sales
+order is on that carrier's own "Payment on Delivery" provider; for any other
+payment method nothing is collected. The amount is built up as follows:
 
 #. **Goods value of this delivery** — for every stock move in the picking
    that is linked to a sale order line, the line's unit price
-   (``price_total`` ÷ ``product_uom_qty``, i.e. tax included) is multiplied
+   (tax included) is multiplied
    by the quantity actually shipped in this picking.
 #. **Goods value already shipped** — the same calculation is repeated for
-   every *other* picking on the same order that already has a
-   ``cod_amount`` set, i.e. deliveries that shipped earlier.
+   every *other* transfer of the same order that already has a COD amount,
+   i.e. deliveries that shipped earlier.
 #. **Service lines** — order lines that are not stockable/consumable
    products and are not a down payment (for example shipping surcharges)
    are added to the cumulative total in full.
 #. **Invoiced down payments** — down-payment order lines with an invoiced
-   quantity are computed with taxes (via ``tax_id.compute_all``) and
+   quantity are computed with taxes and
    subtracted from the cumulative total.
-#. **Amount already collected** — the sum of ``cod_amount`` on the sibling
-   pickings that already shipped is subtracted from the cumulative target
+#. **Amount already collected** — the sum of the COD amounts of the other
+   transfers that already shipped is subtracted from the cumulative target
    to get the amount still owed.
 #. **Order total cap** — the result is capped so the sum of everything
-   collected across all deliveries of the order never exceeds the order's
-   ``amount_total``.
+   collected across all deliveries of the order never exceeds the total of
+   the order.
 
 .. note::
    Because the cumulative target already includes service lines from the
@@ -99,50 +91,45 @@ apply, the amount is built up as follows:
    deliveries already collected, in practice the customer only pays for
    service lines once — together with the first delivery that ships.
 
-The resulting amount is stored on ``stock.picking.cod_amount`` and shown,
-read-only, on the delivery form right after the :guilabel:`Carrier` field
-(hidden while it is zero). Each carrier module then uses that amount to fill
-in the "collect on delivery" field of its own label request. Some carriers
+The resulting amount is shown, read-only, on the delivery form right after
+the :guilabel:`Carrier` field (hidden while it is zero). The carrier
+integration sends it as the amount to collect with its own label request. Some carriers
 additionally enforce their own hard ceiling on top of this computation — for
 example Foxpost refuses to generate a label above 150 000 HUF.
 
 .. important::
-   ``eyssen_delivery_cod`` has no configuration screen of its own. It only
-   becomes active once a carrier module that depends on it (GLS, Foxpost or
-   MPL) is installed and the customer pays through that carrier's own
-   "Payment on Delivery" method.
+   The COD amount has no settings of its own. It is computed once a carrier
+   integration (GLS, Foxpost or MPL) is switched on and the customer pays
+   through that carrier's own "Payment on Delivery" method.
 
 The Utánvét Ellenőr fraud check at checkout
 ===========================================
 
-The ``utanvetellenor`` module integrates the `utanvet-ellenor.hu
+eYssen can use the `utanvet-ellenor.hu
 <https://utanvet-ellenor.hu>`_ shared customer-reputation database, which
-several Hungarian webshops feed with delivery outcomes. It plugs into two
+several Hungarian webshops feed with delivery outcomes. It is used at two
 points of the order lifecycle: filtering payment methods at checkout, and
 reporting the delivery outcome back afterwards.
 
 Filtering payment providers at checkout
 ---------------------------------------
 
-The module extends the payment provider's compatible-providers lookup so
-that any :guilabel:`Payment Provider` with :guilabel:`Utánvét Ellenőr Check`
-enabled is only offered to customers whose reputation clears the configured
-threshold.
+Any :guilabel:`Payment Provider` with :guilabel:`Utánvét Ellenőr Check` enabled
+is only offered to customers whose reputation clears the configured threshold.
 
 .. screenshot:: cash-on-delivery-provider-check-toggle
    :menu: Website app ‣ Configuration ‣ Payment Providers ‣ open "Payment on Delivery" ‣ Configuration tab ‣ Availability group
-   :shows: A "Payment on Delivery" payment.provider form (e.g. the one created by eyssen_delivery_gls) with the Configuration tab open on the Availability group, showing the "Utánvét Ellenőr Check" checkbox.
-   :module: eyssen_delivery_cod, utanvetellenor
+   :shows: A "Payment on Delivery" payment.provider form (e.g. the one of GLS) with the Configuration tab open on the Availability group, showing the "Utánvét Ellenőr Check" checkbox.
+   :module: stock_delivery, utanvetellenor
    :notes: English UI, light theme, 1440px width.
 
-- If **no** enabled provider has the check turned on, the module does
-  nothing — there is no performance cost for shops that don't use it.
-- Before calling the API, the module verifies that the checkout partner is
+- If **no** enabled provider has the check turned on, nothing is checked — there is no performance cost for shops that don't use it.
+- Before calling the API, eYssen verifies that the checkout partner is
   either the current user's own partner, a contact in the same commercial
   entity, or that the caller is an internal user — this stops the endpoint
-  from being used to probe the reputation of an arbitrary customer.
-- The customer's e-mail, phone (normalised to E.164 through
-  ``phone_validation`` when installed), country code, ZIP code and street
+  from being used to probe the reputation of an arbitrary customer. A customer
+  who orders without signing in is therefore not checked.
+- The customer's e-mail, phone (in international format), country code, ZIP code and street
   address are sent to the ``/request`` endpoint together with the
   configured reputation threshold; name, payment data and tax numbers are
   **never** sent.
@@ -172,8 +159,8 @@ Verbosity` setting:
 
 .. screenshot:: cash-on-delivery-partner-chatter-log
    :menu: Contacts app ‣ open a customer that has placed a webshop order paid by a guarded provider ‣ chatter / Log note history
-   :shows: A res.partner (Contacts) form with the chatter open, showing an internal note logged by the module after a blocked or errored check (Mode, Threshold, HTTP status, Good/Bad, Reputation, Blocked, Reason lines).
-   :module: eyssen_delivery_cod, utanvetellenor
+   :shows: A res.partner (Contacts) form with the chatter open, showing an internal note logged after a blocked or errored check (Mode, Threshold, HTTP status, Good/Bad, Reputation, Blocked, Reason lines).
+   :module: stock_delivery, utanvetellenor
    :notes: English UI, light theme, 1440px width.
 
 The note records the mode, threshold, HTTP status, the API's good/bad
@@ -184,12 +171,12 @@ Reporting the outcome back
 --------------------------
 
 Once an outgoing delivery linked to a sale order paid through a guarded
-provider is validated or cancelled, the module queues a signal so the
+provider is validated or cancelled, eYssen queues a signal so the
 shared database learns the outcome:
 
-- validating the transfer (``_action_done``) queues outcome ``1``
+- validating the transfer queues outcome ``1``
   (:guilabel:`Successful delivery (+1)`);
-- cancelling the transfer (``action_cancel``) queues outcome ``-1``
+- cancelling the transfer queues outcome ``-1``
   (:guilabel:`Failed / refused (-1)`).
 
 A queue row is only created if the picking is outgoing, linked to a sale
@@ -202,28 +189,29 @@ sent.
 .. screenshot:: cash-on-delivery-signal-queue-list
    :menu: Website app ‣ Configuration ‣ Utánvét Ellenőr signals
    :shows: The Utánvét Ellenőr signals list view with a few rows in different states, showing the green/red/grey state decorations and the Retry button on a failed row.
-   :module: eyssen_delivery_cod, utanvetellenor
+   :module: stock_delivery, utanvetellenor
    :notes: English UI, light theme, 1440px width.
 
 The queued rows are visible under :menuselection:`Website --> Configuration
 --> Utánvét Ellenőr signals`, colour-coded by :guilabel:`State`
 (:guilabel:`Pending`, :guilabel:`Sent`, :guilabel:`Failed`). A scheduled
 action, :guilabel:`Utánvét Ellenőr: send pending signals`, runs every 10
-minutes and drains up to 100 due rows per run, retrying failed calls up to
-three times with a backoff of 5 minutes, then 30 minutes, then 2 hours,
-before marking a row :guilabel:`Failed`. An administrator can reset a failed
+minutes and drains up to 100 due rows per run. A failed call is tried again
+after 5 minutes, then after 30 minutes; after the third failure, the row is
+marked :guilabel:`Failed`. An administrator can reset a failed
 row with the :guilabel:`Retry` button to have the cron pick it up again.
 
 Configuration
 =============
 
-``eyssen_delivery_cod`` needs no setup: install it as a dependency of a
-carrier module and the COD computation runs automatically for orders paid
-through that carrier's "Payment on Delivery" method.
+The COD amount needs no setup: it is computed for orders paid through the
+"Payment on Delivery" method of a carrier integration that is switched on.
 
 To configure the Utánvét Ellenőr check:
 
-#. Install ``utanvetellenor``.
+#. Go to :menuselection:`Accounting --> Configuration --> Settings` and enable
+   :guilabel:`Utánvét Ellenőr` in the :guilabel:`Hungarian Invoicing` section.
+   It also installs the *eCommerce* and *Inventory* apps.
 #. Go to :menuselection:`Website --> Configuration --> Settings --> Shop -
    Checkout Process --> Utánvét Ellenőr` and set:
 
@@ -242,7 +230,7 @@ To configure the Utánvét Ellenőr check:
    .. screenshot:: cash-on-delivery-settings
       :menu: Website app ‣ Configuration ‣ Settings ‣ Shop - Checkout Process section ‣ Utánvét Ellenőr
       :shows: The Website Settings page scrolled to the "Shop - Checkout Process" block, with the "Utánvét Ellenőr" collapsible setting expanded showing Mode, key fields, Reputation Threshold, Fallback on API Error, API Timeout and Chatter Verbosity.
-      :module: eyssen_delivery_cod, utanvetellenor
+      :module: stock_delivery, utanvetellenor
       :notes: English UI, light theme, 1440px width.
 
 #. On each payment provider that should be gated (typically a
@@ -271,30 +259,20 @@ Usage
 =====
 
 #. A customer checks out on the website. If any offered payment provider
-   has :guilabel:`Utánvét Ellenőr Check` enabled, the module looks up (or
+   has :guilabel:`Utánvét Ellenőr Check` enabled, eYssen looks up (or
    reuses the cached) reputation verdict for that customer and hides the
    guarded providers if the customer is blocked, or if the API failed and
    the fallback policy is set to :guilabel:`Block payment`. Other payment
    methods stay available either way.
 #. The order is confirmed and the warehouse processes the delivery, in one
    shipment or several, depending on the route and stock availability.
-#. When the carrier module (GLS, Foxpost or MPL) generates the shipping
-   label for a picking paid through its own "Payment on Delivery" method,
-   it calls ``_compute_dynamic_cod()`` to work out exactly how much to
-   collect on *that* delivery, and stores it on the picking's
-   :guilabel:`COD Amount` field.
-#. Once the transfer is validated (delivered) or cancelled, a signal is
+#. When the shipping label (GLS, Foxpost or MPL) of a transfer paid through
+   the "Payment on Delivery" method of the carrier is generated, eYssen works
+   out exactly how much to collect on *that* delivery, and stores it in the
+   :guilabel:`COD Amount` field of the transfer.
+#. Once the transfer is validated (delivered) or cancelled, and the payment is
+   already confirmed at that moment, a signal is
    queued automatically and sent to Utánvét Ellenőr by the scheduled action
    within about 10 minutes, so the shared reputation database reflects the
    real outcome for future checks — by this shop and by every other
    merchant using the service.
-
-Scope and modules
-=================
-
-- ``eyssen_delivery_cod`` — computes the dynamic, per-delivery COD
-  amount (partial shipments, service lines, down payments, order-total cap)
-  shared by the carrier integrations.
-- ``utanvetellenor`` — integrates the utanvet-ellenor.hu shared fraud
-  database into checkout (payment-provider filtering) and post-fulfilment
-  reporting (signal queue and retry cron).

@@ -61,7 +61,7 @@ warehouse — the *parent* location of other physical warehouses.
    in eYssen.
 
 To create a new warehouse, go to :menuselection:`Inventory app --> Configuration --> Warehouses`,
-and click :guilabel:`Create`. From here, the warehouse :guilabel:`Name` and :guilabel:`Short Name`
+and click :guilabel:`New`. From here, the warehouse :guilabel:`Name` and :guilabel:`Short Name`
 can be changed, and other warehouse details can be changed under the :guilabel:`Warehouse
 Configuration` tab.
 
@@ -92,7 +92,7 @@ Create at least two *child* warehouses to link to the virtual warehouse.
    least **two** warehouses acting as child locations of the virtual parent location warehouse.
 
 To do that, navigate to :menuselection:`Inventory app --> Configuration --> Warehouses`, click
-:guilabel:`Create`, and follow the :ref:`preceding instructions <inventory/routes/virtual-wh>` to
+:guilabel:`New`, and follow the :ref:`preceding instructions <inventory/routes/virtual-wh>` to
 configure the physical stock locations.
 
 .. example::
@@ -126,7 +126,7 @@ To set physical warehouses as child locations of the virtual location configured
 Configuration --> Locations`.
 
 Remove any filters from the search bar. Then, click the physical warehouse :guilabel:`Location` that
-was previously created to be a child location (e.g. `WHA`), and click :guilabel:`Edit`.
+was previously created to be a child location (e.g. `WHA`).
 
 Change the :guilabel:`Parent Location` field from :guilabel:`Physical Locations` to the virtual
 warehouse's **stock location** (e.g. `VWH/Stock`) from the drop-down menu, and click
@@ -195,7 +195,7 @@ warehouse, respectively.
    - Warehouses `WHA` and `WHB` are child warehouses of the virtual warehouse `VWH`.
 
 Create a quotation for the product by navigating to the :menuselection:`Sales` app and clicking
-:guilabel:`Create`. On the quote, add a :guilabel:`Customer`, and click :guilabel:`Add a product` to
+:guilabel:`New`. On the quote, add a :guilabel:`Customer`, and click :guilabel:`Add a product` to
 add the two products stored in the two warehouses.
 
 Then, click the :guilabel:`Other Info` tab on the sales order form. Under the :guilabel:`Delivery`
@@ -213,8 +213,8 @@ Then, click the :guilabel:`Delivery` smart button. From the warehouse delivery f
 the :guilabel:`Source Location` value matches the :guilabel:`Warehouse` field value from the sales
 order. Both should list the virtual warehouse location.
 
-Finally, on the warehouse delivery form, under the :guilabel:`Detailed Operations` tab, confirm that
-the :guilabel:`Locations` in the :guilabel:`From` column for each product match the child locations
+Finally, on the warehouse delivery form, click the :guilabel:`Moves` smart button, and confirm that
+the locations in the :guilabel:`From` column for each product match the child locations
 that are tied to the virtual parent location.
 
 .. screenshot:: daily-operations-stock-warehouses-delivery-order
@@ -233,7 +233,8 @@ that are tied to the virtual parent location.
     delivery form, retry product reservation by:
 
     - Running the scheduler: turn on :ref:`developer mode <developer-mode>`, and then go to
-      :menuselection:`Inventory app --> Operations --> Run Scheduler`.
+      :menuselection:`Settings app --> Technical --> Scheduled Actions`, open
+      :guilabel:`Procurement: run scheduler`, and click :guilabel:`Run Manually`.
     - Clicking :guilabel:`Check Availability` on the delivery order.
   - If the virtual warehouse is **not** assigned to the :guilabel:`Warehouse` field on the sales
     order, then cancel it, and create a new sales order with the virtual warehouse set in the

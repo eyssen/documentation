@@ -69,10 +69,6 @@ location serves its intended purpose in the database:
 - :guilabel:`Company`: the company the location belongs to.
 - :guilabel:`Is a Scrap Location?`: tick this checkbox to allow for scrapped/damaged goods to be
   stored in this location.
-- :guilabel:`Is a Return Location?`: tick this checkbox to allow products to be returned to this
-  location.
-- :guilabel:`Barcode`: used with the *Barcode* app, enter the barcode to :ref:`identify actions
-  <barcode/setup/location>` at this location when scanned.
 - :guilabel:`Replenish Location`: used for :doc:`configuring routes
   <../../shipping_receiving/daily_operations/use_routes>`, tick this checkbox to set the location as
   a destination for receiving products from *Buy*, *Manufacture*, or other procurement routes,
@@ -81,8 +77,8 @@ location serves its intended purpose in the database:
 .. screenshot:: inventory-locations-new-form
    :menu: Inventory ‣ Configuration ‣ Locations ‣ New
    :shows: A new location form with the Location Name and Parent Location filled in, and the "Additional
-      Information" section showing Location Type, Storage Category, Company, "Is a Scrap Location?", "Is a
-      Return Location?", Barcode and "Replenish Location".
+      Information" section showing Location Type, Storage Category, Company, "Is a Scrap Location?" and
+      "Replenish Location".
    :highlight: The "Additional Information" section (red frame).
    :data: Location "Shelf 1" under parent "WH/Stock", type "Internal Location".
    :module: stock
@@ -94,20 +90,17 @@ Configure the remaining fields in the :guilabel:`Additional Information` section
   if this location is shared between companies.
 - :guilabel:`Is a Scrap Location?`: tick this checkbox to allow for scrapped/damaged goods to be
   stored in this location.
-- :guilabel:`Is a Return Location?`: tick this checkbox to allow products to be returned to this
-  location.
-- :guilabel:`Barcode`: the barcode assigned to the location.
 - :guilabel:`Replenish Location`: tick this checkbox to get all quantities to replenish at this
   location.
 
-In the :guilabel:`Cyclic Counting` section, change the value in the :guilabel:`Inventory Frequency
-(Days)` field from the default `0`, if necessary.
+In the :guilabel:`Cyclic Counting` section, change the value in the :guilabel:`Inventory Frequency`
+field from the default `0`, if necessary.
 
 .. screenshot:: inventory-locations-cyclic-counting
    :menu: Inventory ‣ Configuration ‣ Locations ‣ (a location)
-   :shows: The "Cyclic Counting" section of a location form with the "Inventory Frequency (Days)" field at
+   :shows: The "Cyclic Counting" section of a location form with the "Inventory Frequency" field at
       its default value 0.
-   :highlight: The "Inventory Frequency (Days)" field (red frame).
+   :highlight: The "Inventory Frequency" field (red frame).
    :data: Location "WH/Stock/Shelf 1", no count performed yet.
    :module: stock
    :notes: English UI, light theme, 1440px width, crop to the section.
@@ -124,24 +117,24 @@ items should be removed from this location.
 Cyclic Counting section
 -----------------------
 
-To schedule regular inventory counts at this location, set the :guilabel:`Inventory Frequency
-(Days)` field to the desired interval. By default, it is set to `0` (no scheduled counts).
+To schedule regular inventory counts at this location, set the :guilabel:`Inventory Frequency`
+field to the desired interval, in days. By default, it is set to `0` (no scheduled counts).
 
 For example, setting this field to `30`, schedules a count every thirty days. For more specifics on
 setting up and using this feature, refer to the :doc:`Cycle Counts documentation <cycle_counts>`.
 
-The :guilabel:`Last Effective Inventory` field displays the date the last inventory count at this
-location occurred. When scheduled inventory counts are enabled, the :guilabel:`Next Expected
-Inventory` field displays the date of the next inventory count.
+The :guilabel:`Last Inventory` field displays the date the last inventory count at this
+location occurred. When scheduled inventory counts are enabled, the :guilabel:`Next Expected`
+field displays the date of the next inventory count.
 
 .. example::
-   With inventory counts scheduled to occur every `30` days, and the :guilabel:`Last Effective
-   Inventory` count occurring on July 16, the :guilabel:`Next Expected Inventory` is August 15.
+   With inventory counts scheduled to occur every `30` days, and the :guilabel:`Last Inventory`
+   count occurring on July 16, the :guilabel:`Next Expected` count is August 15.
 
    .. screenshot:: inventory-locations-scheduled-count
       :menu: Inventory ‣ Configuration ‣ Locations ‣ (a location)
-      :shows: The "Cyclic Counting" section of a location form with "Inventory Frequency (Days)" set to 30,
-         "Last Effective Inventory" on 16 July and "Next Expected Inventory" on 15 August.
+      :shows: The "Cyclic Counting" section of a location form with "Inventory Frequency" set to 30,
+         "Last Inventory" on 16 July and "Next Expected" on 15 August.
       :highlight: The "Last Effective Inventory" and "Next Expected Inventory" fields (red frame).
       :data: Location "WH/Stock/Shelf 1" with one applied inventory adjustment.
       :module: stock

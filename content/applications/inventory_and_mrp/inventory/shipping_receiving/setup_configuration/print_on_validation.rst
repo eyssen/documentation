@@ -214,7 +214,7 @@ products and quantities.
 
 To print this form automatically, go to :menuselection:`Inventory app --> Configuration -->
 Operation Types`, and select the desired operation type. Then, go to the :guilabel:`Hardware` tab,
-and tick the :guilabel:`Package Contents` checkbox.
+and tick the :guilabel:`Package Content` checkbox.
 
 .. important::
    If the option is not available, enable the :doc:`Packages

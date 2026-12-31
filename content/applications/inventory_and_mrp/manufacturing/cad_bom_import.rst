@@ -4,10 +4,9 @@ CAD bill of materials import
 
 A steel structure fabricator usually receives the project documentation as a DWG (sometimes DXF)
 drawing. The drawing may contain one or more parts lists (also tables pasted from a spreadsheet, and
-lists per assembly with a summary table), position blocks with attributes, or nothing but
-position labels next to the members ("R1 / 100x100x4", "GM1 / U180", "PM 2 / 300x300x10",
-"Bolt / M 16"). The eYssen module **CAD Bill of Materials Import** (``mrp_cad_bom_import``) turns such
-a drawing into:
+lists per assembly with a summary table), position blocks with attributes, or nothing but position
+labels next to the members ("R1 / 100x100x4", "GM1 / U180", "PM 2 / 300x300x10", "Bolt / M 16"). The
+CAD import turns such a drawing into:
 
 - a reviewed material list with weights taken from a steel section catalogue;
 - a material summary by kind of material, section and grade, with the total weight without and with

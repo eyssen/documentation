@@ -23,7 +23,8 @@ chatter.
 Configuration
 =============
 
-#. Install the *Sale Stock Payment Gate* app.
+#. Go to :menuselection:`Sales --> Configuration --> Settings` and enable :guilabel:`Deliveries Wait
+   for the Payment` in the :guilabel:`Shipping` section. It also installs the *Inventory* app.
 #. Go to :menuselection:`Accounting app --> Configuration --> Payment Terms`, open (or create) the
    payment term used for prepaid sales, and tick :guilabel:`Require payment before delivery`. Leave
    it unticked on terms such as cash on delivery.
@@ -102,12 +103,17 @@ points to the :guilabel:`Release for delivery` button.
    payment, and the payment does not switch it off. A paid delivery whose :guilabel:`Hold` is still
    on is not reserved until the switch is turned off.
 
+.. important::
+   When :guilabel:`Deliveries Wait for the Payment` is switched off in the settings, the held deliveries
+   can be shipped.
+
 Automatic release when the order is paid
 ========================================
 
 An order counts as paid once every posted customer invoice linked to it reaches the payment status
-:guilabel:`Paid` or :guilabel:`In Payment`. The held deliveries are then released automatically, and
-the stock is reserved if it was not.
+:guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are
+left out: the order waits for the payment of the invoice that replaces them. The held deliveries are
+then released automatically, and the stock is reserved if it was not.
 
 If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order
 that are not done yet are held again, unless somebody released them by hand.

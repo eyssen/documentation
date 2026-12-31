@@ -44,7 +44,8 @@ In the report, the columns represent:
   :guilabel:`Available` (ready for action), or :guilabel:`Partially Available` (insufficient
   quantities to complete the operation).
 
-With the ``eyssen_stock_accountant`` module installed, one more column is available:
+With :ref:`Stock Accounting <inventory/warehouses_storage/valuation-cockpit>` enabled in the
+inventory settings, one more column is available:
 
 - :guilabel:`Total Cost`: the accounting value of the move line, derived from the stock valuation
   layers of its move and split across the lines by quantity. The column is hidden by default; show
@@ -115,4 +116,3 @@ relevant information
 
 .. seealso::
    :doc:`../../../../essentials/search`
-

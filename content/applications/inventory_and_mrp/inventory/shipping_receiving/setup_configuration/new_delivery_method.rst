@@ -176,14 +176,14 @@ Once finished, click either :guilabel:`Save & New` to add another rule, or :guil
       :notes: English UI, light theme, 1440px width.
 
 To restrict shipping to specific destinations on the **eCommerce** website, in the shipping method
-form, navigate to the :guilabel:`Destination Availability` tab and define the :guilabel:`Countries`,
+form, navigate to the :guilabel:`Availability` tab and define the :guilabel:`Countries`,
 :guilabel:`States`, and :guilabel:`Zip Prefixes`. Leave these fields empty if all locations apply.
 
 Calculate delivery cost
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Shipping cost is the :guilabel:`Delivery cost` specified in the rule that satisfies the
-:guilabel:`Condition`, plus any extra charges from the :guilabel:`Margin on rate` and
+Shipping cost is the :guilabel:`Delivery Cost` specified in the rule that satisfies the
+:guilabel:`Condition`, plus any extra charges from the :guilabel:`Margin on Rate` and
 :guilabel:`Additional margin`.
 
 .. math::

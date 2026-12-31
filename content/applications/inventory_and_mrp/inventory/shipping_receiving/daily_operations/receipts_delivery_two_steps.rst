@@ -52,8 +52,8 @@ Next, configure a warehouse for two-step receipts and deliveries. Navigate to
 :menuselection:`Inventory app --> Configuration --> Warehouses`, and select a warehouse to edit.
 
 Under the :guilabel:`Warehouse Configuration` tab, set :guilabel:`Incoming Shipments` to
-:guilabel:`Receive goods in input and then stock (2 steps)`, and set :guilabel:`Outgoing Shipments`
-to :guilabel:`Send goods in output and then deliver (2 steps)`.
+:guilabel:`Receive then Store (2 steps)`, and set :guilabel:`Outgoing Shipments` to :guilabel:`Pick
+then Deliver (2 steps)`.
 
 .. screenshot:: daily-operations-receipts-delivery-two-steps-shipments
    :menu: Inventory app ‣ Configuration ‣ Warehouses

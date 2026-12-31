@@ -40,8 +40,8 @@ going to :menuselection:`Inventory app --> Products --> Products`, and click :gu
 On the product form, enter the product name, and ensure the :guilabel:`Sales` and
 :guilabel:`Purchase` checkboxes are enabled, located beneath the :guilabel:`Product Name` field.
 
-Then, set the :guilabel:`Product Type` to `Storable Product`, under the :guilabel:`General
-Information` tab.
+Then, set the :guilabel:`Product Type` to :guilabel:`Goods`, under the :guilabel:`General
+Information` tab, and tick :guilabel:`Track Inventory`.
 
 Next, click the :guilabel:`Purchase` tab, and under :guilabel:`Vendor`, click :guilabel:`Add a line`
 to select a vendor from the drop-down menu. Then, set a purchase price under :guilabel:`Price`.
@@ -53,7 +53,7 @@ to select a vendor from the drop-down menu. Then, set a purchase price under :gu
    the product form.
 
    .. screenshot:: purchase-temporary-reordering-warning-popup
-      :menu: Inventory ‣ Operations ‣ Replenishment ‣ Order Once
+      :menu: Inventory ‣ Operations ‣ Replenishment ‣ Order
       :shows: A warning pop-up asking to add a vendor on the product form, triggered by replenishing
               a product with no vendor set.
       :highlight: The warning message text.
@@ -105,24 +105,24 @@ On this dashboard, locate the product for which the temporary reordering rule wa
 product line, its :guilabel:`On Hand` quantity, negative :guilabel:`Forecast` quantity, *Buy*
 :guilabel:`Route`, and :guilabel:`To Order` quantity to replenish can be seen.
 
-Additionally, two replenishment options are located to the far-right of the row: :guilabel:`Order
-Once` and :guilabel:`Automate`.
+Additionally, two replenishment options are located to the far-right of the row: :guilabel:`Order`
+and :guilabel:`Automate`.
 
 .. screenshot:: purchase-temporary-reordering-replenishment-dashboard
    :menu: Inventory ‣ Operations ‣ Replenishment
    :shows: The Replenishment dashboard, with the out-of-stock product's line showing negative
-           Forecast, the Buy route, and the "Order Once"/"Automate" buttons.
-   :highlight: The Order Once and Automate buttons (red frame).
+           Forecast, the Buy route, and the "Order"/"Automate" buttons.
+   :highlight: The Order and Automate buttons (red frame).
    :data: Demo company "YourCompany"; one product line with a temporary reordering rule.
    :module: stock, purchase_stock
    :notes: English UI, light theme, 1440px width.
 
-To use the one-time, temporary reordering rule, click :guilabel:`Order Once`. This action triggers a
+To use the one-time, temporary reordering rule, click :guilabel:`Order`. This action triggers a
 confirmation pop-up window in the top-right corner, reading :guilabel:`The following replenishment
 order has been generated`, along with a new purchase order number.
 
 .. tip::
-   Once the purchase order has been generated after clicking :guilabel:`Order Once`, refresh the
+   Once the purchase order has been generated after clicking :guilabel:`Order`, refresh the
    page. The temporary reordering rule for the product no longer appears in the
    :guilabel:`Replenishment` dashboard.
 

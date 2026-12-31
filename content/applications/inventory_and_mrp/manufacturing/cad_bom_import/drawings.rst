@@ -31,7 +31,7 @@ import (see :ref:`manufacturing/cad_bom_import/choose_tables`).
 
 .. note::
    The output of the converter is read step by step. A large DWG file, with hundreds of megabytes of
-   converted data, therefore no longer runs the server out of memory. It only takes longer to parse.
+   converted data, does not run the server out of memory. It only takes longer to parse.
 
 How the lines are found
 =======================

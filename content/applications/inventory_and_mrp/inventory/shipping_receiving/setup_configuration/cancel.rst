@@ -24,7 +24,9 @@ How to cancel a shipping request?
 -   If you have clicked on **Validate**, the request has been made and you
     should have received the tracking number and the label. You can
     still cancel the request.
-    Simply click on the **Cancel** button next to the **Carrier Tracking Ref**:
+    Simply click on the **Cancel** button next to the **Tracking Reference**. The GLS, MPL and
+    Foxpost connectors do not pass the cancellation on: only the reference is removed in eYssen, so
+    cancel the parcel in the carrier's own system too.
 
 .. screenshot:: setup-configuration-cancel-cancel01
    :menu: Inventory ‣ Delivery Orders
@@ -48,7 +50,7 @@ How to send a shipping request after cancelling one?
 ====================================================
 
 After cancelling the shipping request, you can change the carrier you
-want to use. Confirm it by clicking on the **Send to shipper** button. You
+want to use. Confirm it by clicking on the **Send to Shipper** button. You
 will get a new tracking number and a new label.
 
 .. screenshot:: setup-configuration-cancel-cancel03

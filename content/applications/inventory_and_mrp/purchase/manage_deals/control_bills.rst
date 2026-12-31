@@ -93,5 +93,55 @@ when they are displayed, depending on the *Bill Control* policy used.
      - All/some products received; draft bill created
      - Draft bill created
 
+.. _purchase/manage_deals/link-bill-lines:
+
+Link a bill line to a purchase order line
+=========================================
+
+A vendor bill that was not created from the |PO| can be linked to it afterwards, line by line.
+
+#. Go to :menuselection:`Purchase app --> Configuration --> Settings`, enable :guilabel:`Link Bill
+   Lines to Orders` in the :guilabel:`Invoicing` section, and click :guilabel:`Save`.
+#. Open the draft vendor bill. The lines with a product (not a service) have a :icon:`fa-link`
+   :guilabel:`(Link to a purchase order line)` button.
+#. Click it. The :guilabel:`Change Purchase Order Line` window lists the order lines of the same
+   vendor that are not billed yet.
+#. Click the :icon:`fa-link` :guilabel:`(Link to this order line)` button of the right line. To
+   remove an existing link instead, click :guilabel:`Clear purchase order line`.
+
+.. screenshot:: purchase-control-bills-link-line
+   :menu: Accounting ‣ Vendors ‣ Bills ‣ (a draft bill) ‣ link button of a line
+   :shows: The "Change Purchase Order Line" window over a draft vendor bill, listing two order lines with the order, product, quantity and unit price.
+   :highlight: The link button of the first order line (red frame).
+   :data: A draft bill entered by hand for vendor "Azure Interior", with two confirmed and unbilled purchase order lines of the same vendor.
+   :module: purchase
+   :notes: English UI, light theme, 1440px width, crop to the window.
+
+Taxes of the order lines
+========================
+
+By default, order lines that are created by another process, for example by an import, keep the
+taxes given to them. To replace these with the purchase taxes of the product and the fiscal
+position, enable :guilabel:`Always Use the Taxes of the Product` in the :guilabel:`Invoicing`
+section of the *Purchase* settings. The setting is saved per company, and applies to new order
+lines.
+
+Price difference of goods already issued
+========================================
+
+If a vendor bill differs from the price of the receipt, a part of the goods may have left the stock
+already. With :guilabel:`Price Difference of Issued Goods` enabled in the :guilabel:`Invoicing`
+section of the *Purchase* settings, the difference of that part is posted to the stock output
+account. The setting is available when the *Inventory* app is installed. See
+:doc:`../../../finance/accounting/get_started/avg_price_valuation`.
+
+Vendor bills of the receipts
+============================
+
+Enable :guilabel:`Vendor Bills of Receipts` in the :guilabel:`Products` section of the *Purchase*
+settings to show the vendor bills on the receipts, and the receipts on the vendor bills. It also
+installs the *Sales* and *Inventory* apps.
+
 .. seealso::
-   :doc:`manage`
+   - :doc:`manage`
+   - :doc:`../../inventory/shipping_receiving/invoicing_from_transfers`

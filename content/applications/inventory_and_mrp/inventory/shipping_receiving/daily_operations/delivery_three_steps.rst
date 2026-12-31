@@ -29,8 +29,8 @@ sure the *Multi-Step Routes* option is enabled in :menuselection:`Inventory app 
 
 Next, the warehouse needs to be configured for three step deliveries. To do this, go to
 :menuselection:`Inventory app --> Configuration --> Warehouses`, and click on the
-:guilabel:`warehouse` to edit. Then, select :guilabel:`Pack goods, send goods in output and then
-deliver (3 steps)` for :guilabel:`Outgoing Shipments`.
+warehouse to edit. Then, select :guilabel:`Pick, Pack, then Deliver (3 steps)`
+for :guilabel:`Outgoing Shipments`.
 
 .. screenshot:: daily-operations-delivery-three-steps-outgoing-shipments
    :menu: Inventory app ‣ Configuration ‣ Warehouses

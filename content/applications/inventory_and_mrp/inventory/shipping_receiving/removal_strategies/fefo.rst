@@ -16,15 +16,15 @@ Removal date
 Products **must** be removed from inventory before their *removal date*, which is set as a certain
 number of days before the product's *expiration date*.
 
-The user sets this number of days by navigating to the product form's :guilabel:`Inventory` tab.
-Under the :guilabel:`Traceability` section, ensure the :guilabel:`Tracking` field is set to either
-:guilabel:`By Lots` or :guilabel:`By Unique Serial Number`.
+The user sets this number of days on the product form. In the :guilabel:`General Information` tab,
+ensure the :guilabel:`Track Inventory` field is set to either :guilabel:`By Lots` or
+:guilabel:`By Unique Serial Number`.
 
-Next, select the :guilabel:`Expiration Date` option, which makes the :guilabel:`Removal Date` field
+Next, in the :guilabel:`Inventory` tab, select the :guilabel:`Expiration Date` option, which makes the :guilabel:`Removal Date` field
 (and other date fields) appear.
 
 .. important::
-   The :guilabel:`Lots and Serial Numbers` and :guilabel:`Expiration Dates` features **must** be
+   The :guilabel:`Lots & Serial Numbers` and :guilabel:`Expiration Dates` features **must** be
    enabled in :menuselection:`Inventory app --> Configuration --> Settings` to track expiration
    dates.
 

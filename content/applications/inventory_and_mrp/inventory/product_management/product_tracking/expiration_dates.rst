@@ -44,6 +44,9 @@ Click that checkbox to enable the feature, and be sure to :guilabel:`Save` chang
    end-to-end traceability, making it easier to manage product recalls, identify batches of faulty
    products, and more.
 
+   Once it is enabled too, :guilabel:`Display Expiration Dates on Delivery Slips` is displayed. It
+   adds an :guilabel:`Expiration Date` column to the delivery slip.
+
 Configure expiration dates on products
 ======================================
 
@@ -221,9 +224,8 @@ the date. Finally, click :guilabel:`Confirm` to confirm the sales order.
 Next, click the :guilabel:`Delivery` smart button at the top of the sales order to see the warehouse
 receipt form.
 
-On the warehouse receipt form, click :guilabel:`Validate`, and then :guilabel:`Apply` in the
-accompanying pop-up window, to automatically process all :guilabel:`Done` quantities, and deliver
-the products to the customer.
+On the warehouse receipt form, click :guilabel:`Validate` to deliver the products to the
+customer.
 
 .. important::
    To sell perishable products with expiration dates, the :guilabel:`Removal Strategy` for the

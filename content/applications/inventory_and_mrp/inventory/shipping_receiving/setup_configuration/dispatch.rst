@@ -232,14 +232,14 @@ Alternative batch creation method
 
 Another place to create batches is by going to the :menuselection:`Inventory` app, and in the
 :guilabel:`Delivery Orders` card, click the :icon:`fa-ellipsis-v` :guilabel:`(three dots)` icon. In
-the resulting drop-down menu, click :guilabel:`Prepare batch`.
+the resulting drop-down menu, click :guilabel:`Prepare Batch`.
 
 .. note::
-   The :guilabel:`Transport Management` drop-down menu contains other tools for fleet management:
+   The same drop-down menu contains other tools for fleet management:
 
    - :guilabel:`Manage Batches`: open list of batches
    - :guilabel:`Dock Dispatching`: open weekly Gantt view of scheduled batch operations; it
-     requires a Gantt view type, provided by the *Web Gantt* module
+     requires the Gantt view, provided by *Web Gantt*
    - :guilabel:`Batches by Route`: Kanban view of batches grouped by fulfillment route
    - :guilabel:`Calendar`: open hourly calendar view of scheduled operations
    - :guilabel:`Statistics`: open pivot table of the batch transfers

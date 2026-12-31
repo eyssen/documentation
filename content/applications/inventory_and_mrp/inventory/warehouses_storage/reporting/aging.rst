@@ -261,10 +261,12 @@ can be selected instead.
 Valuation cockpit, valuation at date and snapshots
 ==================================================
 
-Next to the standard :guilabel:`Valuation` report, the eYssen *Stock Accounting* module
-(``eyssen_stock_accountant``) adds four valuation reports for period closing. They are available
-both to inventory managers under :menuselection:`Inventory app --> Reporting` and to accountants
-under :menuselection:`Accounting app --> Reporting`, where their names are prefixed with *Stock*:
+Next to the standard :guilabel:`Valuation` report, *Stock Accounting* adds four valuation reports
+for period closing. To switch it on, go to :menuselection:`Inventory app --> Configuration -->
+Settings` and enable :guilabel:`Stock Accounting` in the :guilabel:`Valuation` section. The reports
+are available both to inventory managers under :menuselection:`Inventory app --> Reporting` and to
+accountants under :menuselection:`Accounting app --> Reporting`, where their names are prefixed with
+*Stock*:
 
 .. list-table::
    :header-rows: 1
@@ -320,7 +322,7 @@ end of each of the last twelve months.
    :highlight: The "As of" date field and the indicator tiles (red frames).
    :data: Demo company "YourCompany HU" with valuation layers spread over at least twelve months and
       several product categories.
-   :module: eyssen_stock_accountant
+   :module: stock_valuation_report
    :notes: English UI, light theme, 1440px width, full screen.
 
 .. _inventory/warehouses_storage/valuation-at-date:
@@ -364,7 +366,7 @@ a period:
       Warehouse and Product fields, and the "Generate Report", "Export Excel" and "Save Snapshot" buttons.
    :highlight: The three action buttons (red frame).
    :data: Valuation date set to the last day of the previous month, no filters set.
-   :module: eyssen_stock_accountant
+   :module: stock_valuation_report
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 .. screenshot:: inventory-aging-valuation-at-date-lines
@@ -373,7 +375,7 @@ a period:
       Value, Unit Cost and Anomaly columns, sorted by value, with at least one flagged anomaly row.
    :highlight: The "Anomaly" column (red frame).
    :data: At least one product with a negative valuation so the anomaly flag is visible.
-   :module: eyssen_stock_accountant
+   :module: stock_valuation_report
    :notes: English UI, light theme, 1440px width, full list view.
 
 .. _inventory/warehouses_storage/valuation-snapshots:
@@ -404,16 +406,16 @@ value changed between two closing dates.
       per-product lines below showing Qty A, Qty B, Qty Δ, Value A, Value B and Value Δ.
    :highlight: The "Value Δ" column (red frame).
    :data: Two snapshots taken one month apart, with a handful of products whose value changed.
-   :module: eyssen_stock_accountant
+   :module: stock_valuation_report
    :notes: English UI, light theme, 1440px width, full list view.
 
 .. tip::
-   The same module adds an optional :guilabel:`Total Cost` column to the
+   Stock Accounting also adds an optional :guilabel:`Total Cost` column to the
    :doc:`Moves History report <moves_history>`, which shows the accounting value of each move line.
    It is hidden by default; enable it from the list's optional-column selector.
 
 .. note::
-   The module also keeps the stock interim (input/output) accounts out of the bank reconciliation
+   Stock Accounting also keeps the stock interim (input/output) accounts out of the bank reconciliation
    proposals, since those accounts are cleared by inventory postings and never by a bank statement
    line.
 

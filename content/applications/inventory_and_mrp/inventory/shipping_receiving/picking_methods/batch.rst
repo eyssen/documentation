@@ -196,8 +196,9 @@ Process batch transfer
 Handle batch transfers in the :menuselection:`Inventory app --> Operations --> Batch Transfers`
 page.
 
-From here, select the intended transfer from the list. Then, on the batch transfer form, input the
-:guilabel:`Done` quantities for each product, under the :guilabel:`Detailed Operations` tab.
+From here, select the intended transfer from the list. Then, on the batch transfer form, check
+the :guilabel:`Quantity` of each product, under the :guilabel:`Detailed Operations` tab. It starts
+with the reserved quantity: change it if less or more was picked.
 Finally, select :guilabel:`Validate` to complete the picking.
 
 .. tip::
@@ -209,9 +210,8 @@ Finally, select :guilabel:`Validate` to complete the picking.
 
 .. example::
    In a batch transfer involving products from pickings, `WH/PICK/00001` and `WH/PICK/00002`, the
-   :guilabel:`Detailed Operations` tab shows that the product, `Cabinet with Doors`, has been picked
-   because the :guilabel:`Done` column matches the value in the :guilabel:`Reserved` column.
-   However, `0.00` quantities have been picked for the other product, `Cable Management Box`.
+   :guilabel:`Detailed Operations` tab shows one line for each product and storage location, with the
+   transfer it belongs to and the :guilabel:`Quantity` to pick.
 
    .. screenshot:: picking-methods-batch-process-transfer
       :menu: Inventory ‣ Operations ‣ Batch Transfers
@@ -223,14 +223,14 @@ Finally, select :guilabel:`Validate` to complete the picking.
 Only in-stock products are visible in the :guilabel:`Detailed Operations` tab.
 
 To view the complete product list, switch to the :guilabel:`Operations` tab. On this list, the
-:guilabel:`Demand` column indicates the required quantity for the order. The :guilabel:`Reserved`
-column shows the available stock to fulfill the order. Lastly, the :guilabel:`Done` column specifies
-the products that have been picked, and are ready for the next step.
+:guilabel:`Demand` column indicates the required quantity for the order. The :guilabel:`Quantity`
+column shows the quantity that is reserved or picked. The :guilabel:`Picked` checkbox marks the
+products that have been picked, and are ready for the next step.
 
 .. example::
    The product, `Desk Pad`, from the same batch as the :ref:`example above
    <inventory/management/batch-transfers-example>`, is only visible in the :guilabel:`Operations`
-   tab because there are no :guilabel:`Reserved` quantities in stock to fulfill the batch transfer.
+   tab because there are no quantities in stock to fulfill the batch transfer.
 
    Click the :guilabel:`Check Availability` button to search the stock again for available products.
 
@@ -244,8 +244,8 @@ the products that have been picked, and are ready for the next step.
 Create backorder
 ----------------
 
-On the batch transfer form, if the :guilabel:`Done` quantity of the product is *less* than the
-:guilabel:`Reserved` quantity, a pop-up window appears.
+On the batch transfer form, if the :guilabel:`Quantity` of the product is *less* than the
+:guilabel:`Demand`, a pop-up window appears.
 
 This pop-up window provides the option: :guilabel:`Create Backorder?`.
 

@@ -4,13 +4,18 @@
 MPL integration
 ===============
 
-**MPL** is the parcel service of Magyar Posta, the Hungarian postal operator. The
-``eyssen_delivery_mpl`` module connects an eYssen webshop and warehouse directly to the MPL API v2:
-customers choose between home delivery and pickup at an MPL *parcel point* (Csomagautomata,
-PostaPont or Postán maradó) during checkout, the warehouse prints A6 PDF shipping labels straight
-from the delivery order, tracking statuses are synchronized automatically against MPL's
-tracking-event catalogue, and a dedicated *MPL COD* cash on delivery (COD) payment method transmits
-the amount to collect with every label.
+**MPL** is the parcel service of Magyar Posta, the Hungarian postal operator. The integration
+connects an eYssen webshop and warehouse directly to the MPL API v2: customers choose between home
+delivery and pickup at an MPL *parcel point* (Csomagautomata, PostaPont or Postán maradó) during
+checkout, the warehouse prints A6 PDF shipping labels straight from the delivery order, tracking
+statuses are synchronized automatically against MPL's tracking-event catalogue, and a dedicated *MPL
+COD* cash on delivery (COD) payment method transmits the amount to collect with every label. At the
+end of the day, the shipments are closed in one step, and the posting list is stored.
+
+To switch the integration on, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`MPL (Magyar Posta) Shipping Provider` in the :guilabel:`Shipping` section, and click
+:guilabel:`Save`. The setting is displayed once :guilabel:`Delivery Methods` is enabled in the same
+section. It also installs the *eCommerce* and *Inventory* apps.
 
 .. seealso::
    - :doc:`third_party_shipper`
@@ -32,7 +37,7 @@ from Magyar Posta before configuring eYssen:
 - the eight-character agreement number (*Megállapodásszám*) of the Magyar Posta contract.
 
 .. tip::
-   Start with the test credentials and the :guilabel:`Environment` toggle set to *Test*. The module
+   Start with the test credentials and the :guilabel:`Environment` toggle set to *Test*. eYssen
    then talks to Magyar Posta's sandbox, so labels and shipments created while testing never enter
    the real MPL network. Switch the carrier to *Production* only when the flow has been verified
    end to end.
@@ -42,7 +47,7 @@ from Magyar Posta before configuring eYssen:
 Shipping method configuration
 =============================
 
-Two shipping methods ship preconfigured with the module: :guilabel:`MPL Parcel Shop` (pickup at a
+Two shipping methods are preconfigured: :guilabel:`MPL Parcel Shop` (pickup at a
 parcel point) and :guilabel:`MPL Home delivery`. To review or create one, go to
 :menuselection:`Inventory app --> Configuration --> Delivery Methods` and set the
 :guilabel:`Provider` field to :guilabel:`MPL`. Doing so reveals two extra tabs on the form: the
@@ -75,9 +80,9 @@ The fields on the :guilabel:`MPL Configuration` tab are only visible to users wi
   while the carrier's :guilabel:`Environment` is set to *Test*.
 - :guilabel:`Production Client ID` / :guilabel:`Production Client Secret`: the live credential
   pair, used in *Production*. The secrets are masked on screen.
-- :guilabel:`Accounting Code (Vevőkód)`: the Magyar Posta customer accounting code, transmitted as
+- :guilabel:`Accounting Code`: the Magyar Posta customer accounting code (*Vevőkód*), transmitted as
   a header with shipment registrations and parcel-point catalog queries.
-- :guilabel:`Agreement Number (Megállapodásszám)`: the eight-character contract number, transmitted
+- :guilabel:`Agreement Number`: the eight-character contract number (*Megállapodásszám*), transmitted
   as the sender's agreement on every shipment.
 
 If a label is created, or a synchronization is triggered manually, without credentials for the
@@ -128,7 +133,7 @@ default delivery address of the next quotation.
 Pricing
 -------
 
-The module-added :guilabel:`Pricing` tab supports two pricing modes:
+The :guilabel:`Pricing` tab supports two pricing modes:
 
 - **Banded pricing**: add one or more :guilabel:`Pricing Rules` (by weight, volume, price or
   quantity). Rules are evaluated in order and the *first* matching rule sets the shipping price; if
@@ -152,7 +157,7 @@ both modes, exactly as for any other shipping method.
 Cash on delivery
 ----------------
 
-The module ships a payment provider named :guilabel:`MPL COD, with credit card at parcelshop or at
+eYssen creates a payment provider named :guilabel:`MPL COD, with credit card at parcelshop or at
 delivery`. Like every provider, it must be enabled and published before it appears at checkout,
 and it is only offered when the website has a published MPL shipping method and the cart contains
 physical products.
@@ -170,9 +175,9 @@ physical products.
 - Which payment methods are offered together with each MPL shipping method — and the COD-specific
   checkout experience — is controlled by the per-carrier payment filtering described in
   :doc:`../delivery_payment`. Out of the box, the shipped MPL carriers only allow their own COD
-  provider — as long as no other carrier's COD provider is enabled, since COD providers are
-  validated on their own track (see :doc:`../delivery_payment`) — so add the shop's card or
-  wire-transfer providers to the carriers to offer a choice.
+  provider, so add the shop's card or wire-transfer providers to the carriers to offer a choice.
+- The number of the posted invoice of the delivery, or the number of the sales order when there is no
+  posted invoice, is sent with the shipment as the second customer reference (*Ügyféladat 2*).
 
 .. important::
    When a COD shipment is split into several packages, the current integration transmits the *full*
@@ -183,7 +188,7 @@ Phone number validation
 -----------------------
 
 MPL requires a valid **Hungarian mobile or phone number** for every shipment. When a label is
-created, the module takes the delivery address's :guilabel:`Mobile` number, then its
+created, eYssen takes the delivery address's :guilabel:`Mobile` number, then its
 :guilabel:`Phone` number, then falls back to the parent contact, and normalizes the result to the
 international ``+36`` format (numbers entered with the domestic ``06`` prefix are converted
 automatically). If no number is found, or the number is not Hungarian, label creation stops with a
@@ -194,7 +199,7 @@ blocking error — the integration is domestic-only in this respect.
 Parcel-point catalog
 ====================
 
-The webshop selector does not query Magyar Posta on every page view. Instead, the module keeps a
+The webshop selector does not query Magyar Posta on every page view. Instead, eYssen keeps a
 **local catalog** of all MPL parcel points (name, address, coordinates and service point type),
 kept up to date by the daily scheduled action :guilabel:`MPL: Sync Delivery Places`:
 
@@ -243,8 +248,7 @@ The selector has two modes, decided by the website configuration:
      - Loaded live from Magyar Posta
      - The local :ref:`parcel-point catalog <inventory/shipping_receiving/mpl-catalog>`
    * - Service point type
-     - Not provided by the widget — shipments are registered with the generic *PostaPont* delivery
-       mode
+     - Taken from the group the map reports for the point, and transmitted to MPL
      - Stored with the selection and transmitted to MPL
 
 To enable the map mode, go to :menuselection:`Website --> Configuration --> Settings`, find the
@@ -316,7 +320,10 @@ transfer.
 Shipping labels
 ===============
 
-Labels are generated in **A6 PDF** format, ready for label printers:
+Labels are generated in **A6 PDF** format, ready for label printers. Both address lines and the email
+addresses of the sender and the recipient are sent to MPL. For a parcel point, the recipient on the label
+is the customer, not the parcel point. If the type of the parcel point is missing and cannot be found in
+the catalog, no label is created, and a message asks to select the parcel point again on the sales order.
 
 - With the :guilabel:`Integration Level` set to :guilabel:`Get Rate and Create Shipment`,
   validating the delivery order registers the shipment with MPL automatically.
@@ -346,10 +353,46 @@ otherwise, the packages share the shipment's tracking number.
    address. Merchants shipping from several warehouses appear towards MPL under the company's
    registered address.
 
+.. _inventory/shipping_receiving/mpl-manifest:
+
+Closing the shipments of the day
+================================
+
+The shipments registered with MPL have to be closed before they are handed over. This creates the
+posting list.
+
+#. Go to :menuselection:`Inventory --> Operations --> MPL manifest close`, or click :guilabel:`MPL
+   manifest close` on a transfer that is still open. The dialog lists all the transfers with an MPL
+   parcel number that are not closed yet.
+#. Clear the :guilabel:`Include` checkbox of the transfers that stay open.
+#. Click :guilabel:`Close manifest`.
+
+eYssen closes the shipments at MPL, and opens the new posting list with the PDF of the
+:guilabel:`Posting list` and of the :guilabel:`Delivery note`. The PDF files are also attached to the
+chatter of the transfers, and :guilabel:`MPL manifest closed` is ticked on them. All the posting lists
+are found in :menuselection:`Inventory --> Operations --> MPL posting lists`.
+
+If MPL does not confirm a shipment, it stays open, and a message in its chatter says so. Shipments with
+different accounting codes cannot be closed together: close them one accounting code at a time. A label
+that is created again is a new shipment, so it has to be closed again.
+
+.. screenshot:: setup-configuration-mpl-manifest-close
+   :menu: Inventory ‣ Operations ‣ MPL manifest close
+   :shows: The "MPL manifest close" dialog with three open MPL shipments, their customer, carrier, tracking number and source document, and the Include checkbox cleared on one of them.
+   :highlight: The "Include" column and the "Close manifest" button (red frames).
+   :data: Three deliveries with an MPL parcel number that are not closed; throw-away tracking numbers.
+   :module: delivery_mpl
+   :notes: English UI, light theme, 1440px width, crop to the dialog.
+
 Tracking and statuses
 =====================
 
-The module ships MPL's tracking-event catalogue — 46 states across the pickup,
+The tracking page of Magyar Posta can be opened from eYssen: enter its address in the :guilabel:`Tracking
+Link` field of the shipping method, with `<shipmenttrackingnumber>` in place of the parcel number. The
+:guilabel:`Tracking` button of the transfer, the customer portal and the shipping email then open the
+page of the parcel.
+
+eYssen contains MPL's tracking-event catalogue — 46 states across the pickup,
 processing, transport and delivery phases — as editable records under
 :menuselection:`Inventory app --> Configuration --> MPL Delivery States`, each with a
 :guilabel:`State Code`, :guilabel:`State Category`, :guilabel:`MPL State Name` and a
@@ -403,11 +446,11 @@ Configuration
 
 Checklist to take MPL live:
 
-#. Install ``eyssen_delivery_mpl``.
+#. Enable :guilabel:`MPL (Magyar Posta) Shipping Provider` in :menuselection:`Sales --> Configuration
+   --> Settings`.
 #. On each MPL shipping method (:menuselection:`Inventory app --> Configuration --> Delivery
    Methods`), fill in the :guilabel:`MPL Configuration` tab: credentials for the chosen
-   :guilabel:`Environment`, :guilabel:`Accounting Code (Vevőkód)`, :guilabel:`Agreement Number
-   (Megállapodásszám)` and — for COD — the :guilabel:`COD Bank Account`.
+   :guilabel:`Environment`, :guilabel:`Accounting Code`, :guilabel:`Agreement Number` and — for COD — the :guilabel:`COD Bank Account`.
 #. Choose the :guilabel:`Delivery type` per method, set up the :guilabel:`Pricing` tab, and
    publish the methods on the website.
 #. Enable and publish the :guilabel:`MPL COD, with credit card at parcelshop or at delivery`
@@ -437,17 +480,8 @@ Usage
 #. The warehouse processes the delivery order. Validating it (or pressing :guilabel:`Print MPL
    Label`) registers the shipment with MPL, computes the COD amount when applicable, and attaches
    the A6 PDF label — with per-package tracking numbers when MPL provides them.
+#. At the end of the day, the warehouse :ref:`closes the shipments
+   <inventory/shipping_receiving/mpl-manifest>` and prints the posting list.
 #. The scheduled actions follow the parcel through MPL's tracking states. When a state flagged as
    :guilabel:`Delivered State` is reached, the customer receipt date is stamped, and — if
    configured on the operation type — the transfer is validated automatically.
-
-Scope and modules
-=================
-
-- ``eyssen_delivery_mpl`` — the MPL carrier connector: the *MPL* shipping method type with home
-  delivery and parcel-point flavours, the parcel-point catalog and selectors, A6 PDF label
-  generation, tracking synchronization with auto-validation, and the *MPL COD* payment provider.
-
-The COD amount computation, the per-carrier payment filtering and the delivery-status fields the
-connector plugs into are shared building blocks documented in :doc:`../cash_on_delivery`,
-:doc:`../delivery_payment` and :doc:`../delivery_status_and_dates`.

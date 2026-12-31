@@ -43,25 +43,25 @@ and listed in the warehouse.
 From this page, click into a location to reveal the settings and configuration page for that
 location.
 
-Under the :guilabel:`Cyclic Counting` section, locate the :guilabel:`Inventory Frequency (Days)`
+Under the :guilabel:`Cyclic Counting` section, locate the :guilabel:`Inventory Frequency`
 field, which should be set to `0` by default (if this location has not been edited previously). In
 this field, change the value to any number of days desired for the frequency of counts.
 
 .. screenshot:: inventory-cycle-counts-frequency
    :menu: Inventory ‣ Configuration ‣ Locations ‣ (a location)
-   :shows: The "Cyclic Counting" section of a location form with "Inventory Frequency (Days)" changed from 0
+   :shows: The "Cyclic Counting" section of a location form with "Inventory Frequency" changed from 0
       to 30.
-   :highlight: The "Inventory Frequency (Days)" field (red frame).
+   :highlight: The "Inventory Frequency" field (red frame).
    :data: Location "WH/Stock/Shelf 1".
    :module: stock
    :notes: English UI, light theme, 1440px width, crop to the section.
 
 .. example::
    A location that needs an inventory count every 30 days should have the :guilabel:`Inventory
-   Frequency (Days)` value set to `30`.
+   Frequency` value set to `30`.
 
 Now, once an inventory adjustment is applied to this location, the next scheduled count date is
-automatically set, based on the value entered into the :guilabel:`Inventory Frequency (Days)` field.
+automatically set, based on the value entered into the :guilabel:`Inventory Frequency` field.
 
 Count inventory by location
 ===========================

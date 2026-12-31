@@ -64,7 +64,7 @@ Accounting setup
 
 To use automatic inventory valuation, install the *Accounting* app. Next, go to
 :menuselection:`Accounting app --> Configuration --> Settings`, and in the :guilabel:`Inventory
-Valuation` section, tick the :guilabel:`Automatic Stock Accounting` checkbox. Then, click
+Valuation` section, tick the :guilabel:`Automatic Inventory Valuation` checkbox. Then, click
 :guilabel:`Save`.
 
 Once the checkbox is ticked, the company-wide default accounts used by inventory valuation appear
@@ -75,24 +75,24 @@ Accounts` setting in the same block holds the default :guilabel:`Income Account`
 still override it on its own form.
 
 .. note::
-   - Enabling :guilabel:`Automatic Stock Accounting` shows the previously invisible *Inventory
+   - Enabling :guilabel:`Automatic Inventory Valuation` shows the previously invisible *Inventory
      Valuation* field on a product category.
    - Turning the setting **off** again resets every product category that was set to *Automated*
      back to *Manual*.
 
 .. note::
-   The :guilabel:`Inventory Valuation` block in the accounting settings is provided by the
-   ``eyssen_stock_accountant`` module. Without it, the same accounts are still available, but only
-   on each product category's form.
+   The :guilabel:`Inventory Valuation` block in the accounting settings belongs to :ref:`Stock
+   Accounting <inventory/warehouses_storage/valuation-cockpit>`. Without it, the same accounts are
+   still available, but only on each product category's form.
 
 .. screenshot:: inventory-valuation-config-automatic-accounting
    :menu: Accounting ‣ Configuration ‣ Settings
-   :shows: The Accounting settings page scrolled to the "Inventory Valuation" block, with "Automatic Stock
-      Accounting" enabled and the Stock Valuation Account, Stock Journal, Stock Input Account and Stock
+   :shows: The Accounting settings page scrolled to the "Inventory Valuation" block, with "Automatic
+      Inventory Valuation" enabled and the Stock Valuation Account, Stock Journal, Stock Input Account and Stock
       Output Account fields visible below it.
-   :highlight: The "Automatic Stock Accounting" checkbox (red frame).
+   :highlight: The "Automatic Inventory Valuation" checkbox (red frame).
    :data: Demo company "YourCompany HU" with a Hungarian chart of accounts.
-   :module: stock_account, eyssen_stock_accountant
+   :module: stock_account, stock_valuation_report
    :notes: English UI, light theme, 1440px width, crop to the "Inventory Valuation" settings block.
 
 Refer to the :ref:`Expense <inventory/warehouses_storage/expense-account>` and :ref:`Stock

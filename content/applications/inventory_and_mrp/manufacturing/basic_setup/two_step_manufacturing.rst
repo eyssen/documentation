@@ -20,12 +20,12 @@ transferring them to and from inventory is not tracked.
 
    On the :guilabel:`Warehouse Configuration` tab, find the :guilabel:`Manufacture` radio input
    field, and select one of the three options: :guilabel:`Manufacture (1 step)`, :guilabel:`Pick
-   components and then manufacture (2 steps)`, or :guilabel:`Pick components, manufacture and then
+   components then manufacture (2 steps)`, or :guilabel:`Pick components, manufacture, then
    store products (3 steps)`.
 
    .. screenshot:: manufacturing-two-step-warehouse-type
       :menu: Inventory ‣ Configuration ‣ Warehouses ‣ (warehouse)
-      :shows: Warehouse configuration page, "Warehouse Configuration" tab, with the "Manufacture" radio field showing its three options and "Pick components and then manufacture (2 steps)" selected.
+      :shows: Warehouse configuration page, "Warehouse Configuration" tab, with the "Manufacture" radio field showing its three options and "Pick components then manufacture (2 steps)" selected.
       :highlight: The "Manufacture" radio input field.
       :data: Demo company "YourCompany"; warehouse "YourCompany".
       :module: mrp
@@ -66,8 +66,7 @@ movement of components from the locations where they are stored to the location 
 to manufacture the product.
 
 After transferring the components out of their storage location, click :guilabel:`Validate` at the
-top of the transfer, followed by :guilabel:`Apply` on the :guilabel:`Immediate Transfer?` pop-up
-window that appears. Doing so marks the transfer as :guilabel:`Done`, and updates inventory counts
+top of the transfer. Doing so marks the transfer as :guilabel:`Done`, and updates inventory counts
 to reflect the quantity of components transferred.
 
 Finally, return to the |MO| by clicking the :guilabel:`WH/MO/XXXXX` breadcrumb at the top of the

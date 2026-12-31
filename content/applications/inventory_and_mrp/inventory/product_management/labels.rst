@@ -36,9 +36,11 @@ single product) and click :guilabel:`Print Labels`. The pop-up that appears offe
 Custom label designs
 ====================
 
-The eYssen *Custom Product Label* module (``eyssen_product_custom_label``) adds label layouts of
-your own next to the built-in ones, so a company can print labels that match its own shelf edges,
-label rolls or legal requirements.
+Enable :guilabel:`Custom Product Label` in the :guilabel:`Products` section of
+:menuselection:`Inventory --> Configuration --> Settings`, or in the :guilabel:`Product Catalog`
+section of :menuselection:`Sales --> Configuration --> Settings`, to add label layouts of your own
+next to the built-in ones, so a company can print labels that match its own shelf edges, label rolls
+or legal requirements.
 
 Label designs are maintained under :menuselection:`Sales app --> Configuration --> Label
 Designs`. Each design has:
@@ -57,7 +59,7 @@ Designs`. Each design has:
       fields, and the "Label XML" editor below them holding a label template.
    :highlight: The "Name" and "Label XML" fields (red frames).
    :data: Design "Shelf label 40x20" with a small barcode and the product name, reference and price.
-   :module: eyssen_product_custom_label
+   :module: product_label_designer
    :notes: English UI, light theme, 1440px width, full form.
 
 Once a design is saved, it appears as an extra entry in the :guilabel:`Format` field of the
@@ -69,45 +71,50 @@ Once a design is saved, it appears as an extra entry in the :guilabel:`Format` f
       after the built-in layouts.
    :highlight: The custom entries in the drop-down (red frame).
    :data: Two custom designs, "Shelf label 40x20" and "Warehouse bin label".
-   :module: eyssen_product_custom_label
+   :module: product_label_designer
    :notes: English UI, light theme, 1440px width, crop to the field and the open drop-down.
 
 .. important::
-   Saving a label design triggers an in-place module upgrade so the new format becomes selectable
-   immediately. Create and rename designs outside of busy hours.
+   Saving a label design updates the program so the new format becomes selectable immediately.
+   Create and rename designs outside of busy hours.
 
 .. note::
    If a design's :guilabel:`Paper Format` is left empty, the default label paper format is used.
 
-Barcode format check
-====================
+Barcode generator
+=================
 
-The eYssen *Product Barcode* module (``eyssen_product_barcode``) validates barcodes against the
-company's own barcode standard and renders the barcode as an image on the product.
+eYssen can generate the barcodes of the products in the barcode standard of the company, and display
+them as an image.
 
-Configure the standard once per company in :menuselection:`Settings --> eYssen ERP`:
-
-- :guilabel:`Barcode Type` — the symbology the company uses (for example EAN-13).
-- :guilabel:`Barcode Length` — the number of characters a barcode must have.
+#. Go to :menuselection:`Inventory --> Configuration --> Settings`, enable :guilabel:`Barcode
+   Generator` in the :guilabel:`Products` section, and click :guilabel:`Save`. The same setting is
+   in the :guilabel:`Product Catalog` section of :menuselection:`Sales --> Configuration -->
+   Settings`.
+#. Go to :menuselection:`Settings --> General Settings`, and scroll to :guilabel:`Barcode Generator`
+   in the :guilabel:`Integrations` section. Set the :guilabel:`Barcode Type`, the symbology the
+   company uses (for example :guilabel:`EAN-13`), and the :guilabel:`Barcode Length`, the number of
+   characters of a generated barcode. Both are set per company.
 
 .. screenshot:: inventory-labels-barcode-settings
-   :menu: Settings ‣ eYssen ERP
-   :shows: The eYssen ERP settings with the "Barcode Type" and "Barcode Length" fields.
+   :menu: Settings ‣ General Settings
+   :shows: The "Barcode Generator" setting in the Integrations section with the "Barcode Type" and "Barcode Length" fields.
    :highlight: The two fields (red frame).
    :data: Barcode type "EAN-13", length 12.
-   :module: eyssen_product_barcode
-   :notes: English UI, light theme, 1440px width, crop to the setting rows.
+   :module: product_barcode_generator
+   :notes: English UI, light theme, 1440px width, crop to the setting.
 
-On the product form, the module shows the barcode as a rendered :guilabel:`Barcode` image next to
-the :guilabel:`Barcode` field, so a wrong or missing code is spotted at a glance. The same image is
-used by the :guilabel:`Product Information` screen of the eYssen *Barcode* app.
+On the product form, click :guilabel:`Generate` next to the :guilabel:`Barcode` field to fill in a
+random barcode of this length. The barcode is displayed as an image below the field, so a wrong or
+missing code is spotted at a glance. To fill in the missing barcodes of several products, select them in
+the list and click :menuselection:`Actions --> Generate Barcode`.
 
 .. screenshot:: inventory-labels-barcode-image
    :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ General Information tab
    :shows: A product form showing the "Barcode" field with the rendered barcode image generated next to it.
    :highlight: The barcode image (red frame).
    :data: A product with a valid EAN-13 barcode.
-   :module: eyssen_product_barcode
+   :module: product_barcode_generator
    :notes: English UI, light theme, 1440px width, crop to the field.
 
 .. seealso::

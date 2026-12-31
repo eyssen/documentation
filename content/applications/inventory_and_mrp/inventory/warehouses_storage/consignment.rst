@@ -7,12 +7,11 @@ ownership of them until the customer actually sells or uses the goods. The custo
 invoiced for what they consumed, and can send unsold goods back at any time — the company never
 loses track of what is on-site, what has been paid for, and what has been returned.
 
-The ``eyssen_consignment`` module builds this on top of standard **Sales** and **Inventory**: it
-adds a dedicated stock location per consignment customer, keeps stock legally owned by the company
-even while it physically sits at the customer, tracks delivered/settled/returned quantities on
-each sale order line, and drives periodic **settlement** (what got sold), **return** (what came
-back unsold) and **verification** (physical stock check) cycles through a single
-:guilabel:`Consignment` document.
+Consignment sales build this on top of **Sales** and **Inventory**: they add a dedicated stock
+location per consignment customer, keeps stock legally owned by the company even while it physically
+sits at the customer, track delivered/settled/returned quantities on each sale order line, and drive
+periodic **settlement** (what got sold), **return** (what came back unsold) and **verification**
+(physical stock check) cycles through a single :guilabel:`Consignment` document.
 
 How consignment stock works
 ============================
@@ -27,7 +26,7 @@ Per-customer consignment location
       button.
    :highlight: The "Can Buy on Consignment" checkbox and the "Settlement Report" button (red frames).
    :data: Customer "Deco Addict" with a consignment location holding a few products.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the group and the header button.
 
 Every consignment customer gets its own dedicated stock location. On the customer's
@@ -61,7 +60,7 @@ Consignment sale orders and deliveries
       and the order-line list showing the "Cons. Remaining Quantity" column.
    :highlight: The "Consignment Order" checkbox and the "Cons. Remaining Quantity" column (red frames).
    :data: Two order lines; 10 delivered, 4 settled, 0 returned, so 6 remaining on the first line.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the header fields and the order lines.
 
 A sale order exposes a :guilabel:`Consignment Order` checkbox next to the payment terms (only
@@ -76,7 +75,7 @@ also be set directly if a picking is created outside the normal sale flow.
       consignment because their "Sale Policy" resolves to "Disabled".
    :highlight: The alert banner (red frame).
    :data: One order line whose product has Sale Policy "Disabled".
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the banner and the offending line.
 
 Per-product control — every product can be restricted from consignment sales individually with its
@@ -93,7 +92,7 @@ is resolved.
    :highlight: The "Consignment Order" checkbox, the "Owner" field and the destination location (red
       frames).
    :data: Delivery WH/OUT/00002 to "Deco Addict"'s consignment location; owner is the company.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the header fields.
 
 On the outgoing delivery itself, the destination location is automatically forced to the
@@ -134,13 +133,13 @@ Consignment Settlement Reports
    :highlight: The "State" column (red frame).
    :data: Four reports: two Sales Settlement Reports (one draft, one done), one Returns Submission and one
       cancelled.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, full list view.
 
 All settlement, return and verification cycles are handled through a single
 :guilabel:`Consignment Settlement Report` document, listed under
 :menuselection:`Sales --> Orders --> Consignment`. Each report has a sequence reference
-(``CSR/<year>/#####``), belongs to one customer, and has a :guilabel:`Type`:
+(``CSR/<year>/#####``), belongs to one customer and one company, and has a :guilabel:`Type`:
 
 - :guilabel:`Sales Settlement Report` — records what the customer actually sold/consumed.
 - :guilabel:`Returns Submission` — records what the customer is sending back unsold.
@@ -150,7 +149,7 @@ All settlement, return and verification cycles are handled through a single
 
 .. tip::
    The normal entry point is the :guilabel:`Settlement Report` button on the customer's form: it
-   finds (or creates) that customer's current draft report and refreshes its lines automatically.
+   finds (or creates) that customer's current draft report in the active company and refreshes its lines automatically.
    A report can also be created directly from the :guilabel:`Consignment` menu.
 
 Syncing lines with physical stock
@@ -162,7 +161,7 @@ Syncing lines with physical stock
       "Add Bulk Products", "Set All", "Set Null" and "Confirm" buttons.
    :highlight: The "Settled Quantity" column and the "Set All" / "Set Null" header buttons (red frames).
    :data: Customer "Deco Addict"; four product lines, two of them partly settled.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the header buttons and the lines.
 
 Refreshing a draft report (automatically when opened via the customer button, or explicitly when
@@ -186,7 +185,7 @@ and :guilabel:`Cons. Quantity` — either row by row, with the header :guilabel:
       the paste/CSV/Excel input.
    :highlight: The "Format" and "Based On" fields (red frame).
    :data: Format "Copy/Paste", Based On "Default Code", three pasted lines.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 :guilabel:`Add Bulk Products` opens a wizard that resets every line to unsettled and then applies
@@ -228,7 +227,7 @@ consignment sale order lines (oldest order first), then:
    :highlight: The "Type" field set to "Returns Submission" and the filled-in "Settled Quantity" column (red
       frames).
    :data: Customer "Deco Addict"; two products being sent back unsold.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the header fields and the lines.
 
 - creates a **Consignment Return** :doc:`RMA <../../../sales/withdrawal/backend>` sourced from the
@@ -263,8 +262,21 @@ Configuration
    :highlight: The three consignment fields (red frame).
    :data: Location "Partner Locations/Consignment", operation type "Consignment settlement", policy
       "Enabled".
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the Traceability settings block.
+
+To switch the feature on, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`Consignment Sales` in the :guilabel:`Shipping` section, and click :guilabel:`Save`. It also
+installs the :doc:`returns and complaints <../../../sales/withdrawal/backend>` if they are not
+installed yet.
+
+.. screenshot:: inventory-consignment-sales-switch
+   :menu: Sales ‣ Configuration ‣ Settings
+   :shows: The "Shipping" section of the Sales settings with the "Consignment Sales" row enabled.
+   :highlight: The "Consignment Sales" setting row (red frame).
+   :data: Consignment Sales installed.
+   :module: sale_consignment
+   :notes: English UI, light theme, 1440px width, crop to the Shipping section.
 
 Company-wide settings, at :menuselection:`Inventory --> Configuration --> Settings`, in the
 **Traceability** section right below :guilabel:`Set owner on stored products`:
@@ -284,7 +296,7 @@ Company-wide settings, at :menuselection:`Inventory --> Configuration --> Settin
       Enabled / Disabled), and the "Consignment Stock" smart button in the button box above.
    :highlight: The "Sale Policy" field and the "Consignment Stock" smart button (red frames).
    :data: A product with Sale Policy "Use default" and stock at one customer's consignment location.
-   :module: eyssen_consignment
+   :module: sale_consignment
    :notes: English UI, light theme, 1440px width, crop to the tab and the button box.
 
 Per product, on the product's :guilabel:`Sales` tab, the :guilabel:`Sale Policy` field
@@ -321,12 +333,3 @@ Usage
 #. **Reconcile stock.** Use an :guilabel:`Inventory Verification` report at any time to see the raw
    physical quantity currently sitting at the customer's location, without affecting invoicing or
    returns.
-
-Scope and modules
-====================
-
-- ``eyssen_consignment`` — the full consignment feature: the per-customer consignment location,
-  the consignment flag and warnings on sale orders/quotations and deliveries, the
-  :guilabel:`Cons. *` quantity fields on sale order lines, the :guilabel:`Consignment` settlement/
-  return/verification reports and their invoicing and RMA integration, the per-product sale policy,
-  and the related company settings.

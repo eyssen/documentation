@@ -88,14 +88,12 @@ Additional columns worth enabling on a vendor pricelist line:
 Vendors column on the product list
 -----------------------------------
 
-The :guilabel:`Products` list, under :menuselection:`Purchase app --> Products --> Products`, shows
+Go to :menuselection:`Purchase app --> Configuration --> Settings`, enable :guilabel:`Vendors in the
+Product List` in the :guilabel:`Orders` section, and click :guilabel:`Save`. The
+:guilabel:`Products` list, under :menuselection:`Purchase app --> Products --> Products`, then shows
 a :guilabel:`Vendors` column listing every vendor with a price on that product's vendor pricelist.
 Products can also be grouped by :guilabel:`Vendor`, via :menuselection:`Group By --> Vendor` in the
 search bar.
-
-.. note::
-   This column and grouping option are provided by the *eYssen Purchase* module
-   (`eyssen_purchase`).
 
 Warnings
 --------
@@ -170,15 +168,15 @@ The :guilabel:`Vendor Reference` field points to the sales and delivery order nu
 vendor. This comes in handy once products are received, and the |PO| needs to be matched to the
 delivery order.
 
-With the :doc:`Purchase Agreements feature <blanket_orders>` activated, the :guilabel:`Blanket
-Order` field appears, referring to long-term purchase agreements on recurring orders with set
+With the :doc:`Purchase Agreements feature <blanket_orders>` activated, the
+:guilabel:`Agreement` field appears, referring to long-term purchase agreements on recurring orders with set
 pricing. To view and configure blanket orders, head to :menuselection:`Purchase app --> Orders -->
 Purchase agreements`.
 
 .. important::
-   The :guilabel:`Purchase agreements` view only appears if the :guilabel:`Blanket Order` setting is
-   enabled. To do so, navigate to :menuselection:`Purchase app --> Configuration --> Settings`, then
-   tick the :guilabel:`Blanket Orders` checkbox.
+   The :guilabel:`Purchase Agreements` view only appears if the :guilabel:`Purchase Agreements`
+   setting is enabled. To do so, navigate to :menuselection:`Purchase app --> Configuration -->
+   Settings`, then tick the :guilabel:`Purchase Agreements` checkbox.
 
 Next, configure an :guilabel:`Order Deadline`, which is the date by which the vendor must confirm
 their agreement to supply the products.
@@ -249,6 +247,9 @@ here, products can be added to the cart.
 Add items from a previous purchase order
 ++++++++++++++++++++++++++++++++++++++++
 
+The button is displayed once :guilabel:`Add Previous Items` is enabled in the :guilabel:`Document
+Line Tools` section of :menuselection:`Purchase app --> Configuration --> Settings`.
+
 On a draft |RFQ|, click the :icon:`fa-files-o` :guilabel:`(add previous items)` button, above the
 :guilabel:`Products` tab, to copy the product lines of an earlier purchase order into the current
 one.
@@ -266,9 +267,10 @@ current |RFQ| already has a line for one of the copied products):
 Click :guilabel:`Add` to copy the lines onto the current |RFQ|.
 
 .. note::
-   This feature is provided by the *Add Items from Previous Purchase* module
-   (`eyssen_add_item_from_previous_purchase`), and is only available while the |RFQ| is in the
-   :guilabel:`RFQ` (draft) stage.
+   The button is only available while the |RFQ| is in the :guilabel:`RFQ` (draft) stage. The same
+   section has two more settings for the lines: :guilabel:`Barcode Scanner` (see
+   :doc:`../../barcode/operations/scan_on_orders`) and :guilabel:`Add Products in Bulk` (see
+   :ref:`inventory/bulk-editing/bulk-add`).
 
 Send the |RFQ|
 --------------
@@ -361,12 +363,10 @@ the form:
 Order quantity totals
 -----------------------
 
-On the |PO| form, next to the tax totals under the :guilabel:`Products` tab, a :guilabel:`Sum Qty`
-block lists the total ordered quantity of each unit of measure used on the order (for example, `12
-Units` and `3 kg`), together with the number of distinct storable products and services on the
-order. A shorter version of this total, such as `2 P, 15 Qty`, is also available as an optional
-column (:guilabel:`Sum Qty`) on the :guilabel:`Requests for Quotation` and purchase order lists.
-
-.. note::
-   This feature is provided by the *Add Quantity Total for Purchase* module
-   (`eyssen_quantity_total_purchase`).
+Enable :guilabel:`Quantity Totals` in the :guilabel:`Document Line Tools` section of
+:menuselection:`Purchase app --> Configuration --> Settings`. On the |PO| form, next to the tax
+totals under the :guilabel:`Products` tab, a :guilabel:`Sum Qty (detailed)` block then lists the
+total ordered quantity of each unit of measure used on the order (for example, `12 Units` and `3
+kg`), together with the number of distinct storable products and services on the order. A shorter
+version of this total, such as `2 P, 15 Qty`, is also available as an optional column
+(:guilabel:`Sum Qty`) on the :guilabel:`Requests for Quotation` and purchase order lists.

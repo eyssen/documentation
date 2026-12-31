@@ -257,8 +257,8 @@ the :guilabel:`Open: Stock move` pop-up window.
 
 Doing so opens a new popup, :guilabel:`Generate Serial numbers`, which contains a few fields:
 
-- :guilabel:`First SN`: Input the first serial number that should start the sequence. From there,
-  eYssen automatically detects what pattern should be followed to generate more serial numbers.
+- :guilabel:`First Serial Number`: Input the first serial number that should start the sequence. From
+  there, eYssen automatically detects what pattern should be followed to generate more serial numbers.
 - :guilabel:`Number of SN`: Specify the desired number of serial numbers to generate.
 
   .. note::

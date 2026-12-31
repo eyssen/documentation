@@ -2,8 +2,8 @@
 Bulk editing products
 =========================
 
-Maintaining a large catalog one record at a time is slow. The eYssen modules on this page change
-many products at once, and fill an order or a transfer from a pasted list or a spreadsheet instead
+Maintaining a large catalog one record at a time is slow. The features on this page change many
+products at once, and fill an order or a transfer from a pasted list or a spreadsheet instead
 of line by line.
 
 .. seealso::
@@ -13,8 +13,11 @@ of line by line.
 Bulk update products
 ====================
 
-``eyssen_product_bulk_update`` adds a :guilabel:`Bulk Update` action to the products list. Select
-the products in :menuselection:`Inventory app --> Products --> Products`, then open
+To switch this on, enable :guilabel:`Bulk Update` in the :guilabel:`Products` section of
+:menuselection:`Inventory --> Configuration --> Settings`, or in the :guilabel:`Product Catalog`
+section of :menuselection:`Sales --> Configuration --> Settings`.
+
+Select the products in :menuselection:`Inventory app --> Products --> Products`, then open
 :menuselection:`Actions --> Bulk Update`.
 
 The wizard's :guilabel:`General Information` tab changes:
@@ -35,11 +38,11 @@ tab, where a product can still be removed before clicking :guilabel:`Update`.
       the "Pricelist Tag Operation" / "Pricelist Tags" fields, and the "Products" tab next to it.
    :highlight: The "Pricelist Tag Operation" field (red frame).
    :data: Eight selected products; operation "Increase" adding the tag "Winter sale".
-   :module: eyssen_product_bulk_update
+   :module: product_bulk_update
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 .. note::
-   Other modules add their own fields to this wizard — for example the
+   Other features add their own fields to this wizard — for example the
    :doc:`out-of-stock status <out_of_stock_ordering>`, and the webshop fields below.
 
 Bulk update variants' attributes
@@ -57,15 +60,16 @@ the listed attribute values are applied, and :guilabel:`Update only selected Att
       Attributes" checkbox and one line per attribute with its "Values" field.
    :highlight: The "Attributes Operation" field (red frame).
    :data: Six selected variants; operation "Increase" adding the value "Width: Wide".
-   :module: eyssen_product_bulk_update
+   :module: product_bulk_update
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 Webshop fields in bulk
 ----------------------
 
-``eyssen_product_bulk_update_ws`` adds an :guilabel:`eCommerce` tab to the product bulk-update
-wizard, with the same four operations (:guilabel:`Update`, :guilabel:`Increase`,
-:guilabel:`Decrease`, :guilabel:`Clean`) for:
+Enable :guilabel:`Bulk Update of Shop Data` in the :guilabel:`Shop - Products` section of
+:menuselection:`Website --> Configuration --> Settings`. The bulk-update wizard of the products then
+has an :guilabel:`eCommerce` tab, with the same four operations (:guilabel:`Update`,
+:guilabel:`Increase`, :guilabel:`Decrease`, :guilabel:`Clean`) for:
 
 - :guilabel:`Websites` — which websites the selected products are sold on (a product without any website is available on every website); and
 - :guilabel:`Website Categories` — the webshop categories the products belong to.
@@ -76,7 +80,7 @@ wizard, with the same four operations (:guilabel:`Update`, :guilabel:`Increase`,
       "Website Categories Operation" / "Website Categories" field pairs.
    :highlight: The two operation fields (red frame).
    :data: Operation "Increase" adding the website "eYssen Shop" and the category "Winter".
-   :module: eyssen_product_bulk_update_ws
+   :module: website_sale_product_bulk_update
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. _inventory/bulk-editing/bulk-add:
@@ -84,11 +88,13 @@ wizard, with the same four operations (:guilabel:`Update`, :guilabel:`Increase`,
 Bulk-add products to an order
 =============================
 
-``eyssen_product_bulk_add_sale`` and ``eyssen_product_bulk_add_purchase`` add an
-:guilabel:`Add Bulk Products` button to the **sales order** and the **purchase order** form, so a
-list received by e-mail or kept in a spreadsheet can be turned into order lines in one step. The
-same wizard is available on transfers through
-:doc:`eyssen_product_bulk_add_stock <stock_helpers>`.
+The :guilabel:`Add Bulk Products` button (cubes icon) of a draft **sales order** or **purchase
+order** turns a list received by e-mail or kept in a spreadsheet into order lines in one step. The
+same wizard is available on :doc:`transfers <stock_helpers>`.
+
+To display the button, enable :guilabel:`Add Products in Bulk` in the :guilabel:`Document Line
+Tools` section of :menuselection:`Sales --> Configuration --> Settings` or :menuselection:`Purchase
+--> Configuration --> Settings`. Each application has its own setting.
 
 The wizard takes:
 
@@ -111,13 +117,10 @@ The wizard takes:
       "With Quantity" ticked, the live Example block and the paste box filled with four lines.
    :highlight: The "Based On" and "If Product Duplication" fields (red frame).
    :data: Four pasted lines of internal reference and quantity.
-   :module: eyssen_product_bulk_add_sale
+   :module: sale
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 .. important::
    A row that cannot be matched to a product, or that does not parse (a wrong number of values, or
    a non-numeric quantity or price), stops the whole import with an error naming the offending row.
    Nothing is added until every row is valid.
-
-.. note::
-   The Excel format needs the ``openpyxl`` Python library in the eYssen environment.

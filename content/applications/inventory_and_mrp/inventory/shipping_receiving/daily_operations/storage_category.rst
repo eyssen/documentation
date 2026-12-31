@@ -67,8 +67,8 @@ Options are available to limit capacity by weight, product, and package type.
 The :guilabel:`Allow New Product` field defines when the location is considered available to store a
 product:
 
-- :guilabel:`If location is empty`: a product can be added there only if the location is empty.
-- :guilabel:`If products are the same`: a product can be added there only if the same product is
+- :guilabel:`If the location is empty`: a product can be added there only if the location is empty.
+- :guilabel:`If all products are same`: a product can be added there only if the same product is
   already there.
 - :guilabel:`Allow mixed products`: several different products can be stored in this location at the
   same time.

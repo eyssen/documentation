@@ -9,9 +9,10 @@ This page lists what the server needs, the settings of the import and the master
 Requirements
 ============
 
-Install the module **CAD Bill of Materials Import** (``mrp_cad_bom_import``). It depends on
-*Manufacturing*, *Sales*, *Purchase*, *Project* and the eYssen modules for the :ref:`material master
-and product dimensions <inventory/product_data/material>`, which are installed with it.
+Go to :menuselection:`Manufacturing --> Configuration --> Settings`, enable :guilabel:`Bills of
+Materials from CAD Drawings` in the :guilabel:`Operations` section, and click :guilabel:`Save`. It
+also installs the *Sales*, *Purchase* and *Project* apps, and the :ref:`material master and product
+dimensions <inventory/product_data/material>`.
 
 The server needs the following software.
 
@@ -22,9 +23,8 @@ The server needs the following software.
   install it, or asks you to upload the drawing as DXF.
 
 .. important::
-   LibreDWG is distributed under the GPL. The module never links to it and never ships it: it only
-   runs ``dwgread`` as a separate program in a temporary folder. Install it yourself on the eYssen
-   server.
+   LibreDWG is distributed under the GPL. eYssen does not contain it: it only runs ``dwgread`` as a
+   separate program in a temporary folder. Install it yourself on the eYssen server.
 
 Install LibreDWG for DWG files
 ------------------------------
@@ -38,13 +38,13 @@ Install LibreDWG for DWG files
        && cd /tmp/libredwg-0.13.3 && ./configure --prefix=/opt/libredwg --disable-bindings \
        && make -j"$(nproc)" && make install && rm -rf /tmp/libredwg-0.13.3
 
-``dwgread`` is then found at ``/opt/libredwg/bin/dwgread``. When the module runs it, it sets
+``dwgread`` is then found at ``/opt/libredwg/bin/dwgread``. When eYssen runs it, it sets
 ``LD_LIBRARY_PATH`` to ``/opt/libredwg/lib``.
 
 **macOS**: run ``brew install libredwg``. ``dwgread`` is then on the ``PATH``. If you installed it
 elsewhere, enter the path in the settings.
 
-The module looks for the converter in this order: the path in the setting :guilabel:`DWG converter`,
+eYssen looks for the converter in this order: the path in the setting :guilabel:`DWG converter`,
 ``dwgread`` on the ``PATH``, and ``/opt/libredwg/bin/dwgread``. The setting :guilabel:`Converter in
 use` shows which program was found. A DWG is converted once per parse (time limit 180 seconds).
 

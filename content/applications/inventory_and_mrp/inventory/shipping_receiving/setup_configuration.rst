@@ -21,19 +21,17 @@ calculated based on the carrier's own pricing information.
 Configuration
 =============
 
-To calculate shipping on sales orders and e-commerce, the **Delivery Costs** module must be
-installed. To do so, navigate to the :menuselection:`Apps` application from the main eYssen
-dashboard.
-
-Then, remove the :guilabel:`Apps` filter, and type in `Delivery Costs` in the search bar. After
-finding the :guilabel:`Delivery Costs` module, click :guilabel:`Install` to install it.
+To calculate shipping on sales orders and e-commerce, go to :menuselection:`Inventory -->
+Configuration --> Settings`, enable :guilabel:`Delivery Methods` in the :guilabel:`Shipping`
+section, and click :guilabel:`Save`. The same setting is in the :guilabel:`Shipping` section of
+:menuselection:`Sales --> Configuration --> Settings`.
 
 .. screenshot:: setup-configuration-install-module
-   :menu: Apps
-   :shows: The Apps list with the Apps filter removed and "Delivery Costs" typed in the search bar, showing the module card with its Install button.
-   :highlight: The Install button (red frame).
+   :menu: Inventory ‣ Configuration ‣ Settings
+   :shows: The "Shipping" section of the Inventory settings with the "Delivery Methods" setting enabled.
+   :highlight: The "Delivery Methods" setting (red frame).
    :module: delivery
-   :notes: English UI, light theme, 1440px width.
+   :notes: English UI, light theme, 1440px width, crop to the section.
 
 .. _inventory/shipping/sales-order:
 

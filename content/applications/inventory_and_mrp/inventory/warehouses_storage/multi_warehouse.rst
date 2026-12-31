@@ -7,9 +7,8 @@ standard setup does not fully provide out of the box: a controlled way to move g
 warehouses through an arbitrary number of pick/pack/ship steps, the ability to source individual
 sales order lines from different warehouses instead of one warehouse per order, and a webshop whose
 availability is computed from several warehouses (or from explicit stock rules) instead of a single
-warehouse. The eYssen multi-warehouse modules add all three, plus carrier-specific pickup/delivery
-address logic for internal transfers shipped through the eYssen **Custom** and **GLS** delivery
-integrations.
+warehouse. This page describes the features that add all three. Each one has its own switch, listed
+under :ref:`multi_warehouse/configuration`.
 
 Key features
 ============
@@ -20,10 +19,10 @@ Inter-warehouse transfers
 .. screenshot:: inventory-multi-warehouse-transfer-draft
    :menu: Inventory ‣ Transfers ‣ Internal Transfers ‣ New
    :shows: A draft internal transfer form with the Source Warehouse, Destination Warehouse and Carrier
-      filled in, and the "Create Picking", "Create Orders" and "Start Transfer" buttons in the header.
-   :highlight: The header buttons (red frame).
+      filled in, and the "Create Picking" button in the header.
+   :highlight: The "Create Picking" button (red frame).
    :data: Source "YourCompany HU", destination "Store", carrier "GLS"; transfer reference IT000001.
-   :module: eyssen_stock_multi_warehouse
+   :module: stock_internal_transfer
    :notes: English UI, light theme, 1440px width, crop to the header and the main fields.
 
 An :guilabel:`Internal Transfer` record represents one shipment of goods from a **Source
@@ -32,22 +31,22 @@ transit (see :ref:`multi_warehouse/configuration`). The record is automatically 
 :guilabel:`Intracompany transfer` or an :guilabel:`Intercompany transfer` depending on whether the
 two warehouses belong to the same company, and it carries a required :guilabel:`Carrier`, a
 sequence-based transfer reference (``IT000001``, …), an optional :guilabel:`Description` and a
-rollup of the transferred quantities (:guilabel:`Sum Qty`).
+rollup of the transferred quantities (:guilabel:`Sum Qty`). Both warehouses must belong to the same
+company, unless :guilabel:`Transfers Between Companies` is enabled in the settings.
 
 An internal transfer moves through the following states: :guilabel:`Draft` →
 :guilabel:`Waiting for Source Warehouse` → :guilabel:`Source Processing` → :guilabel:`In Transit`
 → :guilabel:`Destination Processing` → :guilabel:`Done` (with a :guilabel:`Reconciliation
-Required` side state and a :guilabel:`Cancelled` state). Draft transfers cannot be deleted once
-they leave the draft state.
+Required` side state and a :guilabel:`Cancelled` state). Only draft transfers can be deleted.
+:guilabel:`Cancel` is available as long as every picking of the transfer is a draft, cancelled or
+waiting for another operation.
 
 - For an **intracompany** transfer, :guilabel:`Create Picking` generates the first stock picking
   directly, using the first configured out-step of the source warehouse.
-- For an **intercompany** transfer, :guilabel:`Create Orders` instead creates a linked
-  :guilabel:`Source Order` (a sales order on the source company) and a :guilabel:`Destination
-  Order` (a purchase order on the destination company), resolving the cross-company partner
-  records automatically where possible.
 - :guilabel:`Start Transfer` confirms the first picking and moves the transfer to
   :guilabel:`Waiting for Source Warehouse`.
+- For an **intercompany** transfer, :guilabel:`Create Orders` creates the orders of both companies
+  instead, see :ref:`multi_warehouse/between-companies`.
 
 .. screenshot:: inventory-multi-warehouse-transfer-list
    :menu: Inventory ‣ Transfers ‣ Internal Transfers
@@ -56,7 +55,7 @@ they leave the draft state.
       and destination warehouse and the carrier.
    :highlight: The "State" column (red frame).
    :data: Four internal transfers, one per state.
-   :module: eyssen_stock_multi_warehouse
+   :module: stock_internal_transfer
    :notes: English UI, light theme, 1440px width, full list view.
 
 Multi-step routing between warehouses
@@ -69,7 +68,7 @@ Multi-step routing between warehouses
    :highlight: The two step lists and the validity banner (red frames).
    :data: Two out steps (Pick, Ship) and two in steps (Receive, Store) on the warehouse "YourCompany HU";
       the banner reads "Step settings are valid."
-   :module: eyssen_stock_multi_warehouse
+   :module: stock_internal_transfer
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 Each warehouse that can act as a source or destination of an internal transfer defines its own
@@ -102,7 +101,7 @@ under-delivered along the way.
       statuses, ending with a Done picking at the destination warehouse.
    :highlight: The chain of pickings and their statuses (red frame).
    :data: Four pickings: two Done at the source, one In Transit, one Ready at the destination.
-   :module: eyssen_stock_multi_warehouse
+   :module: stock_internal_transfer
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. screenshot:: inventory-multi-warehouse-warehouse-steps-list
@@ -111,70 +110,85 @@ under-delivered along the way.
       Direction (In/Out), Operation Type, Source Location and Destination Location columns.
    :highlight: None.
    :data: Two warehouses, each with two out steps and two in steps.
-   :module: eyssen_stock_multi_warehouse
+   :module: stock_internal_transfer
    :notes: English UI, light theme, 1440px width, full list view.
 
 .. note::
-   A step **template** is foreseen for pre-filling a warehouse's step chain from a reusable
-   definition, but only the template's :guilabel:`Name` is implemented so far — the
-   :guilabel:`Create Steps from Template` selector on the warehouse form does not yet populate the
-   steps.
+   The :guilabel:`Create Steps from Template` selector on the warehouse form does not fill in the
+   steps. To reuse the steps of an existing warehouse, create the new one with the
+   :ref:`New Store wizard <multi_warehouse/new-store>`.
+
+.. _multi_warehouse/between-companies:
+
+Transfers between companies
+---------------------------
+
+With :guilabel:`Transfers Between Companies` enabled in the settings, the destination can be a
+warehouse of another company. The goods then change owner with a sales order and a purchase order:
+
+#. A user of the sending company with access to the Inventory application clicks :guilabel:`Create
+   Orders` on the draft transfer. This creates the :guilabel:`Source Order`, a quotation of the sending
+   company, and the :guilabel:`Destination Order`, a request for quotation of the receiving company. Both
+   are shown on the :guilabel:`Orders` tab of the transfer. The transfer moves to :guilabel:`Waiting for
+   Source Warehouse`.
+#. Add the products and prices to the sales order and confirm it. Its deliveries are linked to the
+   transfer, which moves to :guilabel:`Source Processing`.
+#. When the delivery to the customer location is validated, the lines of the sales order are copied to the
+   purchase order, the purchase order is confirmed, and its receipt lists what was shipped, package by
+   package. A further shipment gets a receipt of its own.
+#. The receiving company validates the receipt, and the transfer moves on to :guilabel:`Done`.
+
+Each company needs a contact for the other one. It is found by its name and ZIP code; if there is no
+match, the button stops with a message that names the missing contact. The same applies to the address of
+the destination warehouse.
+
+.. screenshot:: inventory-multi-warehouse-transfer-orders
+   :menu: Inventory ‣ Transfers ‣ Internal Transfers ‣ (an intercompany transfer) ‣ Orders tab
+   :shows: An intercompany transfer in the state "Waiting for Source Warehouse" with the "Orders" tab open,
+      showing the Source Order and the Destination Order.
+   :highlight: The "Orders" tab with the two orders (red frame).
+   :data: Setting "Transfers Between Companies" enabled; two companies with valid transfer steps on one
+      warehouse each; "Create Orders" already clicked.
+   :module: stock_internal_transfer_intercompany
+   :notes: English UI, light theme, 1440px width, crop to the header and the tab.
 
 Packaging, unpacking and reverse pickings
 -------------------------------------------
 
-.. screenshot:: inventory-multi-warehouse-operation-type-options
-   :menu: Inventory ‣ Configuration ‣ Operations Types ‣ (an operation type)
-   :shows: The operation type form scrolled to the "Package In", "Package Out", "All In Packing" and "Allow
-      Reverse Picking" checkboxes, with the "Reverse Picking Type" field visible because "Allow Reverse
-      Picking" is ticked.
-   :highlight: The four checkboxes and the "Reverse Picking Type" field (red frame).
-   :data: Operation type used as an out step; Package In and Allow Reverse Picking ticked.
-   :module: eyssen_stock_multi_warehouse
-   :notes: English UI, light theme, 1440px width, crop to the option block near "Show Entire Packs".
+The operation types of the transfer steps can use the general rules of the Inventory application:
 
-Each :guilabel:`Operation Type` gains four extra options used by the transfer chain:
+- :ref:`Package In and Package Out <inventory/warehouses_storage/packaging-rules>` require that
+  everything is packed or unpacked before a picking is validated. When :guilabel:`Package In` is ticked
+  on the operation type of a step, the transfer's carrier is copied onto the picking automatically.
+- :ref:`Return Shortages <inventory/warehouses_storage/return-shortages>` sends the quantity that could
+  not be processed back with a **reverse picking** on the chosen :guilabel:`Return Operation Type`. The
+  reverse picking belongs to the transfer and is listed on its :guilabel:`Pickings` tab. The products go
+  back to the locations from which the first picking of the transfer took them. If a product came from
+  more than one location, a to-do activity on the reverse picking asks to check where each quantity goes.
 
-- :guilabel:`Package In` — the picking can only be validated once every move is covered by a
-  package; when this option is set on the step, the transfer's carrier is copied onto the picking
-  automatically.
-- :guilabel:`Package Out` — the picking must be fully unpacked (no remaining package levels)
-  before it can be validated.
-- :guilabel:`All In Packing` — reserved for future packaging rules; it has no effect yet.
-- :guilabel:`Allow Reverse Picking` and :guilabel:`Reverse Picking Type` — when a picking is
-  validated with a shortfall (delivered quantity lower than demanded), the shortfall is
-  automatically split into a **reverse picking** on the chosen operation type (or the same one if
-  none is set), returning the missing quantity to the original source location(s). If the missing
-  quantity had come from more than one source location in the original picking, an activity is
-  scheduled on the reverse picking asking a warehouse user to double-check the split.
-
-Custom and GLS delivery for internal transfers
--------------------------------------------------
+Shipping internal transfers with a carrier
+------------------------------------------
 
 .. screenshot:: inventory-multi-warehouse-picking-header
    :menu: Inventory ‣ Transfers ‣ Internal Transfers ‣ (a transfer) ‣ Pickings tab ‣ (a picking)
-   :shows: A picking that belongs to an internal transfer, with the transfer-specific header buttons ("Mark
-      as Todo", "Check Availability", "Validate", "Print") and the "View Int.Transfer" smart button in the
-      button box.
-   :highlight: The header buttons and the "View Int.Transfer" smart button (red frames).
-   :data: One leg of the transfer IT000001.
-   :module: eyssen_stock_multi_warehouse
+   :shows: A picking that belongs to an internal transfer, with the "Validate" and "Print" buttons and the
+      "View Int.Transfer" smart button in the button box.
+   :highlight: The "View Int.Transfer" smart button (red frame).
+   :data: One leg of the transfer IT000001, in the Ready state.
+   :module: stock_internal_transfer
    :notes: English UI, light theme, 1440px width, crop to the header and button box.
 
-Pickings that belong to an internal transfer use a dedicated header (:guilabel:`Mark as Todo`,
-:guilabel:`Check Availability`, :guilabel:`Validate`, :guilabel:`Print`) instead of the standard
-one, and expose a :guilabel:`View Int.Transfer` smart button; the same button is added to sales
-order and purchase order forms whenever they are linked to a transfer.
+Pickings that belong to an internal transfer are confirmed, reserved and cancelled by the transfer.
+Their :guilabel:`Mark as Todo`, :guilabel:`Check Availability`, :guilabel:`Return` and
+:guilabel:`Cancel` buttons are therefore hidden, except that a reverse picking keeps :guilabel:`Mark as
+Todo` and :guilabel:`Check Availability`. A :guilabel:`View Int.Transfer` smart button opens the
+transfer; the sales order and the purchase order of a transfer between companies have the same button.
 
-When the **Custom** or **GLS** delivery modules build the shipping label for a picking that
-belongs to an internal transfer, the pickup and delivery addresses are taken from the *transfer's*
-source and destination warehouse partners instead of the sale order's customer:
-
-- ``eyssen_stock_multi_warehouse_delivery_custom`` resolves the pickup and delivery address from
-  the source and destination warehouse's contact for the eYssen *Custom* carrier.
-- ``eyssen_stock_multi_warehouse_delivery_gls`` does the same for GLS, and additionally prefixes
-  the name with the warehouse's company (``<Company> - <Contact>``) so the GLS label clearly shows
-  which company location is shipping or receiving.
+When a delivery method with **own labels** or with **GLS** prints the shipping label for a picking that
+belongs to an internal transfer, the pickup and delivery addresses are the addresses of the *transfer's*
+source and destination warehouses instead of the address of a customer. On GLS labels the name is
+preceded by the warehouse's company (``<Company> - <Contact>``), so the label clearly shows which
+company location is shipping or receiving. Nothing has to be enabled for this.
 
 .. screenshot:: inventory-multi-warehouse-gls-package
    :menu: Inventory ‣ Transfers ‣ Internal Transfers ‣ (a transfer) ‣ Pickings tab ‣ (a GLS leg) ‣ (package)
@@ -182,15 +196,14 @@ source and destination warehouse partners instead of the sale order's customer:
       number and tracking status.
    :highlight: The GLS parcel number and tracking status (red frame).
    :data: One package with a GLS parcel number; use a throw-away parcel number, not a real one.
-   :module: eyssen_stock_multi_warehouse_delivery_gls
+   :module: stock_internal_transfer_delivery_gls
    :notes: English UI, light theme, 1440px width, crop to the package fields.
 
-For GLS, once every package on a picking reaches the *handed over* GLS tracking status, the picking
-is validated automatically — so a multi-step transfer leg completes itself as soon as GLS confirms
-all parcels have moved, without a warehouse user clicking :guilabel:`Validate`. The GLS parcel
-identifiers are carried over onto the repackaged package created for the next step, and an internal
-transfer can be looked up by its :guilabel:`Package Number` or :guilabel:`Tracking Number` in the
-transfer list.
+A leg shipped with GLS can validate itself: tick :guilabel:`Validate Picking on Delivery` on its
+operation type and choose the :guilabel:`Validate on GLS States` that count, see
+:doc:`../shipping_receiving/setup_configuration/gls`. In a transfer between companies, the GLS parcel
+numbers are carried over to the packages of the receiving company. An internal transfer can be found by
+its :guilabel:`Package Number` or :guilabel:`Tracking Number` in the transfer list.
 
 Splitting sales orders across warehouses
 ------------------------------------------
@@ -201,15 +214,15 @@ Splitting sales orders across warehouses
       two different warehouses.
    :highlight: The "Warehouse" column (red frame).
    :data: Line 1 from "YourCompany HU", line 2 from "Store".
-   :module: eyssen_sale_multiple_warehouse
+   :module: sale_line_warehouse
    :notes: English UI, light theme, 1440px width, crop to the order lines. The column requires the Multiple
       Warehouses group.
 
-``eyssen_sale_multiple_warehouse`` adds a required :guilabel:`Warehouse` field directly on
-**sales order lines**, defaulting to the salesperson's default warehouse. This lets a single
-order be delivered from several warehouses at once — for example, one order line shipped from the
-main warehouse and another from a regional one — instead of forcing the whole order onto a single
-:guilabel:`Warehouse` at header level:
+With :guilabel:`Sale Multiple Warehouse` enabled, **sales order lines** have a required
+:guilabel:`Warehouse` field of their own, defaulting to the warehouse of the order. This
+lets a single order be delivered from several warehouses at once — for example, one order line
+shipped from the main warehouse and another from a regional one — instead of forcing the whole order
+onto a single :guilabel:`Warehouse` at header level:
 
 - changing the order-level :guilabel:`Warehouse` field propagates that warehouse to every existing
   order line;
@@ -224,10 +237,10 @@ the order leaves the :guilabel:`Quotation` / :guilabel:`Quotation Sent` stage.
 Webshop stock availability
 --------------------------
 
-``eyssen_website_sale_advanced_stock`` decides what availability the webshop shows, based on the
-pre-aggregated per-warehouse figures of :ref:`Advanced Stock
-<inventory/warehouses_storage/advanced-stock>` (see :doc:`stock_control`). A :guilabel:`Stock Mode` field on the website
-selects between two modes:
+The :guilabel:`Stock Rules of the Shop` feature decides what availability the webshop shows, based
+on the pre-aggregated per-warehouse figures of :ref:`Advanced Stock
+<inventory/warehouses_storage/advanced-stock>` (see :doc:`stock_control`). A :guilabel:`Stock Mode`
+field on the website selects between two modes:
 
 - :guilabel:`Per Warehouse` — availability is the total across the warehouses listed in the
   website's :guilabel:`Warehouses` field. This replaces the standard single
@@ -238,11 +251,11 @@ selects between two modes:
 .. screenshot:: inventory-multi-warehouse-website-stock-mode
    :menu: Website ‣ Configuration ‣ Settings
    :shows: The "Shop - Products" section of the website settings with the standard "Warehouse" field, the
-      eYssen "Stock Mode" selector set to "Per Warehouse", and the "Warehouses" tags field below it holding
+      "Stock Mode" selector set to "Per Warehouse", and the "Warehouses" tags field below it holding
       two warehouses.
    :highlight: The "Stock Mode" selector and the "Warehouses" field (red frames).
    :data: Website "eYssen Shop"; warehouses "YourCompany HU" and "Store".
-   :module: eyssen_website_sale_advanced_stock
+   :module: website_sale_stock_rule
    :notes: English UI, light theme, 1440px width, crop to the Shop - Products section. The Stock Mode
       selector is only visible to users in the Multiple Warehouses group.
 
@@ -270,22 +283,19 @@ A fifth, independent rule covers business customers:
    :highlight: The "Available" block and the "Recompute Stock" button (red frames).
    :data: Available = Free to Use with no extra filter; Immediate enabled with Forecasted; B2B Stock enabled
       with the storage category "Wholesale".
-   :module: eyssen_website_sale_advanced_stock
+   :module: website_sale_stock_rule
    :notes: English UI, light theme, 1440px width, crop to the rule blocks.
 
 .. important::
-   Changing any of these settings does not recompute the stored figures. A warning banner appears
-   in the settings until the :guilabel:`Recompute Stock` button is used.
+   - A level whose filter is empty finds no stock, so set the filter of :guilabel:`Available` before
+     the shop uses this mode.
+   - Changing any of these settings does not recompute the stored figures. A warning banner appears
+     in the settings until the :guilabel:`Recompute Stock` button is used.
 
 .. note::
    The availability shown on a product page and the check performed when a quantity is added to the
    cart are both read live from stock, so a reservation made by a confirmed sales order is
    reflected immediately even between two recomputations.
-
-.. note::
-   Requires ``eyssen_stock_advanced_stock``. The earlier
-   ``eyssen_website_sale_multiple_warehouse`` module, which only pooled forecasted stock across a
-   website's warehouses, is superseded by this one and is no longer shipped.
 
 .. _inventory/warehouses_storage/shop-filter-variant-stock:
 
@@ -325,7 +335,7 @@ When a visitor subscribes to a *back in stock* notification on a product page, t
 remembers the website (shop) the visitor was on. A customer can subscribe once per product and
 website. The scheduled availability check then sends the *The product is now available* email only
 when the quantity available **on that shop** is positive, instead of judging every subscription by
-the first website's stock. The email is sent from an email template, so its wording can be adapted.
+the first website's stock.
 
 .. _multi_warehouse/new-store:
 
@@ -334,8 +344,9 @@ Creating a store from a template warehouse
 
 Opening a new shop of a chain means creating a warehouse, its address, the internal transfer steps
 that supply it and, usually, a point of sale. The :guilabel:`New Store` wizard does this in one step
-by copying a warehouse that is already set up correctly. It is available to inventory managers under
-:menuselection:`Inventory --> Configuration --> Warehouse Management --> New Store`.
+by copying a warehouse that is already set up correctly. Enable :guilabel:`New Store Wizard` in the
+:guilabel:`Transfers` section of the inventory settings; it is then available to inventory managers
+under :menuselection:`Inventory --> Configuration --> Warehouse Management --> New Store`.
 
 .. screenshot:: inventory-multi-warehouse-new-store-wizard
    :menu: Inventory ‣ Configuration ‣ Warehouse Management ‣ New Store
@@ -345,7 +356,7 @@ by copying a warehouse that is already set up correctly. It is available to inve
    :highlight: The "Template Warehouse" field and the "Create" button (red frames).
    :data: Store "Marbella Store", short name "MBS", store company and supplying company "YourCompany HU",
       template warehouse "Budapest Store", point of sale template "Budapest Store".
-   :module: eyssen_stock_multi_warehouse, eyssen_stock_multi_warehouse_pos
+   :module: stock_warehouse_setup, stock_warehouse_setup_pos
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Fill in the dialog:
@@ -397,12 +408,15 @@ store company does not exist on the supplying company.
 Configuration
 =============
 
-#. **Enable multi-warehouse mode.** This is a standard mechanism, not a separate setting:
-   creating a second warehouse for a company (:menuselection:`Inventory --> Configuration -->
-   Warehouses --> New`) automatically activates the :guilabel:`Storage Locations` setting and
-   grants the **Multiple Warehouses** access group to internal users. The per-line
-   :guilabel:`Warehouse` column on sales orders and the website's :guilabel:`Stock Mode` field are
-   only visible to users in this group.
+#. **Enable multi-warehouse mode.** Creating a second warehouse for a company
+   (:menuselection:`Inventory --> Configuration --> Warehouses --> New`) automatically activates the
+   :guilabel:`Storage Locations` setting and grants the **Multiple Warehouses** access group to
+   internal users. The per-line :guilabel:`Warehouse` column on sales orders and the website's
+   :guilabel:`Stock Mode` field are only visible to users in this group.
+#. **Switch on the internal transfers.** Go to :menuselection:`Inventory --> Configuration -->
+   Settings` and enable :guilabel:`Transfers Between Warehouses` in the :guilabel:`Transfers` section.
+   For warehouses of different companies, also enable :guilabel:`Transfers Between Companies`; it
+   installs the Sales and Purchase applications if they are not installed yet.
 #. **Flag the warehouses used for internal transfers.** On each source and destination warehouse
    (:menuselection:`Inventory --> Configuration --> Warehouses`), open the
    :guilabel:`Inter Warehouse Transfer` tab and check :guilabel:`Can be used for internal
@@ -411,27 +425,23 @@ Configuration
    under :menuselection:`Inventory --> Configuration --> Warehouse Steps`), picking an
    :guilabel:`Operation Type` per step. The banner on the warehouse form must turn green
    (:guilabel:`Step settings are valid.`) before the warehouse can be used as a transfer source or
-   destination — ``stock.internal.transfer`` restricts its :guilabel:`Source Warehouse` /
-   :guilabel:`Destination Warehouse` fields to warehouses with a valid, transit-enabled step chain.
-#. **Set packaging behavior on the relevant operation types**
-   (:menuselection:`Inventory --> Configuration --> Operation Types`): enable :guilabel:`Package
-   In` on outgoing steps that must be packed before shipping (e.g. before handing off to GLS),
-   :guilabel:`Package Out` on incoming steps that must be fully unpacked, and
-   :guilabel:`Allow Reverse Picking` (with an optional dedicated :guilabel:`Reverse Picking Type`)
-   wherever short deliveries should generate a reverse picking automatically.
-#. **Install the matching delivery module** if internal-transfer pickings should carry
-   carrier-specific pickup/delivery addresses: ``eyssen_stock_multi_warehouse_delivery_custom`` for
-   the eYssen Custom carrier, ``eyssen_stock_multi_warehouse_delivery_gls`` for GLS. Both simply
-   extend ``eyssen_stock_multi_warehouse`` and require the corresponding base delivery module
-   (``eyssen_delivery_custom`` / ``eyssen_delivery_gls``) to already be installed.
-#. **Enable per-line warehouses on quotations** by installing ``eyssen_sale_multiple_warehouse`` —
-   no extra settings screen is involved; the :guilabel:`Warehouse` order-line column appears as
-   soon as the Multiple Warehouses group (step 1) is active.
-#. **Configure webshop availability** by installing ``eyssen_website_sale_advanced_stock`` (which
-   requires ``eyssen_stock_advanced_stock``), then go to :menuselection:`Website --> Configuration
-   --> Settings`, scroll to the :guilabel:`Shop - Products` section, set :guilabel:`Stock Mode` and
-   either list the website's :guilabel:`Warehouses` or define the availability rules. Finish with
-   :guilabel:`Recompute Stock`.
+   destination: only warehouses with a valid, transit-enabled step chain are offered there.
+#. **Set packaging behavior on the relevant operation types.** Enable :guilabel:`Packaging Rules` and
+   :guilabel:`Return Shortages` in the settings, then open the operation types
+   (:menuselection:`Inventory --> Configuration --> Operations Types`): tick :guilabel:`Package In` on
+   outgoing steps that must be packed before shipping (e.g. before handing off to GLS),
+   :guilabel:`Package Out` on incoming steps that must be fully unpacked, and :guilabel:`Return
+   Shortages` (with an optional dedicated :guilabel:`Return Operation Type`) wherever short deliveries
+   should generate a reverse picking automatically.
+#. **Enable per-line warehouses on quotations.** Go to :menuselection:`Sales --> Configuration -->
+   Settings` and enable :guilabel:`Sale Multiple Warehouse` in the :guilabel:`Shipping` section. The
+   :guilabel:`Warehouse` order-line column appears as soon as the Multiple Warehouses group (step 1) is
+   active.
+#. **Configure webshop availability.** Go to :menuselection:`Website --> Configuration --> Settings`,
+   scroll to the :guilabel:`Shop - Products` section and enable :guilabel:`Stock Rules of the Shop`; this
+   also installs :ref:`Advanced Stock <inventory/warehouses_storage/advanced-stock>`. Then set
+   :guilabel:`Stock Mode` and either list the website's :guilabel:`Warehouses` or define the availability
+   rules and finish with :guilabel:`Recompute Stock`.
 
 Usage
 =====
@@ -445,22 +455,23 @@ Running an internal transfer
    computed automatically from the two warehouses' companies.
 #. For an intracompany transfer, click :guilabel:`Create Picking`, then open the picking and add
    the products and quantities to move; for an intercompany transfer, click :guilabel:`Create
-   Orders` to generate the linked sales/purchase orders instead.
-#. Click :guilabel:`Start Transfer` to confirm the first picking. The transfer moves to
+   Orders` and continue with the sales order as described in
+   :ref:`multi_warehouse/between-companies`.
+#. For an intracompany transfer, click :guilabel:`Start Transfer` to confirm the first picking. The transfer moves to
    :guilabel:`Waiting for Source Warehouse`.
 #. Process and validate each picking in turn from the :guilabel:`Pickings` tab (or from the
    picking's own :guilabel:`View Int.Transfer` smart button). Each validated picking automatically
    spawns the next step's picking until the goods reach the destination warehouse, at which point
    the transfer reaches :guilabel:`Done`.
-#. If a picking is under-delivered on an operation type with :guilabel:`Allow Reverse Picking`
-   enabled, a reverse picking is created for the shortfall automatically; if it needs manual
-   attention (multiple source locations), a to-do activity is scheduled on that reverse picking.
+#. If a picking is under-delivered on an operation type with :guilabel:`Return Shortages` ticked, a
+   reverse picking is created for the shortfall automatically; if it needs manual attention
+   (multiple source locations), a to-do activity is scheduled on that reverse picking.
 
 Selling from multiple warehouses on one order
 -------------------------------------------------
 
-#. On a sales order, add order lines as usual. Each line defaults to the salesperson's default
-   warehouse.
+#. On a sales order, add order lines as usual. Each line defaults to the :guilabel:`Warehouse` of the
+   order.
 #. Show or edit the :guilabel:`Warehouse` column on the order line list (or set it on each line's
    form) to route individual lines to a different warehouse, as long as the order is still a
    quotation.
@@ -470,22 +481,8 @@ Selling across several warehouses on the webshop
 ----------------------------------------------------
 
 #. Set the website's :guilabel:`Stock Mode` and its :guilabel:`Warehouses` (or availability rules)
-   as described in :ref:`multi_warehouse/configuration`, then click :guilabel:`Recompute Stock`.
+   as described in :ref:`multi_warehouse/configuration`. With availability rules, then click
+   :guilabel:`Recompute Stock`.
 #. On the shop, the availability shown for a storable product reflects the configured warehouses or
    rules instead of a single warehouse.
 #. When a customer adds a quantity to the cart, it is validated against the same figure.
-
-Scope and modules
-==================
-
-- ``eyssen_stock_multi_warehouse`` — the ``stock.internal.transfer`` model, warehouse step
-  configuration, the :guilabel:`Internal Transfers` and :guilabel:`Warehouse Steps` menus, and the
-  packaging/reverse-picking operation-type options.
-- ``eyssen_stock_multi_warehouse_delivery_custom`` — routes internal-transfer pickup/delivery
-  addresses through the transfer's warehouses for the eYssen Custom carrier.
-- ``eyssen_stock_multi_warehouse_delivery_gls`` — the same address routing for GLS, plus
-  GLS-parcel-aware auto-validation and package re-creation along the transfer chain.
-- ``eyssen_sale_multiple_warehouse`` — adds the per-order-line :guilabel:`Warehouse` field on sales
-  orders.
-- ``eyssen_website_sale_advanced_stock`` — webshop availability per warehouse or from explicit
-  stock rules, with four availability levels and a separate B2B rule.

@@ -3,8 +3,8 @@ Delivery confirmation: signature, SMS
 =====================================
 
 Beyond the printed documents, eYssen can collect a **signature** from the person receiving the goods
-and send the customer an **SMS** the moment a delivery is validated. Both are optional features of
-the *Inventory* app and are configured independently of the delivery method.
+and send the customer an **SMS** or an email the moment a delivery is validated. These are optional
+features of the *Inventory* app and are configured independently of the delivery method.
 
 .. _inventory/shipping_receiving/signature:
 
@@ -69,6 +69,17 @@ service, so the database needs SMS credits.
    :highlight: The "SMS Confirmation" setting and its "SMS Template" field (red frame).
    :module: stock_sms
    :notes: English UI, light theme, 1440px width.
+
+.. _inventory/shipping_receiving/email-confirmation:
+
+Email confirmation
+==================
+
+To send the customer an email when a delivery order is validated, go to :menuselection:`Inventory app
+--> Configuration --> Settings`, tick :guilabel:`Email Confirmation` in the :guilabel:`Shipping`
+section, and click :guilabel:`Save`. The setting is stored per company. The email uses the
+:guilabel:`Shipping: Send by Email` template, which includes the tracking reference of the parcel if
+there is one.
 
 .. seealso::
    - :doc:`setup_configuration/print_on_validation`

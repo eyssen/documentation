@@ -23,8 +23,8 @@ To configure one-step receipts and deliveries for a warehouse, navigate to :menu
 app --> Configuration --> Warehouses`, and select a warehouse to edit.
 
 Under the :guilabel:`Warehouse Configuration` tab, set :guilabel:`Incoming Shipments` to
-:guilabel:`Receive goods directly (1 step)`, and set :guilabel:`Outgoing Shipments` to
-:guilabel:`Deliver goods directly (1 step)`.
+:guilabel:`Receive and Store (1 step)`, and set :guilabel:`Outgoing Shipments` to
+:guilabel:`Deliver (1 step)`.
 
 .. screenshot:: daily-operations-receipts-delivery-one-step-warehouse-settings
    :menu: Inventory ‣ Configuration ‣ Warehouses

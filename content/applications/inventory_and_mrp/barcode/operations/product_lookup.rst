@@ -2,9 +2,12 @@
 Look up product information
 ==================================
 
-The ``eyssen_barcode_app`` module adds a :guilabel:`Product Information` screen that answers a
+The *Barcode* app has a :guilabel:`Product Information` screen that answers a
 simple question from the warehouse floor: *where is this product, and how much of it is
 available?*
+
+To display the app, enable :guilabel:`Barcode App` in the :guilabel:`Operations` section of
+:menuselection:`Inventory --> Configuration --> Settings`.
 
 Open the screen
 ================
@@ -18,12 +21,8 @@ Go to the main apps menu and open the :menuselection:`Barcode` app, then click t
       "Warehouse Operations", and "Commercial Operations".
    :highlight: The "Product Information" tile (red frame).
    :data: n/a
-   :module: eyssen_barcode_app
+   :module: warehouse_barcode_app
    :notes: English UI, light theme, 1440px width.
-
-.. note::
-   This screen is labelled :guilabel:`Termék információk` ("Product Information") in the app itself
-   — the title is hardcoded in Hungarian and is not affected by the user's language setting.
 
 Search for a product
 =====================
@@ -40,27 +39,21 @@ matches included), and lists every matching product below the search field.
    :highlight: The search field and the stock table (red frame).
    :data: A demo product with two internal locations holding stock and one location with a
       package.
-   :module: eyssen_barcode_app
+   :module: warehouse_barcode_app
    :notes: English UI, light theme, 1440px width.
 
 For each matching product, the screen shows:
 
-- The product name, and a :guilabel:`Címkék nyomtatása` ("Print Labels") link that opens the
-  standard label-printing wizard for the product (see :doc:`../../inventory/product_management/labels`).
-- :guilabel:`Vonalkód` ("Barcode") and :guilabel:`Azonosító` ("Internal Reference"), or a
-  placeholder text when either is not set on the product.
-- A table with one row per internal location currently holding stock of the product, with columns
-  :guilabel:`Lokáció` ("Location"), :guilabel:`Csomag` ("Package", if the stock is inside a
-  package), :guilabel:`Raktározott` ("On Hand"), :guilabel:`Lefoglalt` ("Reserved"), and
-  :guilabel:`Elérhető` ("Available"), plus a totals row. If the product has no stock on hand
-  anywhere, the table is replaced with :guilabel:`Nincs raktáron` ("Not in stock"). If the search
-  term matches no product at all, :guilabel:`Nincs ilyen termék` ("No such product") is shown
-  instead.
+- The product name, and a :guilabel:`Print Labels` link that opens the standard label-printing
+  wizard for the product (see :doc:`../../inventory/product_management/labels`).
+- :guilabel:`Barcode` and :guilabel:`Identifier` (the internal reference), or a placeholder text
+  when either is not set on the product.
+- A table with one row per internal location currently holding stock of the product, with the
+  columns :guilabel:`Location`, :guilabel:`Package` (if the stock is inside a package),
+  :guilabel:`Stored`, :guilabel:`Reserved` and :guilabel:`Available`, plus a totals row. If the
+  product has no stock on hand anywhere, :guilabel:`Not in stock` is displayed instead of the table.
 
-.. important::
-   The row labels above (:guilabel:`Vonalkód`, :guilabel:`Azonosító`, :guilabel:`Lokáció`,
-   :guilabel:`Csomag`, :guilabel:`Raktározott`, :guilabel:`Lefoglalt`, :guilabel:`Elérhető`) are
-   hardcoded in Hungarian in the module and are shown this way regardless of the user's language.
+If the search term matches no product at all, :guilabel:`No such product` is displayed.
 
 .. note::
    Only *internal* locations are searched; stock in customer, vendor, or virtual locations is not

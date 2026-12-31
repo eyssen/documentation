@@ -2,20 +2,19 @@
 Stock control and availability
 ===============================
 
-eYssen ships a set of small, focused *Stock* modules that tighten up how transfers and on-hand
-quantities are guarded and reported: a hold flag and a reservation reset on the transfer itself, a
-hard stop on negative stock, a per-warehouse breakdown of on-hand, free and forecasted quantities
-that is precomputed for fast list, kanban and sale-order views, and a set of physical size and load
-attributes on storage locations. Each one is optional and is switched on independently from the
-eYssen settings screen.
+A set of optional features tightens up how transfers and on-hand quantities are guarded and reported:
+putting a transfer on hold, resetting its reservation, packaging rules, returns of shortages, a hard
+stop on negative stock, a per-warehouse breakdown of on-hand, free and forecasted quantities, and a
+faster mode for warehouses with thousands of locations. Each one has its own switch in
+:menuselection:`Inventory app --> Configuration --> Settings`.
 
 .. _inventory/warehouses_storage/eyssen-stock:
 
 Holding a transfer and clearing quantities
 ==========================================
 
-``eyssen_stock`` is the shared eYssen :guilabel:`Inventory` layer the other modules on this page
-build on. On its own it adds three controls that change how a transfer behaves.
+Go to :menuselection:`Inventory app --> Configuration --> Settings` and enable :guilabel:`Hold
+Transfers` in the :guilabel:`Transfers` section. It adds the two controls below to the transfers.
 
 Hold
 ----
@@ -25,6 +24,8 @@ transfer **releases its reservation**, so the stock becomes available for other 
 releasing the hold reserves it back. A red :guilabel:`On Hold` ribbon marks a held transfer, and a
 read-only :guilabel:`Hold Reason` explains why — filled in automatically by whatever put the
 transfer on hold. Both fields are tracked in the chatter.
+
+A held transfer is not reserved by :guilabel:`Check Availability` or by the scheduler either.
 
 The toggle is also available as a column on the :guilabel:`Transfers` list, and the search bar
 gains :guilabel:`On Hold` and :guilabel:`Off Hold` filters. A transfer that is
@@ -36,7 +37,7 @@ gains :guilabel:`On Hold` and :guilabel:`Off Hold` filters. A transfer that is
       "On Hold" ribbon in the top-right corner.
    :highlight: The "Hold" toggle and the "On Hold" ribbon (red frames).
    :data: Delivery WH/OUT/00003 held with the reason "Waiting for payment".
-   :module: eyssen_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the header and the ribbon.
 
 Set quantities to zero
@@ -55,54 +56,111 @@ transfer is ready.
       quantities are still filled in.
    :highlight: The "Set Quantities to Zero" button (red frame).
    :data: Delivery WH/OUT/00004 with three reserved lines.
-   :module: eyssen_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the button and the lines.
 
 Reserving from packages
 -----------------------
 
-A :guilabel:`Prevent Reservation from Packages` option on the operation type
-(:menuselection:`Inventory app --> Configuration --> Operations Types`), **enabled by default**,
-keeps automatic reservation away from stock that is already inside a package: only unpackaged stock
-is reserved. Moves for which a package was chosen explicitly are unaffected. Turn the option off on
-operation types that are expected to break open packages.
+Automatic reservation can be kept away from stock that is already inside a package:
+
+#. Go to :menuselection:`Inventory app --> Configuration --> Settings`, make sure that
+   :guilabel:`Packages` is enabled in the :guilabel:`Operations` section, and enable :guilabel:`Keep
+   Packages Unreserved` in the :guilabel:`Stock Rules` section.
+#. Open an operation type under :menuselection:`Inventory app --> Configuration --> Operations Types`
+   and tick :guilabel:`Prevent Reservation from Packages`. Operation types that are created after the
+   setting was enabled start with the option ticked.
+
+Only unpackaged stock is then reserved for the transfers of this type. Moves for which a package was
+chosen explicitly are unaffected. Leave the option off on operation types that are expected to break
+open packages.
 
 .. screenshot:: inventory-stock-control-prevent-package-reservation
    :menu: Inventory ‣ Configuration ‣ Operations Types ‣ (an operation type)
    :shows: An operation type form showing the "Prevent Reservation from Packages" checkbox next to "Show
       Entire Packs".
    :highlight: The "Prevent Reservation from Packages" checkbox (red frame).
-   :data: Operation type "YourCompany: Delivery Orders", option enabled.
-   :module: eyssen_stock
+   :data: Settings "Packages" and "Keep Packages Unreserved" enabled; operation type "YourCompany: Delivery
+      Orders", option ticked.
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the packages options.
 
-.. note::
-   The module also raises the length limit of a warehouse's :guilabel:`Short Name` to 32
-   characters, and shows the forecasted quantity together with the unit of measure on the on-hand
-   badge of the product kanban and list views.
+.. _inventory/warehouses_storage/packaging-rules:
+
+Packaging rules
+---------------
+
+An operation type can require that everything is packed, or that everything is unpacked, before one of
+its transfers is validated. Enable :guilabel:`Packaging Rules` in the :guilabel:`Transfers` section of
+the inventory settings (the row is visible when :guilabel:`Packages` is enabled), then tick one of the
+two options on the operation type:
+
+- :guilabel:`Package In`: every product of the transfer has to be in a package. Otherwise validation
+  stops with *You must create a package for all products*.
+- :guilabel:`Package Out`: every package has to be unpacked. Otherwise validation stops with *You must
+  unpack all packages*.
+
+The two options exclude each other: ticking one clears the other. :guilabel:`Package In` is not checked
+on operation types that also have :guilabel:`Return Shortages` ticked.
+
+.. _inventory/warehouses_storage/return-shortages:
+
+Returning shortages
+-------------------
+
+When an operation could not process everything, the missing quantity can go back to where it was picked
+instead of staying on a backorder. Enable :guilabel:`Return Shortages` in the :guilabel:`Transfers`
+section of the inventory settings, then open the operation type:
+
+- tick :guilabel:`Return Shortages`; and
+- optionally choose a :guilabel:`Return Operation Type`. When it is empty, the return uses the same
+  operation type.
+
+When a transfer of this type is validated with less than its demand, the demand is set to the processed
+quantity and a new transfer is created for the missing quantity, back to the location the products were
+taken from. If a product had been taken from more than one location, a to-do activity named *Check the
+return locations* on the new transfer lists the locations and quantities, so that a user can decide
+where each quantity goes.
+
+.. screenshot:: inventory-stock-control-operation-type-rules
+   :menu: Inventory ‣ Configuration ‣ Operations Types ‣ (an operation type)
+   :shows: The operation type form with "Return Shortages" ticked, the "Return Operation Type" field below it,
+      and the "Package In" and "Package Out" checkboxes next to "Show Entire Packs".
+   :highlight: "Return Shortages", "Return Operation Type", "Package In" and "Package Out" (red frames).
+   :data: Settings "Packages", "Packaging Rules" and "Return Shortages" enabled; operation type "YourCompany:
+      Pick", Package In and Return Shortages ticked.
+   :module: stock
+   :notes: English UI, light theme, 1440px width, crop to the option block.
+
+Forecast on product cards
+=========================
+
+Enable :guilabel:`Forecast on Product Cards` in the :guilabel:`Stock Rules` section of the inventory
+settings to show the :guilabel:`Forecasted` quantity below the quantity on hand on the cards of the
+product kanban view.
 
 Preventing negative stock
 ==========================
 
 By default eYssen allows a stock quant to go negative — useful for some workflows, but often a sign
-of a data-entry mistake or a missed reservation. The ``eyssen_stock_disallow_negative_stock``
-module adds a hard validation guard: any stock move or adjustment that would leave a quant with a
-negative quantity in an **internal** or **transit** location is rejected outright, unless an
-explicit override has been switched on for that product, its product category, or the location
-itself.
+of a data-entry mistake or a missed reservation. To refuse such operations, go to
+:menuselection:`Inventory app --> Configuration --> Settings` and enable :guilabel:`No Negative Stock`
+in the :guilabel:`Stock Rules` section. Any stock move or adjustment that would leave a quant with a
+negative quantity in an **internal** or **transit** location is then rejected, unless an explicit
+override has been switched on for that product, its product category, or the location itself.
 
 .. screenshot:: inventory-stock-control-negative-stock-setting
-   :menu: Settings ‣ eYssen ERP ‣ Stock
-   :shows: The "Stock" block of the eYssen ERP settings page, with the "Disallow Negative Stock" setting row
-      and its help text ("If you turn it on, the system will not allow the stock to go negative by default.
-      Negative stock can be allowed on by stock location or by product.").
-   :highlight: The "Disallow Negative Stock" setting row (red frame).
+   :menu: Inventory ‣ Configuration ‣ Settings
+   :shows: The "Stock Rules" section of the Inventory settings with the "No Negative Stock" row enabled and its
+      help text ("Refuse operations that would leave less than zero, except where a location, product or
+      category allows it").
+   :highlight: The "No Negative Stock" setting row (red frame).
    :data: Demo company "YourCompany HU"; the setting enabled.
-   :module: eyssen_base, eyssen_stock_disallow_negative_stock
-   :notes: English UI, light theme, 1440px width, crop to the setting row.
+   :module: stock
+   :notes: English UI, light theme, 1440px width, crop to the Stock Rules section.
 
-The guard only applies to **storable** products of type :guilabel:`Goods` (``type = 'consu'`` with
-``is_storable`` set) — services and consumable-but-non-storable products are never checked.
+The guard only applies to **storable** products of type :guilabel:`Goods` with :guilabel:`Track
+Inventory` enabled — services and consumable-but-non-storable products are never checked.
 
 Overrides
 ---------
@@ -120,22 +178,21 @@ being enabled is enough to allow negative stock for that combination:
       logistics fields.
    :highlight: The "Allow Negative Stock" checkbox (red frame).
    :data: A storable product of type Goods; the checkbox left unticked.
-   :module: eyssen_stock_disallow_negative_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the field group. The checkbox is only shown for
       storable goods.
 
 If none of the three overrides is enabled and an operation would push the quantity below zero,
-eYssen blocks the operation with a validation error naming the product, its internal reference and
-the location.
+eYssen blocks the operation with a validation error naming the product, the location and the quantity
+that the operation would leave there.
 
 .. screenshot:: inventory-stock-control-negative-stock-error
    :menu: Inventory ‣ Delivery Orders ‣ (a delivery) ‣ Validate
-   :shows: The validation error raised when an operation would push a quant negative: "You cannot validate
-      this stock operation because the stock of the <product> (<reference>) at <location> would go
-      negative!"
+   :shows: The validation error raised when an operation would push a quant negative: "There is not enough of
+      <product> at <location>. This operation would leave <quantity> <unit> there."
    :highlight: The error text (red frame).
    :data: A product with no override enabled, delivering more than the quantity on hand at WH/Stock.
-   :module: eyssen_stock_disallow_negative_stock
+   :module: stock
    :notes: English UI, light theme, 1440px width, crop to the error dialog.
 
 .. note::
@@ -147,19 +204,22 @@ the location.
 Per-warehouse stock data (Advanced Stock)
 ==========================================
 
-The ``eyssen_stock_advanced_stock`` module precomputes, per product variant, the **on-hand**,
-**free** and **forecasted** quantity in every warehouse that has been opted in, and stores the
-result in a dedicated ``product.stock.data`` model (one row per product/warehouse/quantity kind)
-instead of recalculating it on every page load. This keeps product list, kanban and sale-order
+Advanced Stock precomputes, per product variant, the **on-hand**, **free** and **forecasted**
+quantity in every warehouse that has been opted in, and stores the result instead of recalculating it
+on every page load. This keeps product list, kanban and sale-order
 views fast even on large catalogs, while still reflecting stock changes automatically.
 
+To switch it on, go to :menuselection:`Inventory app --> Configuration --> Settings` and enable
+:guilabel:`Advanced Stock` in the :guilabel:`Warehouse` section. It also installs the Sales and Purchase
+applications if they are not installed yet.
+
 .. screenshot:: inventory-stock-control-advanced-stock-settings
-   :menu: Settings ‣ eYssen ERP ‣ Stock
-   :shows: The "Advanced Stock" setting row, with the "Use Background Jobs (queue_job)" checkbox and the
+   :menu: Inventory ‣ Configuration ‣ Settings
+   :shows: The "Advanced Stock" row of the "Warehouse" section, with the "Use Background Jobs (queue_job)" checkbox and the
       "Recompute All" button that appear underneath it once it is enabled.
    :highlight: The "Use Background Jobs (queue_job)" checkbox and the "Recompute All" button (red frames).
    :data: Advanced Stock enabled; queue_job installed.
-   :module: eyssen_stock_advanced_stock
+   :module: stock_warehouse_quantity
    :notes: English UI, light theme, 1440px width, crop to the setting rows.
 
 Per-warehouse opt-in
@@ -181,15 +241,13 @@ Stock data is only computed for warehouses that are explicitly enabled. On each 
       a switch was toggled.
    :highlight: The two checkboxes and the "Update All" button (red frames).
    :data: Warehouse "YourCompany HU" with calculation just enabled, so the banner is visible.
-   :module: eyssen_stock_advanced_stock
+   :module: stock_warehouse_quantity
    :notes: English UI, light theme, 1440px width, crop to the Stock group and the banner.
 
-Toggling either switch creates or removes, per warehouse, three read-only technical fields on both
-``product.template`` and ``product.product`` — ``x_eyssen_wh_pt_<warehouse_id>_onhand`` /
-``_free`` / ``_forecasted`` (and the ``_pp_`` equivalents on the variant) — and regenerates the
-supporting list/search view extensions that expose them as optional columns and as
+Enabling :guilabel:`Visible WH Stock on Product` offers three read-only optional columns per warehouse
+(on hand, free and forecasted) in the lists of products and variants, together with
 :guilabel:`<quantity kind> in <Warehouse>` search filters. Because changing the configuration does
-not retroactively fill these fields, a red warning banner appears on the warehouse form until the
+not retroactively fill the figures, a red warning banner appears on the warehouse form until the
 :guilabel:`Update All` button is used to recompute everything.
 
 Viewing the data
@@ -206,7 +264,7 @@ is shown in the product kanban and list views (as an optional column).
       the On Hand, Free and Forecasted quantity, and the small refresh icon next to it.
    :highlight: The "Stock Data" widget and its refresh icon (red frames).
    :data: Two warehouses opted in, both holding stock of the product.
-   :module: eyssen_stock_advanced_stock
+   :module: stock_warehouse_quantity
    :notes: English UI, light theme, 1440px width, crop to the widget.
 
 .. screenshot:: inventory-stock-control-product-list-columns
@@ -216,7 +274,7 @@ is shown in the product kanban and list views (as an optional column).
       columns.
    :highlight: The open optional-column drop-down (red frame).
    :data: Two warehouses with "Visible WH Stock on Product" enabled; five or six products.
-   :module: eyssen_stock_advanced_stock
+   :module: stock_warehouse_quantity
    :notes: English UI, light theme, 1440px width, full list view with the drop-down open.
 
 On a sale order, opening a confirmed line's :guilabel:`Qty at Date` popover shows an extra
@@ -229,7 +287,7 @@ the line-level stock widget.
       Warehouses" table listing the on-hand, free and forecasted quantity per warehouse.
    :highlight: The "All Warehouses" table (red frame).
    :data: A confirmed sales order line for a product stocked in two warehouses.
-   :module: eyssen_stock_advanced_stock
+   :module: stock_warehouse_quantity
    :notes: English UI, light theme, 1440px width, crop to the popover.
 
 Automatic recomputation
@@ -243,17 +301,15 @@ The precomputed figures are kept in sync automatically whenever stock changes:
   zero-stock warehouse); and
 - a purchase order is confirmed or cancelled.
 
-All of these funnel into a single per-transaction "dirty set" of affected product templates, so
-several triggers on the same product within one transaction collapse into one recompute. By
-default the recompute runs right after the transaction commits, in its own database cursor, so a
-recompute failure never turns an otherwise successful operation into an error — it is logged and
-self-heals on the next stock change.
+Several changes of the same product within one operation lead to a single recompute. By default the
+recompute runs right after the operation has been saved, so a failure never turns an otherwise
+successful operation into an error: it is logged, and the figures are corrected on the next stock
+change.
 
 .. tip::
-   Enabling :guilabel:`Use Background Jobs (queue_job)` in the settings moves that same
-   per-template recompute into asynchronous ``queue_job`` jobs instead, which helps avoid UI
-   timeouts on large stock pickings. It requires the ``queue_job`` module to be installed first —
-   the setting refuses to save otherwise.
+   Enabling :guilabel:`Use Background Jobs (queue_job)` in the settings moves the recompute into
+   background jobs instead, which helps avoid timeouts on large transfers. The job queue module that
+   the label names has to be installed first; the setting refuses to save otherwise.
 
 Full recompute
 ----------------
@@ -263,65 +319,18 @@ once with the :guilabel:`Recompute All` button in the settings, or with a wareho
 :guilabel:`Update All` button (which delegates to the same full recompute). Use this after bulk
 data changes, or whenever the warning banner asks for it.
 
-Storage location size and load
-=================================
+Warehouses with thousands of locations
+======================================
 
-``eyssen_stock_load`` adds physical size and load attributes to stock locations, for tracking the
-usable dimensions and load capacity of a shelf, bin, or storage location. A :guilabel:`Size & Load`
-group is added to the stock location form (and the corresponding columns to the locations list
-view) with:
+In a database with many storage locations, computing stock levels and reserving large batches of moves
+can become slow. Enable :guilabel:`Large Warehouse` in the :guilabel:`Stock Rules` section of the
+inventory settings to compute the stock levels in a way that suits thousands of locations and to reserve
+moves in batches. The results are the same; only the speed changes.
 
-- length, width and height/thickness fields, each expressed in a configurable length unit of
-  measure (defaulting to the system's reference length unit);
-- a :guilabel:`Volume` field with its own volume unit of measure; and
-- a :guilabel:`Weight` field with its own weight unit of measure.
+Short names of warehouses
+=========================
 
-.. screenshot:: inventory-stock-control-location-size-load
-   :menu: Inventory ‣ Configuration ‣ Locations ‣ (an internal location)
-   :shows: The "Size & Load" group of a stock location form with the length, width, height/thickness fields
-      and their dimensional unit of measure, the Volume field with its volume unit, and the Weight field
-      with its weight unit.
-   :highlight: The "Size & Load" group (red frame).
-   :data: Location "WH/Stock/Shelf 1" with dimensions filled in and a weight capacity set.
-   :module: eyssen_stock_load
-   :notes: English UI, light theme, 1440px width, crop to the group. The length/width/height labels are
-      currently Hungarian in the source code.
-
-.. note::
-   The unit-of-measure fields of this group filter on the unit-of-measure :guilabel:`Type`
-   introduced by the :doc:`Advanced UoM module
-   <../product_management/configure/uom>` (``eyssen_uom``), so that module must be installed as
-   well for the default units to be found.
-
-.. note::
-   The length/width/height fields ship with hard-coded Hungarian labels in the source code
-   (*Hosszúság (x)*, *Szélesség (y)*, *Magasság / Vastagság (z)* — Length, Width, and
-   Height/Thickness respectively) rather than translatable strings, so they display in Hungarian
-   regardless of the interface language until a translation is added.
-
-.. important::
-   The :guilabel:`Volume` field is not yet computed from the length/width/height dimensions — the
-   underlying compute method is a stub that always stores ``0``. Treat it as a placeholder until
-   this is implemented.
-
-Configuration
-===============
-
-Each module is switched on independently under :menuselection:`Settings app --> eYssen ERP -->
-Stock`:
-
-- :guilabel:`Disallow Negative Stock` — installs ``eyssen_stock_disallow_negative_stock``;
-- :guilabel:`Advanced Stock` — installs ``eyssen_stock_advanced_stock``; and
-- :guilabel:`Size & Load Management` — installs ``eyssen_stock_load``.
-
-.. important::
-   The same settings page still shows a :guilabel:`Calculate Warehouse Stock` switch. It belongs to
-   an earlier implementation of per-warehouse stock data that has been superseded by
-   :guilabel:`Advanced Stock` and is no longer shipped, so **do not enable it**.
-
-Once :guilabel:`Advanced Stock` is enabled, also enable :guilabel:`Use Background Jobs
-(queue_job)` (immediately below it in the settings) if the ``queue_job`` module is available and
-stock recomputation should not run inline with stock operations.
+The :guilabel:`Short Name` of a warehouse can be up to 32 characters long.
 
 Usage
 =======
@@ -340,17 +349,3 @@ Usage
    the product form, the optional per-warehouse list columns, or the extended :guilabel:`Qty at
    Date` popover on a sale order line to see on-hand, free and forecasted quantities per warehouse
    without leaving the record.
-#. **Record location size and load** on the locations that need it, so downstream reporting or
-   putaway logic has length, width, height, and weight data to work with.
-
-Scope and modules
-====================
-
-- ``eyssen_stock_disallow_negative_stock`` — blocks stock operations that would push a quant
-  negative in internal/transit locations, with per-product, per-category and per-location
-  overrides.
-- ``eyssen_stock_advanced_stock`` — current per-warehouse on-hand/free/forecasted computation,
-  stored in the searchable ``product.stock.data`` model, with dynamic per-warehouse fields, product
-  and sale-order-line widgets, and automatic/background recomputation.
-- ``eyssen_stock_load`` — adds length/width/height, volume and weight attributes to stock
-  locations.

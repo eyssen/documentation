@@ -2,105 +2,153 @@
 Delivery slip customizations
 ============================
 
-eYssen extends the standard **Delivery Slip** report and the underlying transfer (``stock.picking``)
-with a set of features requested by warehouse and accounting teams: extra fields printed on the slip
-(transport vehicle, partner document number, EKÁER), a dedicated tab surfacing the sales order behind a
-dropshipped receipt, pricing information on the transfer itself, and the option to hide the standard
-"remaining quantities not yet delivered" backorder table. Each feature is delivered by its own,
-independently installable module, so a company only enables the pieces it needs.
+eYssen can extend the standard **Delivery Slip** report and the underlying transfer: extra fields printed
+on the slip (transport vehicle, partner document number, transport registration number), signature lines
+for the handover, a dedicated tab with the sales order behind a receipt, prices on the transfer itself,
+and the option to hide the "remaining quantities not yet delivered" table. Each feature has its own
+setting, so a company only enables the pieces it needs.
+
+.. _inventory/shipping_receiving/delivery-slip-settings:
+
+Settings
+========
+
+All the settings are in :menuselection:`Inventory app --> Configuration --> Settings`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
+
+   * - Setting
+     - Section
+     - Effect
+   * - :guilabel:`Delivery Slip Details`
+     - :guilabel:`Delivery Slip`
+     - :ref:`Extra fields <inventory/shipping_receiving/slip-details>` on the transfers and on the slip,
+       and notes per product category.
+   * - :guilabel:`Handover Signatures`
+     - :guilabel:`Delivery Slip`
+     - :ref:`Acknowledgment of receipt <inventory/shipping_receiving/slip-handover>` with two signature
+       lines. Set per company.
+   * - :guilabel:`Hide Remaining Quantities`
+     - :guilabel:`Delivery Slip`
+     - The slip does not list what is :ref:`not delivered yet
+       <inventory/shipping_receiving/slip-remaining>`. Set per company.
+   * - :guilabel:`Sales Orders on Receipts`
+     - :guilabel:`Transfers`
+     - Shows on a receipt for :ref:`which sales orders <inventory/shipping_receiving/slip-sales-orders>`
+       the products were bought. Displayed when both the *Sales* and *Purchase* apps are installed.
+   * - :guilabel:`Priced Delivery Note`
+     - :guilabel:`Operations`
+     - :ref:`Prices on the transfers <inventory/shipping_receiving/slip-prices>`. It also installs the
+       *Sales* app. When it is enabled, the existing transfers created from a sales order receive their
+       currency and unit prices.
+
+.. screenshot:: delivery-slips-settings
+   :menu: Inventory ‣ Configuration ‣ Settings
+   :shows: The "Delivery Slip" section of the Inventory settings with Delivery Slip Details, Handover Signatures and Hide Remaining Quantities enabled.
+   :highlight: The three setting rows (red frame).
+   :module: stock
+   :notes: English UI, light theme, 1440px width, crop to the section.
 
 Key features
 ============
 
+.. _inventory/shipping_receiving/slip-details:
+
 Extra fields on the slip
--------------------------
+------------------------
 
 .. screenshot:: delivery-slips-picking-form-fields
-   :shows: Delivery order form showing the follow-up address, partner document number, vehicle and EKÁER fields
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :shows: Delivery order form showing the Address for sending an Invoice, Delivery Date, Transport Vehicle and Transport Registration Number fields
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
-The base extension adds several fields to every stock transfer (:guilabel:`stock.picking`) and prints
-them on the :guilabel:`Delivery Slip` report:
+With :guilabel:`Delivery Slip Details` enabled, every transfer has the following fields:
 
-- :guilabel:`Address for sending an Invoice` — a :guilabel:`res.partner` field shown on outgoing
-  transfers. It is auto-filled with the customer's child contact of type :guilabel:`Invoice/Follow-up
-  address` (searched by ``parent_id`` and ``type = 'followup'``) but can be overridden manually;
+- :guilabel:`Address for sending an Invoice` — shown on outgoing transfers. It is auto-filled with the
+  customer's contact of the follow-up address type, but can be changed manually;
 - :guilabel:`Partner Delivery Note Number` — a free-text field for the delivery note number the
   customer or vendor uses on their own paperwork. It is shown on incoming transfers, is editable only
   while the transfer is not yet fully processed, and is **unique per partner** (enforced by a database
   constraint);
-- :guilabel:`Transport Vehicle` and :guilabel:`EKÁER` — free-text fields for the transport vehicle
-  identifier and the Hungarian EKÁER (Electronic Public Road Trade Control System) number; and
+- :guilabel:`Transport Vehicle` and :guilabel:`Transport Registration Number` — free-text fields for the
+  vehicle identifier and the number of the transport in a road transport control system, for example
+  the Hungarian EKÁER number; and
 - :guilabel:`Delivery Date` — an optional date to record when goods physically arrived, for cases where
   that differs from the date the transfer was validated in eYssen.
 
-Both :guilabel:`Transport Vehicle` and :guilabel:`EKÁER` are also added as optional columns to the
-transfers list view and as search filters, and the main search box additionally matches the
-:guilabel:`Partner Delivery Note Number`.
+Both :guilabel:`Transport Vehicle` and :guilabel:`Transport Registration Number` are also added as
+optional columns to the transfers list view and as search filters, and the main search box
+additionally matches the :guilabel:`Partner Delivery Note Number`.
 
-On the printed :guilabel:`Delivery Slip`, these fields appear in the document header alongside the
-existing :guilabel:`Source Document`, and the follow-up address (when set) is printed as its own
-"Address for sending an Invoice" block. The report title is also changed to :guilabel:`Delivery Note`,
-with the transfer reference shown as a subtitle.
+On the printed :guilabel:`Delivery Slip`, the partner delivery note number, the vehicle and the transport
+registration number appear in the document header. The title of the report is :guilabel:`Delivery Note`,
+with the transfer reference as a subtitle, and the electronic signature of the transfer is not printed.
 
 Per-category note on the delivery note
-----------------------------------------
+--------------------------------------
 
 .. screenshot:: delivery-slips-product-category-note
    :shows: Product category form with the Note on the Delivery Note field filled in
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
-A rich-text :guilabel:`Note on the Delivery Note` field is added to :guilabel:`Product Categories`
-(:menuselection:`Inventory --> Configuration --> Product Categories`, in the :guilabel:`Logistics`
-section). When a transfer contains products from one or more categories that have this note filled in,
-every distinct note is concatenated and printed as its own block near the bottom of the
-:guilabel:`Delivery Slip`, just above the signature area — for example to print handling instructions
-or legal wording that only applies to certain product families.
+:guilabel:`Delivery Slip Details` also adds a rich-text :guilabel:`Note on the Delivery Note` field
+to the product categories (:menuselection:`Inventory --> Configuration --> Product Categories`, in
+the :guilabel:`Logistics` section). When a transfer contains products from one or more categories
+that have this note filled in, every distinct note is concatenated and printed as its own block near
+the bottom of the :guilabel:`Delivery Slip`, just above the signature area — for example to print
+handling instructions or legal wording that only applies to certain product families.
 
-.. note::
-   For Hungarian companies (``country_code == 'HU'``), the printed slip additionally shows a fixed
-   acknowledgment-of-receipt statement with :guilabel:`Consignor` / :guilabel:`Consignee` signature
-   lines, followed by the free-text :guilabel:`Note` field of the transfer itself if it is filled in.
-   The standard electronic-signature block is removed and replaced by this printed acknowledgment.
+.. _inventory/shipping_receiving/slip-handover:
+
+Handover signatures
+-------------------
+
+With :guilabel:`Handover Signatures` enabled for the company, the slip ends with an acknowledgment of
+receipt (*I acknowledge receipt of the goods in terms of quantity and quality.*) and a signature line for
+the :guilabel:`Consignor` and the :guilabel:`Consignee`, followed by the note of the transfer, if any.
 
 .. screenshot:: delivery-slips-report-pdf
-   :shows: Printed Delivery Note PDF showing the header fields, the category note and the acknowledgment block
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :shows: Printed Delivery Note PDF showing the header fields, the category note and the acknowledgment block with the Consignor and Consignee lines
+   :data: Settings "Delivery Slip Details" and "Handover Signatures" enabled
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
-Sales order info on dropshipped receipts
--------------------------------------------
+.. _inventory/shipping_receiving/slip-sales-orders:
+
+Sales orders on receipts
+------------------------
 
 .. screenshot:: delivery-slips-so-info-tab
-   :shows: Receipt form showing the Order information tab with the linked sale order and quantities
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :shows: Receipt form showing the Order Information tab with the linked sale order and quantities
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
-For warehouses that dropship, a receipt or delivery is often only linked to a *purchase* order, while
-the sales order that triggered it is one step removed. This feature adds an :guilabel:`Order
-information` tab (labeled :guilabel:`Rendelés információk` in the current build) to the transfer form.
-The tab only appears when the transfer's :guilabel:`Source Document` matches one or more purchase
-orders.
+A receipt is linked to a *purchase* order, while the sales order that triggered the purchase is one step
+removed. With :guilabel:`Sales Orders on Receipts` enabled, the transfer form has an :guilabel:`Order
+Information` tab. It is displayed when the :guilabel:`Source Document` of the transfer names one or more
+purchase orders.
 
-For each matching purchase order, the module resolves the originating sales order — first via the
-standard dropshipping link (:guilabel:`Sales Order` set on the purchase order), and if that is empty,
-by matching the purchase order's own :guilabel:`Source Document` to a sales order name — and lists,
-per sales order, the product lines and quantities that are also present on the current transfer. A
-:guilabel:`Frissítés` (:guilabel:`Refresh`) button lets a user manually recompute this information if
-the underlying orders changed after the transfer was created.
+For each of these purchase orders, eYssen looks for the sales orders it was created for, and if there are
+none, for the sales orders named in the :guilabel:`Source Document` of the purchase order. The tab lists,
+per sales order, the products and ordered quantities that are also on the transfer. Click
+:guilabel:`Refresh` to update the information if the orders changed after the transfer was created.
+
+.. _inventory/shipping_receiving/slip-prices:
 
 Priced transfers
------------------
+----------------
 
 .. screenshot:: delivery-slips-priced-picking-form
    :shows: Delivery order Operations tab showing the currency, unit price column and untaxed totals
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
-This feature adds price and currency information directly to the transfer, so warehouse and finance
-users can see the monetary value of what is being moved without leaving the transfer:
+With :guilabel:`Priced Delivery Note` enabled, the transfer shows prices and a currency, so
+warehouse and finance users can see the monetary value of what is being moved without leaving the
+transfer:
 
 - a :guilabel:`Currency` field on the transfer (defaults to the company currency, and is automatically
   set from the linked sales order's pricelist currency, or the linked purchase order's currency, when
@@ -125,7 +173,7 @@ Invoice price consistency check
 
 .. screenshot:: delivery-slips-invoice-price-warning
    :shows: Customer invoice form showing the price mismatch warning banner above the invoice lines
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
 On the customer invoice form, a warning banner is shown above the invoice lines whenever an invoice
@@ -133,46 +181,21 @@ line's unit price differs from the :guilabel:`Unit Price` recorded on the stock 
 generated from. This helps accounting catch cases where the invoiced price was changed after the goods
 were already shipped at a different price.
 
+.. _inventory/shipping_receiving/slip-remaining:
+
 Hiding the "remaining quantities" section
---------------------------------------------
+-----------------------------------------
 
 .. screenshot:: delivery-slips-report-no-backorder-section
    :shows: Printed Delivery Slip for a partial delivery with the remaining-quantities table hidden
-   :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
+   :module: stock, sale_purchase_stock, stock_picking_priced
    :notes: English UI, light theme, 1440px width.
 
 By default, when a delivery is only partially fulfilled and a backorder remains, eYssen's
 :guilabel:`Delivery Slip` prints an extra :guilabel:`Remaining quantities not yet delivered:` table
-listing the products and quantities still pending on the open backorder(s). This module forces that
-table to never be printed, on every :guilabel:`Delivery Slip`, regardless of whether a backorder
-exists. It is an install-and-forget behavior change with no configuration of its own — companies that
-prefer to keep backorder information off the customer-facing document, for example because it is
-tracked internally instead, install this module and the section disappears everywhere.
-
-Configuration
-=============
-
-All four modules are plain, independently installable apps with no dedicated settings screen:
-
-#. Go to :menuselection:`Apps`, remove the :guilabel:`Apps` filter, and search for the module by name
-   or technical name (see :guilabel:`Scope and modules` below).
-#. Click :guilabel:`Activate` / :guilabel:`Install`.
-#. The corresponding fields, view changes and report changes are available immediately — no follow-up
-   configuration step is required.
-
-.. important::
-   ``eyssen_stock_priced_delivery_note`` depends on ``eyssen_stock_deliveryslip``, which is
-   automatically installed first. Its ``post_init_hook`` also backfills :guilabel:`Currency` and
-   :guilabel:`Unit Price` on every existing transfer and stock move at install time (from the linked
-   sales order's pricelist, or from the sales order line's price), so historical transfers are not left
-   blank after activating the module.
-
-The only per-record configuration points are:
-
-- the :guilabel:`Note on the Delivery Note` field on each :guilabel:`Product Category`
-  (:menuselection:`Inventory --> Configuration --> Product Categories`), for the category-note feature; and
-- the :guilabel:`Address for sending an Invoice` field on a transfer, which is normally auto-filled but
-  can be corrected manually per transfer.
+listing the products and quantities still pending on the open backorder(s). With :guilabel:`Hide Remaining
+Quantities` enabled, the slips of the company never list them, for example because backorders are
+tracked internally.
 
 Usage
 =====
@@ -180,30 +203,16 @@ Usage
 #. Open or create a delivery or receipt under :menuselection:`Inventory --> Deliveries` /
    :menuselection:`Inventory --> Receipts`.
 #. Fill in :guilabel:`Partner Delivery Note Number`, :guilabel:`Transport Vehicle` and/or
-   :guilabel:`EKÁER` as needed; the :guilabel:`Address for sending an Invoice` is pre-filled
-   automatically when the customer has a follow-up contact.
+   :guilabel:`Transport Registration Number` as needed; the :guilabel:`Address for sending an
+   Invoice` is pre-filled automatically when the customer has a follow-up contact.
 #. If the transfer originates from a purchase order that itself came from a sales order, open the
-   :guilabel:`Order information` tab to see which sales order(s) and quantities are behind it, and use
-   :guilabel:`Frissítés` to refresh it if needed.
+   :guilabel:`Order Information` tab to see which sales order(s) and quantities are behind it, and use
+   :guilabel:`Refresh` to update it if needed.
 #. If pricing is enabled, check the :guilabel:`Currency` field and the per-line :guilabel:`Unit Price`
    in the :guilabel:`Operations` tab; the :guilabel:`Untaxed Amount (Demand)` / :guilabel:`(Completed)`
    totals update automatically.
 #. Click :guilabel:`Print --> Delivery Slip` to generate the PDF. The printed document shows the header
-   fields, any applicable category note, and — for Hungarian companies — the acknowledgment-of-receipt
-   block instead of the standard signature block. The backorder "remaining quantities" table appears or
-   not depending on whether ``eyssen_stock_disable_remaining_quantities_on_ds`` is installed.
+   fields, any applicable category note, the acknowledgment of receipt, and the remaining quantities,
+   depending on the settings.
 #. When invoicing the delivery, review any price-mismatch warning shown on the invoice before posting
    it.
-
-Scope and modules
-==================
-
-- ``eyssen_stock_deliveryslip`` — the base extension: follow-up invoicing address, partner delivery
-  note number, transport vehicle, EKÁER, delivery date, the per-category note, and the reworked
-  :guilabel:`Delivery Slip` report header and acknowledgment block.
-- ``eyssen_stock_deliveryslip_so_info`` — adds the :guilabel:`Order information` tab that surfaces the
-  sales order(s) and quantities behind a purchase-order-originated transfer (dropshipping).
-- ``eyssen_stock_priced_delivery_note`` — adds currency, unit price and demand/completed subtotals to
-  transfers, and the invoice-vs-delivery price consistency warning.
-- ``eyssen_stock_disable_remaining_quantities_on_ds`` — unconditionally removes the "Remaining
-  quantities not yet delivered" backorder table from the printed :guilabel:`Delivery Slip`.

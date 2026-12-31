@@ -28,9 +28,10 @@ Configuration
 To create alternative |RfQs|, the *Purchase Agreements* feature **must** be enabled in the
 *Purchase* app settings. To enable the feature, navigate to :menuselection:`Purchase app -->
 Configuration --> Settings`. Under the :guilabel:`Orders` section, click the checkbox for
-:guilabel:`Purchase Agreements`.
+:guilabel:`Purchase Agreements`, then click :guilabel:`Save`.
 
-Then, click :guilabel:`Save` to apply the change.
+After saving, tick the :guilabel:`Purchase Alternatives` checkbox that appears below the setting,
+and click :guilabel:`Save` again.
 
 .. screenshot:: purchase-calls-for-tenders-enabled-setting
    :menu: Purchase ‣ Configuration ‣ Settings
@@ -78,7 +79,7 @@ selected, the product quantities of the original |RfQ| are copied over to the al
 first alternative quotation, leave the checkbox checked. Once finished, click :guilabel:`Create
 Alternative`. This opens a new |RfQ| form.
 
-Since the :guilabel:`Create Alternative` checkbox was left checked, the new form is already
+Since the :guilabel:`Copy Products` checkbox was left checked, the new form is already
 pre-populated with the same products, quantities, and other details as the previous, original |RfQ|.
 
 .. note::

@@ -31,7 +31,7 @@ Create a manufacturing backorder
 
 To create a backorder for part of a manufacturing order, begin by navigating to
 :menuselection:`Manufacturing --> Operations --> Manufacturing Orders`. Select a manufacturing order
-with a quantity of two or more or create one by clicking :guilabel:`Create`.
+with a quantity of two or more or create one by clicking :guilabel:`New`.
 
 If a new manufacturing order is created, select a product from the :guilabel:`Product` drop-down
 menu and enter a quantity of two or more in the :guilabel:`Quantity` field, then click
@@ -49,8 +49,8 @@ After manufacturing the quantity that is being produced immediately, enter that 
    :module: mrp
    :notes: English UI, light theme, 1440px width, crop to the header.
 
-Next, click :guilabel:`Validate`, and a :guilabel:`You produced less than initial demand` pop-up
-window appears, from which a backorder can be created. Click :guilabel:`Create Backorder` to split
+Next, click :guilabel:`Produce`, and a :guilabel:`You produced less than initial demand` pop-up
+window appears, from which a backorder can be created. Click :guilabel:`Create backorder` to split
 the manufacturing order into two separate orders, with the reference tags *WH/MO/XXXXX-001* and
 *WH/MO/XXXXX-002*.
 
@@ -69,8 +69,8 @@ completed at a later date.
 
 Once the remaining units can be manufactured, navigate to :menuselection:`Manufacturing -->
 Operations --> Manufacturing Orders`, and then select the backorder manufacturing order. If all of
-the remaining units are manufactured immediately, simply click :guilabel:`Validate` to close the
-order.
+the remaining units are manufactured immediately, simply click :guilabel:`Produce All` to close
+the order.
 
 If only some of the remaining units are manufactured immediately, create another backorder for the
 remainder by following the steps detailed in this section.

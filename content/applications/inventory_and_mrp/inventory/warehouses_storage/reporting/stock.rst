@@ -97,13 +97,11 @@ Search options
       - :guilabel:`Not available in Self`: display products available in *PoS*, but not available in
         self order.
 
-      - :guilabel:`Can be Sold`: display products that can be sold to customers. Appears in the
-        search because the :guilabel:`Can be Sold` checkbox is ticked on the product form.
-      - :guilabel:`Can be Purchased`: display products that can be bought from vendors. Appears in
-        the search because the :guilabel:`Can be Purchased` checkbox is ticked on the product form.
-      - :guilabel:`Can be Subcontracted`: display products that can be produced by a
-        third-party manufacturer. Available only with the *Manufacturing* app installed.
-      - :guilabel:`Can be Expensed`: show items that can be expensed. Only available with the
+      - :guilabel:`Sales`: display products that can be sold to customers. Appears in the
+        search because the :guilabel:`Sales` checkbox is ticked on the product form.
+      - :guilabel:`Purchase`: display products that can be bought from vendors. Appears in
+        the search because the :guilabel:`Purchase` checkbox is ticked on the product form.
+      - :guilabel:`Expenses`: show items that can be expensed. Only available with the
         *Expenses* app installed.
 
       .. seealso::

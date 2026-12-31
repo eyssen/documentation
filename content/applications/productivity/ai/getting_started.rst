@@ -9,7 +9,7 @@ Install the app
    technical menus later; ordinary setup does not require it.
 2. Go to :menuselection:`Apps`, remove the *Apps* filter if needed, search for
    **AI**.
-3. Install **AI** (module technical name ``ai``).
+3. Install **AI**.
 
 .. important::
    The PostgreSQL server must provide the pgvector extension before you install the
@@ -22,7 +22,8 @@ website builder and the website import with Website, the live chat agent with Li
 Chat, and the buttons in CRM, Sales or Invoicing. Installing them does not open
 anything by itself: the MCP server, the live chat agent and the capabilities that
 change data stay off until you turn them on. The shared :doc:`task memory
-<task_memory>` is not installed automatically.
+<task_memory>` and a few other features are switched on in :menuselection:`Settings --> AI`, in the
+:guilabel:`More AI Features` section.
 
 After install, the **AI** root menu appears for users in the **AI: User** group.
 

@@ -2,7 +2,7 @@
 AI for accounting reports
 =========================
 
-The module AI for Accounting Reports adds an assistant to the financial reports.
+*AI for Accounting Reports* adds an assistant to the financial reports.
 It explains a report in plain language, points out trends and anomalies, and can
 run a second, independent check of its own findings with two AI agents. It never
 changes any accounting data.
@@ -58,9 +58,9 @@ It also runs in the background.
    Findings that were not reviewed or are not supported are kept as rejected,
    with the reason, so nothing is hidden.
 
-The result is the tab :guilabel:`Audit` with a summary, the :guilabel:`Confirmed
-findings` and the :guilabel:`Rejected findings` with their severity, evidence
-and verdict, plus a note in the chatter that lists the confirmed findings. Click
+The result is the tab :guilabel:`Audit` with a summary and the confirmed and
+rejected findings with their severity, evidence and verdict, plus a note in the
+chatter that lists the confirmed findings. Click
 :guilabel:`Open audit in AI panel` to read or continue the conversation with the
 auditor in the AI panel (see :doc:`panel`). The panel can also look up the
 report rows while the analysis is open, and two quick prompts are offered:
@@ -85,13 +85,12 @@ Safety and requirements
 Note for administrators: background jobs and time limits
 ========================================================
 
-An audit makes several model calls and easily takes longer than an ordinary web
-request is allowed to run. That is why analyses and audits run as background
-jobs of the scheduled action "AI: Run accounting report analyses and audits".
-The job runs in the environment of the person who clicked, never in the identity
-of the scheduler, and the form updates by itself as soon as the job changes state. A job that stays in the
-running state for more than 30 minutes is marked as failed with the message
-"The AI job was interrupted. Start it again.", so nothing stays stuck.
+An audit makes several model calls and easily takes longer than an ordinary web request is allowed
+to run. That is why analyses and audits run as background jobs of the scheduled action "AI: Run
+accounting report analyses and audits". The job runs in the environment of the person who clicked,
+never in the identity of the scheduler, and the form updates by itself as soon as the job changes
+state. A job that stays in the running state for more than 30 minutes is marked as failed with the
+message "The AI job was interrupted. Start it again.", so nothing stays stuck.
 
 .. important::
    The time a background job may run comes from the server option

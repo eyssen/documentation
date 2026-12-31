@@ -455,13 +455,21 @@ preferences <../../general/users/language/>`.
 Chatter extensions
 ==================
 
-Several modules extend the standard chatter.
+The chatter can be extended with the options below. Each of them is switched on in the
+:guilabel:`Emails` section of :menuselection:`Settings --> General Settings`, except the
+:ref:`chatter tools <discuss/chatter-tools>`.
 
-Chatter position
-----------------
+.. _discuss/chatter-tools:
 
-Each user can choose where the chatter is displayed on form views. In
-:menuselection:`Preferences`, set :guilabel:`Chatter Placement` to one of the following values:
+Chatter tools
+-------------
+
+With :guilabel:`Chatter Tools` enabled under :guilabel:`Backend Theme`, in the :guilabel:`Companies`
+section of the :ref:`General Settings <backend-interface/theme>`, each user can place the chatter,
+change its width, and hide the system messages.
+
+In :menuselection:`Preferences`, :guilabel:`Chatter Placement` sets where the chatter is displayed
+on form views:
 
 - :guilabel:`Automatic` (default): next to the form on wide screens, under it otherwise.
 - :guilabel:`Side`: always next to the form.
@@ -475,6 +483,13 @@ You can also move the chatter while you work. In the chatter bar of a form, clic
 bottom* or *Move the chatter to the side*). The chatter moves at once, without reloading the page,
 and your choice is saved in your preferences as :guilabel:`Side` or :guilabel:`Bottom`. The button
 is not displayed on a phone, nor in a dialog.
+
+When the chatter is next to the form, drag its edge to change its width; double-click the edge to
+return to the original width.
+
+The :icon:`fa-eye` button of the chatter bar (*Hide the system messages* or *Show the system
+messages*) leaves only the messages and notes written by people, or shows the system messages again.
+The width and this choice are remembered in the browser.
 
 .. note::
    If a record has an attachment preview, the preview keeps the side on wide screens when the
@@ -490,20 +505,25 @@ message: :guilabel:`Sent`, :guilabel:`Delivered`, :guilabel:`Opened`, :guilabel:
 email, including the reported error.
 
 The complete list is available to administrators in :menuselection:`Settings --> Technical -->
-Email --> Tracking emails` and :guilabel:`Tracking events`. In :menuselection:`Settings --> General
-Settings --> Discuss`, the retention of these records can be limited with the maximum age in days.
+Email --> Tracking emails` and :guilabel:`Tracking events`. In the :guilabel:`Emails` section of the
+General Settings, the retention of these records can be limited with the maximum age in days.
 
 .. note::
-   Requires the *Email tracking* (``mail_tracking``) module.
+   Requires the :guilabel:`Email Tracking` option. The :doc:`Mailbox <mailbox>` app needs it:
+   switching it off uninstalls the Mailbox too.
 
-Reply to a specific message
----------------------------
+.. _discuss/chatter-quoted-reply:
 
-Click :guilabel:`Reply` on a chatter message to open the composer with the original message quoted,
-so that the answer keeps its context.
+Reply with the original message
+-------------------------------
 
-.. note::
-   Requires the *Mail Message Reply* (``mail_quoted_reply``) module.
+With :guilabel:`Reply with the Original Message` enabled, a :icon:`fa-mail-reply` (:guilabel:`Reply
+by Email`) button is displayed on the messages and emails of a record. It opens the full composer
+with the sender as recipient, the subject of the message, and the original message quoted under the
+text to write. If the sender is not a contact yet, the contact is created when the answer is sent.
+
+The button is not displayed on internal notes, so that a text written for colleagues is not sent to
+a customer.
 
 Preview email attachments
 -------------------------
@@ -512,25 +532,23 @@ Emails attached to a record as `.eml` files open directly in the file viewer, li
 being downloaded: the header block and the body are displayed, with the embedded images.
 
 .. note::
-   Requires the *Mail Attachment EML Preview* (``mail_attachment_eml_preview``) module.
+   Requires the :guilabel:`Preview of Attached Emails` option.
 
 Notify followers or not
 -----------------------
 
 In the full composer, the :guilabel:`Notify Followers` checkbox decides whether the message is also
 sent to the followers of the record, or only to the recipients explicitly listed. The same option is
-available when sending an invoice from the :guilabel:`Send` window of the Invoicing app.
+available when sending an invoice from the :guilabel:`Send` window of an invoice.
 
 .. note::
-   Requires the *Mail Follower Notification* (``eyssen_mail_follower_notification``) module, and,
-   for invoices, *Mail Follower Notification - Invoicing*
-   (``eyssen_mail_follower_notification_account``).
+   Requires the :guilabel:`Followers in the Composer` option.
 
 .. screenshot:: productivity-chatter-notify-followers
    :menu: (any record with a chatter)
    :shows: The full composer with the "Notify Followers" checkbox next to the recipients.
    :highlight: The "Notify Followers" checkbox (red frame).
-   :module: eyssen_mail_follower_notification
+   :module: mail
    :notes: English UI, light theme, crop to the composer.
 
 .. _discuss/chatter-cc-bcc:
@@ -539,14 +557,15 @@ Cc and Bcc recipients
 ---------------------
 
 In the standard full composer, all recipients are entered in a single :guilabel:`Recipients` field.
-With the *Email CC and BCC* module (`mail_composer_cc_bcc`), the full composer has two additional
-fields, :guilabel:`Cc` and :guilabel:`Bcc`, in which contacts can be selected (or created on the
-fly from an email address):
+With :guilabel:`Cc and Bcc in the Composer` enabled, the full composer has two additional fields,
+:guilabel:`Cc` and :guilabel:`Bcc`, in which contacts can be selected (or created on the fly from an
+email address):
 
 - the :guilabel:`Recipients` and the :guilabel:`Cc` contacts appear as such, in the *To* and *Cc*
   headers, in the email received by every recipient;
 - the :guilabel:`Bcc` contacts receive a copy of the email, but their address is not disclosed to
-  the other recipients.
+  the other recipients. In the database too, only the sender and the users with the
+  :guilabel:`Administration: Settings` access right see who received a blind copy.
 
 The two fields are available when sending a message from the chatter of any record, and in the
 composers based on it (e.g., sending a quotation). They are not displayed when logging an internal
@@ -569,23 +588,26 @@ Default values can be prepared in two places:
    :shows: The full composer with the Recipients field followed by the "Cc" and "Bcc" tag fields, each containing one contact with its email address.
    :highlight: The "Cc" and "Bcc" fields (red frame).
    :data: Recipient "Deco Addict"; Cc "Douglas Fletcher"; Bcc "Archive mailbox <archive@yourcompany.example>".
-   :module: mail_composer_cc_bcc
+   :module: mail
    :notes: English UI, light theme, crop to the composer.
+
+.. _discuss/chatter-recipient-addresses:
+
+Addresses of the recipients
+---------------------------
+
+The envelope icon of a message lists the contacts who received it. With :guilabel:`Addresses of the
+Recipients` enabled, the list shows the email address of each contact beside the name.
+
+.. _discuss/chatter-log-archiving:
 
 Archive and restore log
 -----------------------
 
-When a record is archived or restored, the standard chatter only keeps a trace if the
-:guilabel:`Active` field of the model is tracked, which is rarely the case. With the *Chatter: Log
-Archive/Restore* module (`eyssen_chatter_log_all_state_chnage`), a note such as *“Deco Addict” was
-archived.* or *“Deco Addict” was restored.* is logged in the chatter of every record that has one,
-with the user and the date of the operation. Models that already track the field are left
-unchanged, so that the operation is not logged twice.
-
-.. note::
-   To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the
-   :guilabel:`General Modules` section, enable :guilabel:`Chatter: Log Archive/Restore (no duplicate
-   with tracking)`.
+With :guilabel:`Log Archiving` enabled, a note such as *“Deco Addict” was archived.* or *“Deco
+Addict” was restored.* is logged in the chatter when a record is archived or restored, with the user
+and the date of the operation. Where the chatter already logs the change of the :guilabel:`Active`
+field, no second note is added.
 
 .. seealso::
    - :doc:`Discuss <../discuss>`

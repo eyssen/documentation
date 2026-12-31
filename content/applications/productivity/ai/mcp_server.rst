@@ -82,11 +82,11 @@ the website builder tools. A token with only read access sees only the read
 tools. Every tool call runs as the user, through the same access rules, policy
 checks and audit as the assistant in eYssen.
 
-With **AI Memory for MCP** installed, an app can also read the shared work history
-of project tasks and add short reports to it. These are separate permissions that
-the app has to ask for and that you allow on the consent page; connections with an
-API key never have them. In the list of connected apps they are shown as *Work
-memory read* or *Work memory read and append*. See :ref:`ai/task-memory/mcp`.
+With :guilabel:`Work Memory for External AI Apps` enabled in :menuselection:`Settings --> AI`, an
+app can also read the shared work history of project tasks and add short reports to it. These are
+separate permissions that the app has to ask for and that you allow on the consent page; connections
+with an API key never have them. In the list of connected apps they are shown as *Work memory read*
+or *Work memory read and append*. See :ref:`ai/task-memory/mcp`.
 
 Changes made by AI apps
 =======================

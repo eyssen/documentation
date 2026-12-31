@@ -124,6 +124,10 @@ The editor works like other spreadsheet programs. The buttons at the top open th
    :data: Workbook "Sales forecast" with a list of sales orders and a bar chart.
    :notes: English UI, light theme, 1440px width.
 
+To rename the workbook, click its name at the top. To keep a panel open beside another one, click
+its pin button. The :guilabel:`File` menu of the sheet also creates, copies, archives, and downloads
+workbooks, and, on a phone, a bar at the bottom of the screen opens the menus and the panels.
+
 Your changes are stored as you work, and the status at the top shows :guilabel:`Szinkronban` ("In
 sync"). :guilabel:`Mentés` ("Save") also updates a document or a dashboard that is linked to the
 workbook.
@@ -154,6 +158,11 @@ your comment and click :guilabel:`Hozzászólás` ("Comment"). Colleagues can an
 :guilabel:`Válasz` ("Reply") and close the discussion with :guilabel:`Lezárás` ("Close"). You can
 mention internal users who have access to the workbook.
 
+In the :guilabel:`Megjegyzések` ("Comments") panel, you can search the discussions by text, author,
+sheet or cell, and list the open discussions, the closed ones, or all of them. To add attachments,
+use :guilabel:`Belső üzenetek és mellékletek` ("Internal messages and attachments"), which opens a
+chatter for the cell.
+
 .. _workbooks/versions:
 
 Versions
@@ -181,8 +190,12 @@ In the :guilabel:`Műveletek` ("Actions") panel:
 
 - :guilabel:`XLSX letöltése` ("Download XLSX") downloads an Excel file. The other XLSX buttons
   choose how the charts are written: as a simple view, as editable charts, or as modern charts;
-- :guilabel:`Lap vagy kijelölés nyomtatása` ("Print sheet or selection") and :guilabel:`Munkafüzet
-  nyomtatása` ("Print workbook") print;
+- :guilabel:`Nyomtatási előnézet – lap vagy kijelölés` ("Print preview – sheet or selection") and
+  :guilabel:`Nyomtatási előnézet – munkafüzet` ("Print preview – workbook") show the pages. Choose
+  the paper size, the orientation, the scaling and the gridlines there, then print. Hidden sheets,
+  rows and columns, and filtered rows are left out;
+- :guilabel:`Kijelölés másolása képként` ("Copy selection as image") copies the selected cells as a
+  picture, if the browser allows it;
 - :guilabel:`Másolat rögzített Odoo-adatokkal` ("Copy with frozen Odoo data") makes a workbook
   without live data. Everyone who can read the copy sees the values that you saw.
 
@@ -200,4 +213,17 @@ The :guilabel:`Műveletek` ("Actions") panel also contains:
 - :guilabel:`Kézi számítás (F9)` ("Manual calculation"): recalculates only when you press
   :kbd:`F9`, which helps in large sheets;
 - :guilabel:`Sötét nézet` ("Dark view") and :guilabel:`Munkalap háttere` ("Sheet background");
+- :guilabel:`Cellaszabályok és szövegirány` ("Cell rules and text direction"): colors or validates
+  unique, duplicate, highest and lowest values, makes a colored drop-down list, and rotates the text
+  of the selected cells;
 - :guilabel:`Elnevezett tartományok` ("Named ranges"): see :ref:`workbooks/named-ranges`.
+
+The :guilabel:`Elemzés` ("Analysis") panel also checks the formulas:
+
+- :guilabel:`Képleteltérések a teljes munkalapon` ("Formula differences on the whole sheet") lists
+  the cells that differ from the two equal formulas around them. Click a line to go to the cell;
+- :guilabel:`Újraszámítás és mérés` ("Recalculate and measure"), under :guilabel:`Számítási
+  teljesítmény` ("Calculation performance"), shows which cells and functions take the most time.
+
+To find a text in hidden rows, columns and sheets too, press :kbd:`Ctrl` + :kbd:`F`, and tick
+:guilabel:`Rejtett találatok is` ("Hidden results too").

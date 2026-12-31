@@ -5,9 +5,10 @@ Quotation calculator
 A quotation calculator is a workbook that belongs to one quotation. It shows the lines of the
 quotation, lets you calculate prices or quantities with formulas, and writes the results back.
 
-Install *Spreadsheet · Quotation calculator* from :menuselection:`Apps`. It needs *Spreadsheet ·
-Workbooks* and the Sales app. To use it, you need the :guilabel:`Spreadsheet user` level and the
-right to edit the quotation.
+To install it, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`Quotation Calculator` in the :guilabel:`Quotations & Orders` section, and click
+:guilabel:`Save`. The workbooks are installed along with it if needed. To use it, you need the
+:guilabel:`Spreadsheet user` level and the right to edit the quotation.
 
 Open the calculator
 ===================
@@ -23,7 +24,7 @@ Start from a template
 ---------------------
 
 To give every calculator the same structure, prepare a workbook, make it a :guilabel:`Template`, and
-select it in the :guilabel:`Calculator Template` field of a :doc:`quotation template
+select it in the calculator template field of a :doc:`quotation template
 </applications/sales/sales/sales_quotations/quote_template>`. The calculators of quotations with
 that quotation template then start as a copy of it.
 
@@ -61,6 +62,18 @@ A connected cell can also be written when you leave the workbook, with :guilabel
 kilépéskor` ("Write back on exit"). You approve the value first. The approval is valid for five
 minutes and ends when the workbook changes. :guilabel:`Ajánlat frissítése` ("Update quotation")
 writes the approved values at once, and :guilabel:`Elvetés` ("Discard") drops them.
+
+You can also connect a cell from its context menu: right-click the cell and choose
+:guilabel:`Ajánlati mező kapcsolása` ("Connect quotation field").
+
+A connection belongs to one quotation line. To connect a cell to a position in the list instead,
+open :guilabel:`Kapcsolat listapozíció alapján` ("Connection by list position") under the field in
+the :guilabel:`Műveletek` ("Actions") panel, choose the list, and enter the :guilabel:`Sorszám`
+("Number") of the line; the first line is 1. After the list is sorted again, the cell writes to the
+line that is now at this position. If the line changes after your approval, you have to approve
+again.
+
+To change a saved connection, click :guilabel:`Kapcsolat szerkesztése` ("Edit connection").
 
 Changes are logged in the chatter of the workbook.
 

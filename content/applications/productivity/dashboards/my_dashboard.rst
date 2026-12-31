@@ -67,9 +67,6 @@ When at least one view has been added to My Dashboard, the page can be customize
 Gantt views
 ===========
 
-Gantt views are provided by the *Web Gantt* module, which adds a timeline view type to models that
-have a start and a stop date, e.g., project tasks or manufacturing orders. When a model offers a
-Gantt view, it can be added to My Dashboard like any other view.
-
-.. note::
-   Gantt views require the *Web Gantt* (``web_gantt``) module.
+A Gantt view shows records with a start and an end, e.g., :doc:`project tasks
+</applications/services/project/gantt_planning>`, on a timeline. Where a Gantt view is available, it
+can be added to My Dashboard like any other view.

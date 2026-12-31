@@ -323,24 +323,6 @@ value truncates answers.
    when the **prompt alone** already exceeds the window — split the work
    (see :ref:`ai/agents/work-items`).
 
-.. warning::
-   Upgrading from an earlier version changes how agents that are already
-   configured behave.
-
-   - A cap an administrator had already typed on an agent used to reach Anthropic
-     only. It now applies on every provider, so a low value that was inert on
-     OpenAI, OpenRouter, xAI or Gemini starts truncating answers there.
-   - The upgrade resets the old shipped default of ``2048`` to ``0`` on every
-     agent still carrying it, so that no database keeps a cap nobody chose. On
-     an Anthropic model that publishes a cap of its own, that 2048 was genuinely
-     in force: those agents may now write up to the model's full
-     :guilabel:`Max Output Tokens` — more tokens, more cost and more time, and an
-     answer long enough to exhaust the provider's :guilabel:`Call Deadline` fails
-     with an error instead of stopping at 2048 tokens.
-
-   Any other value you typed is kept. Re-enter a cap on every agent you meant to
-   limit, including one you had deliberately set to 2048.
-
 .. _ai/config/web-providers:
 
 Web providers

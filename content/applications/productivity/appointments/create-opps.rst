@@ -2,7 +2,8 @@
 Create leads from bookings
 ==========================
 
-With the *Appointment (CRM)* (``appointment_crm``) module, an approved booking can automatically
+With :guilabel:`CRM` enabled in the :guilabel:`Appointment` section of :menuselection:`Settings -->
+Calendar`, an approved booking can automatically
 create a lead or an opportunity in the :doc:`CRM <../../sales/crm>` pipeline, so that the sales team
 follows up on the customers who booked a meeting.
 

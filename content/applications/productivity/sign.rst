@@ -256,8 +256,8 @@ You are not notified by email when a document requested through a share link is 
 Follow these requests in :menuselection:`eYssen Sign --> Sign Requests`.
 
 .. important::
-   :guilabel:`Stop Sharing` disables the link and withdraws the requests created from it that are not
-   signed yet.
+   :guilabel:`Stop Sharing` disables the link and withdraws the requests created from it that are
+   not signed yet.
 
 .. _sign/roles:
 
@@ -417,8 +417,8 @@ You can also click :guilabel:`Download Signed PDF` on the request.
 
 .. note::
    A sent request with the warning that it *has no frozen PDF* cannot be signed. Withdraw it, check
-   the original document and send a new request. For a quotation or an invoice, start the new request
-   from that document.
+   the original document and send a new request. For a quotation or an invoice, start the new
+   request from that document.
 
 .. _sign/manage-invitations:
 
@@ -444,8 +444,8 @@ Expiry date, reminders and escalation
 -------------------------------------
 
 - A document can be signed until the end of its :guilabel:`Expiry Date`. After that, the links no
-  longer work, the request becomes :guilabel:`Expired` and the invited signers are informed by email.
-  The expiry date cannot be changed after sending: withdraw the request and send a new one.
+  longer work, the request becomes :guilabel:`Expired` and the invited signers are informed by
+  email. The expiry date cannot be changed after sending: withdraw the request and send a new one.
 - With a :guilabel:`Reminder Frequency (Days)`, the signers whose turn it is receive a reminder
   every so many days; ``0`` means no automatic reminder. Set it before sending: the frequency can be
   adjusted later, but automatic reminders cannot be started on a request sent without them. The
@@ -566,8 +566,8 @@ Workflows
 =========
 
 A workflow defines the order of the signers as a diagram, which can branch depending on the answers.
-Go to :menuselection:`eYssen Sign --> Workflows`. Sign managers create workflows; every Sign user can
-select one when requesting signatures.
+Go to :menuselection:`eYssen Sign --> Workflows`. Sign managers create workflows; every Sign user
+can select one when requesting signatures.
 
 .. screenshot:: productivity-sign-workflow-builder
    :menu: eYssen Sign ‣ Workflows ‣ (open a workflow) ‣ Open Visual Builder
@@ -771,9 +771,9 @@ withdrawal and expiry.
    :notes: English UI, light theme, 1440px width, use throw-away IP addresses.
 
 Each entry has a date and time and, depending on the step, the user, the contact and the IP address.
-It also has a hash computed from its content and from the previous entry, so that any later change in
-the list can be detected. Single entries cannot be edited or deleted. If a Sign manager deletes the
-whole request, its audit trail is deleted with it, so keep every request that you may need as
+It also has a hash computed from its content and from the previous entry, so that any later change
+in the list can be detected. Single entries cannot be edited or deleted. If a Sign manager deletes
+the whole request, its audit trail is deleted with it, so keep every request that you may need as
 evidence.
 
 To check a signed request, click :guilabel:`Verify Document`. eYssen checks:
@@ -809,23 +809,30 @@ quotation shows the progress.
 Invoices
 --------
 
-Customer invoices and credit notes work in the same way, with the PDF of the invoice. To post a draft
-invoice automatically once it is signed, enable :guilabel:`Confirm on Signature` before sending. It
-is disabled by default. The signed PDF is attached to the invoice.
+Customer invoices and credit notes work in the same way, with the PDF of the invoice. To post a
+draft invoice automatically once it is signed, enable :guilabel:`Confirm on Signature` before
+sending. It is disabled by default. The signed PDF is attached to the invoice.
 
 Employees
 ---------
 
-Click :guilabel:`Send for Signature` on an employee to :ref:`request signatures <sign/requests>` with
-the employee's contact already selected. When the document is signed, it is attached to the employee.
-The :guilabel:`HR Documents` tab lists the requests of the employee. You need the right to edit the
-employee.
+Click :guilabel:`Send for Signature` on an employee to :ref:`request signatures <sign/requests>`
+with the employee's contact already selected. When the document is signed, it is attached to the
+employee. The :guilabel:`HR Documents` tab lists the requests of the employee. You need the right to
+edit the employee.
 
 Contacts
 --------
 
 On a contact, :guilabel:`Send Signature Request` starts a request for this contact, and the
 :guilabel:`Signatures` tab shows what they have signed and what is still waiting.
+
+SEPA mandates
+-------------
+
+Customers can also sign their SEPA direct debit mandate online. To use this, go to
+:menuselection:`Settings --> Sign`, and enable :guilabel:`SEPA Mandates` in the :guilabel:`More
+Documents` section. The payment orders and the SEPA direct debit are installed along with it.
 
 .. seealso::
    :doc:`../finance/accounting/payments/sepa_mandate_signature`
@@ -844,7 +851,7 @@ separately: if you need an explicit consent, add a required checkbox to the docu
 
 .. screenshot:: productivity-sign-settings
    :menu: Settings ‣ Sign
-   :shows: The Sign section of the Settings with the Terms & Conditions block.
+   :shows: The Sign section of the Settings with the Terms & Conditions and More Documents blocks.
    :notes: English UI, light theme, 1440px width.
 
 .. _sign/security:
@@ -854,25 +861,28 @@ Access rights
 
 - **eYssen Sign User**: can use the templates they are authorized for, send requests, and see the
   requests they created, have to sign or follow. Only the sender can change a request.
-- **eYssen Sign Manager**: can use and edit all templates, see and manage all requests, and configure
-  workflows and webhooks.
+- **eYssen Sign Manager**: can use and edit all templates, see and manage all requests, and
+  configure workflows and webhooks.
 
-Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted
-by hand.
+Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is
+granted by hand.
 
 .. _sign/esign-reports:
 
 Digitally signed PDF reports
 ============================
 
-The *E-Sign* app is a separate feature: instead of collecting handwritten
+The digital signature of the reports is a separate feature: instead of collecting handwritten
 signatures, it applies a **digital signature** to the PDF files eYssen generates, so that the
 recipient can verify that the document was issued by the company and has not been altered.
 
+To install it, go to :menuselection:`Settings --> General Settings`, enable :guilabel:`Electronic
+Signature` in the :guilabel:`Integrations` section, and click :guilabel:`Save`.
+
 To enable it for a report, activate the :ref:`developer mode <developer-mode>`, go to
-:menuselection:`Settings --> Technical --> Reports`, open the report (e.g., the customer invoice),
-and enable :guilabel:`E-sign report`. From then on, every PDF generated from that report is signed
-before it is downloaded, printed, or sent.
+:menuselection:`Settings --> Technical --> Actions --> Reports`, open the report (e.g., the customer
+invoice), and enable :guilabel:`E-sign report`. From then on, every PDF generated from that report
+is signed before it is downloaded, printed, or sent.
 
 .. note::
    The signature is applied by the eYssen signing service. Each PDF is sent to it, together with the
@@ -880,9 +890,9 @@ before it is downloaded, printed, or sent.
    Each signed report is recorded in the technical logs.
 
 .. screenshot:: productivity-sign-esign-report
-   :menu: Settings ‣ Technical ‣ Reports
+   :menu: Settings ‣ Technical ‣ Actions ‣ Reports
    :shows: A report form in developer mode with the "E-sign report" checkbox enabled next to the paper format field.
    :highlight: The "E-sign report" checkbox (red frame).
    :data: Report "Invoices" of the Invoicing app.
-   :module: eyssen_esign
+   :module: report_esign
    :notes: English UI, light theme, crop to the report settings.

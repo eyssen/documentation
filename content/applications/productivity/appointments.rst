@@ -15,9 +15,11 @@ type* defines who can be booked, when, for how long, and under which conditions,
 creates a calendar event for the provider.
 
 .. note::
-   The app is provided by the eYssen *Appointment* module family (``appointment`` and its bridge
-   modules). The optional features described below each require their own module, indicated in the
-   corresponding section.
+   To install the app, go to :menuselection:`Settings --> Calendar`, enable :guilabel:`Appointment`,
+   and click :guilabel:`Save`. The app is under development. The optional features described below
+   are switched on in the :guilabel:`Appointment` section, which is then displayed on the same page;
+   the name of the option is indicated in the corresponding section. The booking pages for the
+   customers need the :guilabel:`Website` option.
 
 Access rights
 =============
@@ -87,10 +89,7 @@ When several providers are allowed, the :guilabel:`Assign Strategy` decides who 
 :guilabel:`Least Assigned`, :guilabel:`Round Robin`, or :guilabel:`Random`.
 
 Enable :guilabel:`Require Approval` to hold new bookings in the :guilabel:`Requested` state until
-they are approved. The approval policy is either :guilabel:`Single Approval (Manager)` or
-:guilabel:`All Providers Must Approve`; in the latter case, each provider gets an approval line on
-the booking, and can approve or reject it from the booking form or from the link in the approval
-email.
+they are approved.
 
 :guilabel:`Unconfirmed Expiry (hours)` automatically cancels bookings that are never confirmed.
 
@@ -153,8 +152,9 @@ A type can be free, or priced with a :guilabel:`Pricing Mode`:
 - :guilabel:`Hourly`: the :guilabel:`Hourly Rate` is applied to the booked duration, rounded up to
   the :guilabel:`Billing Increment (min)`.
 
-Enable :guilabel:`Payment Required` to make the payment part of the booking flow.
-:guilabel:`Allow Refund Until Hours` defines until when a cancellation is refundable.
+Enable :guilabel:`Payment Required` to make the payment part of the booking flow. A booking that is
+cancelled at least 24 hours before its start is refunded automatically, if the payment provider
+supports refunds.
 
 .. _appointments/bookings:
 
@@ -175,8 +175,6 @@ records:
 
 Use the buttons in the header to :guilabel:`Approve`, :guilabel:`Reject`, or :guilabel:`Cancel` a
 booking, and, after the appointment, to :guilabel:`Mark Show` or :guilabel:`Mark No-show`.
-:guilabel:`Force Approve` lets a manager approve a booking that is still waiting for other
-providers.
 
 An approved booking creates the calendar event of its providers, and the customer receives the
 confirmation email with a link to their booking.
@@ -194,8 +192,8 @@ confirmation email with a link to their booking.
 Export bookings
 ---------------
 
-With the *eYssen Appointment (Reports & Export)* module (`appointment_reports`), appointment
-managers can download the bookings from the :guilabel:`Export` menu of the application:
+With the :guilabel:`Reports` option, appointment managers can download the bookings from the
+:guilabel:`Export` menu of the application:
 
 - :menuselection:`Appointments --> Export --> Export Bookings (CSV, max 10,000)` downloads the
   `appointments.csv` file, with one row per booking: name, type, start, end, duration in minutes,
@@ -215,8 +213,7 @@ are expressed in UTC.
    `rejected`, or `cancelled`), `date_from`, and `date_to` (`YYYY-MM-DD`).
 
 .. note::
-   To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in
-   :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users
+   The menu and the downloads are reserved for the users
    with the :guilabel:`Manager` access level of the Appointments app.
 
 .. _appointments/leaves:
@@ -224,19 +221,20 @@ are expressed in UTC.
 Provider unavailability
 =======================
 
-Providers can be made unavailable for a period of time with an **appointment leave**, which has a
+Providers can be made unavailable for a period of time with an **appointment leave**, created in
+:menuselection:`Appointments --> Leaves`. It has a
 :guilabel:`User`, a start and an end, a :guilabel:`Reason`, and a state (:guilabel:`Draft`,
 :guilabel:`Approved`, :guilabel:`Cancelled`). Only approved leaves block the slots.
 
 .. note::
-   With the *Appointment (HR Holidays)* (``appointment_hr``) module, validated time off of the
+   With the :guilabel:`Time Off` option, validated time off of the
    employees linked to the providers also blocks the corresponding slots, so time off does not have
    to be entered twice.
 
 Passes
 ======
 
-The *Appointment (Passes)* (``appointment_pass``) module sells packages of appointments. In
+With the :guilabel:`Passes` option, packages of appointments can be sold. In
 :menuselection:`Appointments --> Passes --> Pass Products`, define a pass with a :guilabel:`Name`, a
 :guilabel:`Mode` (a number of :guilabel:`Occurrences` or a balance of minutes), the
 :guilabel:`Validity (days)`, and the :guilabel:`Price`.
@@ -249,7 +247,7 @@ the pass instead of being paid.
 Coupons and gift cards
 ======================
 
-The *Appointment (Payment)* (``appointment_payment``) module adds discounts to the booking flow:
+The :guilabel:`Payment` option adds online payment and discounts to the booking flow:
 
 - :menuselection:`Appointments --> Configuration --> Payments & Discounts --> Coupons`: a coupon has
   a :guilabel:`Code`, a :guilabel:`Discount Type` (percentage or fixed amount), an
@@ -264,10 +262,14 @@ The remaining :guilabel:`Amount Due` is then paid with one of the configured :do
 Other integrations
 ==================
 
-- **Project**: with the *Appointment (Project Tasks)* (``appointment_project``) module, select a
+- **Project**: with the :guilabel:`Project` option, select a
   :guilabel:`Target Project` on the appointment type to create a task there when a booking is
   approved.
-- **eLearning**: with the *Appointment (eLearning)* (``appointment_elearning``) module, select a
+- **eLearning**: with the :guilabel:`eLearning` option, select a
   :guilabel:`Course to Enroll` on the appointment type to enroll the customer in that course when
   the booking is approved.
-- **CRM**: see :doc:`appointments/create-opps`.
+- **CRM**: with the :guilabel:`CRM` option, a booking can create a lead; see
+  :doc:`appointments/create-opps`.
+- **Google Analytics**: with :guilabel:`Report Appointments` enabled in the :guilabel:`SEO` section
+  of :menuselection:`Settings --> Website`, a booking made by a visitor is sent to Google Analytics
+  as the event `appointment_booked`, without personal data.

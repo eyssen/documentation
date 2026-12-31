@@ -63,6 +63,16 @@ measure") adds a measure computed from the others.
 
 With :guilabel:`Dinamikus méret` ("Dynamic size"), the table grows and shrinks with the data.
 
+To group values under a common name, for example several cities into one region, open
+:guilabel:`Kimutatás értékeinek csoportosítása` ("Group the values of the pivot table"), choose the
+field, and click :guilabel:`+ Új csoport` ("New group"). The records do not change.
+
+Under :guilabel:`Kimutatás sorcsoportjai és stílusa · oszlopcsoportok` ("Row groups and style of the
+pivot table · column groups"), you can collapse and expand groups, choose the colors, and place each
+row level in its own column. :guilabel:`Szűrőgomb a kimutatáson` ("Filter button on the pivot
+table") adds a button to the top-left cell of the table. Click :guilabel:`Stílus alkalmazása`
+("Apply style") to save the changes.
+
 .. note::
    For dates, :guilabel:`Hónap` ("Month") keeps the years apart, while :guilabel:`Év hónapja`
    ("Month of year") adds up the same month of all years.
@@ -75,6 +85,10 @@ scatter, funnel, treemap, country map and radar.
 
 You can also draw a chart from cells: select the cells, then use :guilabel:`Diagram kijelölésből`
 ("Chart from selection") in the :guilabel:`Műveletek` ("Actions") panel.
+
+The options of a chart are under :guilabel:`Lapozható diagramok és adatkapcsolatok` ("Charts with
+pages and data links") in the same panel: several charts and tables as pages of one frame, an
+explanation, a link, moving averages, colors, and a slider to choose the visible range.
 
 .. note::
    A list can hold 50,000 rows at most, and a source 128 columns. A list inserted from a view is
@@ -93,8 +107,8 @@ Select a source in the :guilabel:`Adatok` ("Data") panel to change it. Click:
   szűrőkkel` ("Paste data source with filters") in another workbook of the same company within an
   hour.
 
-:guilabel:`Nem használt adatforrások` ("Unused data sources") lists the sources that no cell uses,
-so that you can delete them.
+:guilabel:`Nem használt adatforrások` ("Unused data sources") lists the sources that no cell uses.
+Tick the ones to delete, and click :guilabel:`Kijelöltek eltávolítása` ("Remove selected").
 
 .. caution::
    Everyone who can open the workbook can read the settings of a data source, including

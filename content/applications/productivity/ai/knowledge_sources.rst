@@ -47,7 +47,7 @@ its :guilabel:`Type`:
   with the :guilabel:`Folder` field. Re-indexing a folder queues everything
   inside.
 
-Knowledge articles, document folders and cloud-stored files are added as further
+Knowledge articles and cloud-stored files are added as further
 source types by the Knowledge and Documents bridges (see
 :doc:`knowledge_documents`).
 

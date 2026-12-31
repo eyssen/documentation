@@ -13,7 +13,7 @@ Blog posts
 
 The import recognises the articles of the source: pages marked as articles, pages under addresses
 such as ``/blog/…`` or ``/news/…`` and, on WordPress, the posts of its public list of posts. When it
-finds some, it asks "Import the 34 blog posts too?" (field :guilabel:`Import the blog posts`).
+finds some, it asks "Import the 34 blog posts too?".
 
 The posts are created in the first blog of the target website, or in a new blog named "Blog". Each
 post gets its title, its date, its text (headings, paragraphs, lists, quotes, links, bold and

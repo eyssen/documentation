@@ -62,38 +62,39 @@ the menus to see which one is installed:
 Apps around the workbooks
 =========================
 
-Install *Spreadsheet · Workbooks* from :menuselection:`Apps`. The other apps extend it:
+Install *Spreadsheet · Workbooks* from :menuselection:`Apps`. The features around it are installed
+with a switch in the settings, or automatically as soon as everything they need is installed:
 
 .. list-table::
    :header-rows: 1
-   :widths: 30 30 16 24
+   :widths: 32 38 30
 
-   * - App
+   * - What it adds
+     - How it is installed
      - Needs, besides the workbooks
-     - Installed automatically
-     - What it adds
-   * - *Spreadsheet · Workbook Accounting*
+   * - :doc:`Working papers <spreadsheets/working_papers>` and balances by account tag
+     - Automatically
      - The accounting functions for spreadsheets
-     - Yes
-     - :doc:`Working papers <spreadsheets/working_papers>` and balances by account tag
-   * - *Spreadsheet · Workbook Dashboards*
+   * - :doc:`Dashboards made from workbooks <spreadsheets/dashboards>`
+     - Automatically
      - The :doc:`Dashboards <dashboards>` app
-     - Yes
-     - :doc:`Dashboards made from workbooks <spreadsheets/dashboards>`
-   * - *Spreadsheet · Document management*
-     - The :doc:`Documents <documents>` app
-     - No
-     - :doc:`Workbooks in folders <spreadsheets/documents>`
-   * - *Spreadsheet · Quotation calculator*
+   * - :doc:`Excel files viewed, compared and edited in the documents <spreadsheets/documents>`
+     - Automatically
+     - The :doc:`Document Management <documents>` app
+   * - :doc:`A workbook for each quotation <spreadsheets/quotation_calculator>`
+     - :menuselection:`Sales --> Configuration --> Settings`, :guilabel:`Quotations & Orders`
+       section, :guilabel:`Quotation Calculator`
      - The Sales app
-     - No
-     - :doc:`A workbook for each quotation <spreadsheets/quotation_calculator>`
-   * - *Spreadsheet · AI assistance*
+   * - :doc:`Formula and report suggestions <spreadsheets/ai>`
+     - :menuselection:`Settings --> AI`, :guilabel:`More AI Features` section, :guilabel:`AI in
+       Workbooks`
      - The :doc:`AI <ai>` app
-     - No
-     - :doc:`Formula and report suggestions <spreadsheets/ai>`
 
-An app that is installed automatically appears as soon as everything it needs is installed.
+The two switches also install the workbooks, if they are not installed yet.
+
+.. note::
+   Together with the :doc:`Document Management <documents>` app, the menu of the workbooks is inside
+   the Documents app: :menuselection:`Documents --> Spreadsheets`.
 
 .. note::
    The labels inside the workbook editor, and some menus and windows, are in Hungarian in every user

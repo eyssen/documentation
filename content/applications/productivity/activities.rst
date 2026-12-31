@@ -6,9 +6,10 @@ The **Activities** app extends the :doc:`activities <../essentials/activities>` 
 with a dedicated board, reminders, recurring activities, and a 360° history per customer.
 
 .. note::
-   The app is provided by the *Activities* (``activity``) module, with bridge modules for the other
-   apps: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``),
-   *Activities - Calendar* (``activity_calendar``).
+   Install the *Activities* app from :menuselection:`Apps`. To see all the activities of a lead, an
+   opportunity or a repair order on the record itself, go to :menuselection:`Settings -->
+   Activities`, and, in the :guilabel:`More Documents` section, enable :guilabel:`Activity History
+   of Leads and Opportunities` or :guilabel:`Activity History of Repair Orders`.
 
 Access rights
 =============
@@ -20,8 +21,8 @@ levels:
 - :guilabel:`Supervisor`: additionally sees the activities they supervise;
 - :guilabel:`Manager`: sees all activities and configures the app.
 
-Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board and
-history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand.
+Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board
+and history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand.
 
 The activity board
 ==================
@@ -126,8 +127,10 @@ when, and the :guilabel:`Removal Reason`. This makes it possible to see what was
 even after the activity is gone.
 
 .. note::
-   In a multi-company database, the *Activity Multi-Company Fix* (``activity_multicompany``) module
-   prevents access errors on activities belonging to another company.
+   In a multi-company database, an activity whose document belongs to a company that is allowed but
+   not selected in the company selector can stop with an access error. To open such activities, go
+   to :menuselection:`Settings --> General Settings`, and enable :guilabel:`Activities of All
+   Allowed Companies` in the :guilabel:`Discuss` section.
 
 .. seealso::
    :doc:`../essentials/activities`

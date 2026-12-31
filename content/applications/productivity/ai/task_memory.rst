@@ -13,13 +13,19 @@ off until an administrator creates a work memory space for a project.
 Requirements
 ============
 
-Install these from the :guilabel:`Apps` menu (remove the :guilabel:`Apps` filter from the search bar
-to find them). They are not installed automatically:
+Go to :menuselection:`Settings --> AI`. In the :guilabel:`More AI Features` section, enable the
+options one after the other, and click :guilabel:`Save`:
 
-- **AI Project Memory**: the task history in the Project app. It also installs **AI Team Memory**,
-  which holds the spaces.
-- **AI Memory for MCP**: only if AI apps such as Claude or ChatGPT should read or add work
-  reports. It works with the :doc:`MCP server <mcp_server>`.
+- :guilabel:`Shared Work Memory`: the spaces that hold the work reports. The database server needs
+  the vector extension of PostgreSQL (see :doc:`knowledge_sources`).
+- :guilabel:`Work Memory of Projects`: the task history in the Project app. The option appears when
+  :guilabel:`Shared Work Memory` is enabled.
+- :guilabel:`Work Memory for External AI Apps`: only if AI apps such as Claude or ChatGPT should
+  read or add work reports. It works with the :doc:`MCP server <mcp_server>`, and appears when
+  :guilabel:`Work Memory of Projects` is enabled.
+
+.. warning::
+   Disabling :guilabel:`Shared Work Memory` deletes the memories.
 
 Create a work memory space
 ==========================

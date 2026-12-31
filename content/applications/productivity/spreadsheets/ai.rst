@@ -5,8 +5,10 @@ AI help in the workbook editor
 The AI can suggest a formula, or prepare a list or a pivot table from a description. Nothing is
 added to the workbook until you accept it.
 
-Install *Spreadsheet · AI assistance* from :menuselection:`Apps`. It needs *Spreadsheet · Workbooks*
-and the :doc:`AI <../ai>` app with a :doc:`configured provider <../ai/models_and_providers>`. The
+To install it, go to :menuselection:`Settings --> AI`, enable :guilabel:`AI in Workbooks` in the
+:guilabel:`More AI Features` section, and click :guilabel:`Save`. The workbooks are installed along
+with it if needed. The :doc:`AI <../ai>` app needs a :doc:`configured provider
+<../ai/models_and_providers>`. The
 :guilabel:`AI-asszisztens` ("AI assistant") section is only shown to people who can edit the
 workbook and are allowed to ask the AI.
 

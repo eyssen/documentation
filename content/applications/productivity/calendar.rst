@@ -166,17 +166,16 @@ and creates the calendar event of the provider once a booking is approved.
 Automatic video call
 --------------------
 
-By default, meetings without a :guilabel:`Location` do not automatically get an online meeting link.
-To change this, go to :menuselection:`Settings --> Calendar` and enable :guilabel:`Automatic Video
-Call`: events without a location then get a Teams or Google Meet link, depending on the synchronized
-calendar.
+A synchronized Outlook or Google calendar adds an online meeting link (Teams or Google Meet) to
+every meeting without a :guilabel:`Location`. To add the link only on request, go to
+:menuselection:`Settings --> Calendar`, enable :guilabel:`Video Calls Only on Request`, and click
+:guilabel:`Save`. Meetings without a location then no longer get a link by themselves.
 
-Each user can override the company setting in :menuselection:`Preferences --> Calendar`, by setting
-:guilabel:`Automatic Video Call` to :guilabel:`Company default`, :guilabel:`Yes`, or :guilabel:`No`.
+The link can be turned on again:
 
-.. note::
-   This behavior requires the *Calendar Auto Video Call* (``calendar_auto_videocall``) module, and
-   the link itself is created by the synchronized Outlook or Google calendar.
+- for everybody, with :guilabel:`Automatic Video Call` in :menuselection:`Settings --> Calendar`;
+- for one user, with :guilabel:`Automatic Video Call` in the :guilabel:`Calendar` tab of the
+  :menuselection:`Preferences`: :guilabel:`Company default`, :guilabel:`Yes`, or :guilabel:`No`.
 
 .. toctree::
    :titlesonly:

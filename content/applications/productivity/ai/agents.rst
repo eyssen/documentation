@@ -200,9 +200,8 @@ Put two texts on the task:
 
 The scheduled action **AI: drain agent work items** (every minute) starts at
 most eight pending items per tick, still bounded by the same dispatch budget
-as other scheduled tasks. Child runs leave :guilabel:`Parent Run` empty —
-that field marks an **approval replay**, not fan-out — and they do **not**
-count towards the task's daily cap or circuit breaker.
+as other scheduled tasks. Child runs do **not** count towards the task's
+daily cap or circuit breaker.
 
 ``queue_work_items`` needs the **write** capability. It only works on a
 standing-task run (not an inbox run, not a child), and it only queues

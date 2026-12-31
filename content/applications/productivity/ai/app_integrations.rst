@@ -3,8 +3,8 @@ AI in the business apps
 =======================
 
 For many eYssen apps there is a small AI module that adds quick prompts and a
-few buttons to the forms you already use. The modules install themselves when
-the AI module and the matching app are both installed, so there is nothing to
+few buttons to the forms you already use. They are installed automatically when
+the AI app and the matching app are both installed, so there is nothing to
 set up beyond the normal AI configuration (see :doc:`getting_started`).
 
 How they work

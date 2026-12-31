@@ -9,6 +9,12 @@ change can be undone. **AI Website Import** copies an existing website from its 
 installed automatically when the **AI** and **Website** apps are installed. Everything is for
 website designers.
 
+To adapt the building blocks of the eYssen catalog with AI, go to :menuselection:`Settings --> AI`,
+enable :guilabel:`eYssen Catalog in the AI Website Assistant` in the :guilabel:`More AI Features`
+section, and click :guilabel:`Save`. This also installs the website and the catalog, if they are not
+installed yet. In the catalog of the website editor, :guilabel:`Adapt with AI` then inserts a block
+and opens it in the assistant. The button is there on normal website pages.
+
 .. important::
    The AI chooses your website's own building blocks and gives the texts, links, pictures and
    options to put in them; the server builds the markup and checks every change again before it is

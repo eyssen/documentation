@@ -7,7 +7,7 @@ detect the records that have not changed for a given period of time, and either 
 them.
 
 .. note::
-   The app is provided by the *Data Recycle* (``data_recycle``) module.
+   Install the *Data Recycle* app from :menuselection:`Apps`.
 
 .. _data_cleaning/recycle:
 

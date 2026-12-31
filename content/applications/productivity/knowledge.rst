@@ -6,8 +6,8 @@ The **Knowledge** app is the knowledge base of the database: internal users writ
 share *pages* — rich-text documents that can be nested under each other and grouped into *spaces*.
 
 .. note::
-   The app is provided by the *Knowledge* (``knowledge``) module and uses its own rich-text editor.
-   It is independent of the database's other content, so pages are edited only in the Knowledge app.
+   The app uses its own rich-text editor. It is independent of the database's other content, so
+   pages are edited only in the Knowledge app.
 
 Access rights
 =============
@@ -15,8 +15,7 @@ Access rights
 The :guilabel:`Knowledge` category of the :ref:`access rights <access-rights/users>` offers two
 levels:
 
-- :guilabel:`User`: can read the pages they have access to, write the pages they are allowed to
-  edit, and manage their own pages.
+- :guilabel:`User`: can read all pages, create pages, and edit the pages they created.
 - :guilabel:`Manager`: can additionally manage spaces, all pages, and the app's configuration.
 
 Spaces
@@ -60,10 +59,8 @@ Create and organize pages
 - Click :icon:`fa-plus` :guilabel:`New page` to add a page to a space, or :guilabel:`Add child page`
   on a page to nest a new page under it.
 - Drag pages in the sidebar to reorder them.
-- Give the page a :guilabel:`Title`, and click :guilabel:`Add icon` to pick an emoji shown next to
-  the title in the tree. A **cover image** can be added at the top of the page and repositioned
-  vertically.
-- Enable :guilabel:`Wide layout` in the page settings to use the full width of the screen.
+- Click the title of the page to rename it, and click :guilabel:`Add icon` to enter an emoji shown
+  next to the title in the tree.
 
 .. screenshot:: productivity-knowledge-editor
    :menu: Knowledge ‣ Content
@@ -88,7 +85,7 @@ The editor toolbar offers the usual rich-text formatting:
   Image`, :guilabel:`Insert Video`, and :guilabel:`Insert File`.
 
 Each time the body is saved, the page version is increased, and the page records who edited it and
-when. The top bar shows the current version and the last editor.
+when. The top bar shows the current version, and the :guilabel:`Page settings` the last editor.
 
 .. screenshot:: productivity-knowledge-toolbar
    :menu: Knowledge ‣ Content
@@ -100,44 +97,58 @@ when. The top bar shows the current version and the last editor.
 Favorites, locking, and trash
 -----------------------------
 
-- Click the :icon:`fa-star-o` :guilabel:`(star)` icon to :guilabel:`Add to favorites`; favorite
-  pages are listed at the top of the sidebar for quick access.
+- Click the :icon:`fa-star-o` :guilabel:`(star)` icon to :guilabel:`Add to favorites`. The mark is
+  personal: other users do not see it.
 - Click :guilabel:`Lock page` to prevent the title and the body from being modified;
   :guilabel:`Unlock page` restores editing.
-- Click :guilabel:`Send to trash` to remove a page from the tree without deleting it. Trashed pages
-  keep a :guilabel:`Deletion Date` 30 days later, and can be restored until then.
+- Click :guilabel:`Send to trash` to remove a page from the tree. The page is archived, not deleted.
+  Managers find it with the :guilabel:`Archived` filter in :menuselection:`Knowledge -->
+  Configuration --> Pages`.
 
 Comments
 --------
 
-Select text in the body and click :guilabel:`Add Comment` to discuss a passage with colleagues. Each
-page also has a chatter, where followers are notified of the changes they are subscribed to.
+Select text in the body and click :guilabel:`Add Comment` to mark a passage for discussion. The
+followers of the page are notified, with the selected text.
 
 Access rights of a page
 =======================
 
-By default, a page is visible to all internal users. Open the :guilabel:`Page settings` and use the
-:guilabel:`Access Rights` section to change this:
+By default, a page can be opened by all users of the app. The :guilabel:`Page settings` define who can
+open it and who can edit it:
 
-- :guilabel:`Base Access` sets the level applied to every internal user: :guilabel:`Full edit`
-  (write), :guilabel:`Read only`, or :guilabel:`No access`.
+- :guilabel:`Base Access` sets the level applied to every internal user: :guilabel:`Full edit`,
+  :guilabel:`Read only`, or :guilabel:`No access`. A page with :guilabel:`No access` is only shown to
+  its author, to the managers, and to the users and groups listed under :guilabel:`Access Rights`.
 - :guilabel:`Custom Access` makes the page define its own access level. Without it, a page inherits
-  the access of its parent page, and the settings dialog shows which page the access is inherited
-  from.
-- In the access list, grant a specific :guilabel:`User` or :guilabel:`Group` the
-  :guilabel:`Read`  or :guilabel:`Write` permission. These entries take precedence over the base
-  access.
+  the access of its parent page, together with the access rights given there.
+- Under :guilabel:`Access Rights`, choose :guilabel:`User` or :guilabel:`Group` and
+  :guilabel:`Read` or :guilabel:`Write`, click :guilabel:`Add`, and enter the name. These entries
+  take precedence over the base access.
 
-Depending on these settings, a page is listed in one of three sidebar sections:
+The author of the page, the managers, and the users with the :guilabel:`Write` right can edit it. The
+base access :guilabel:`Full edit` alone does not let other users edit the page: give them the
+:guilabel:`Write` right. Only the author and the managers can change the access of a page or move it
+under another page.
 
-- :guilabel:`Team`: readable or editable by all internal users;
-- :guilabel:`Personal`: base access set to :guilabel:`No access`, so only its author and the users
-  explicitly granted access see it;
-- :guilabel:`Collaborative`: shared with specific users or groups.
+A page that a user cannot open does not appear in the page tree, in the search, or in the AI answers,
+and its link, attachments, and comments cannot be opened either.
+
+.. important::
+   Hidden pages are protected from version 18.0.1.2.0 of the *Knowledge* module. In earlier versions,
+   every user of the app can open every page, whatever its settings are. Update the module before you
+   store confidential information in the app.
+
+Depending on these settings, the page belongs to one of three sections, displayed in the
+:guilabel:`Page settings`:
+
+- :guilabel:`Team`: base access set to :guilabel:`Full edit` or :guilabel:`Read only`;
+- :guilabel:`Personal`: base access set to :guilabel:`No access`;
+- :guilabel:`Collaborative`: at least one user or group is listed under :guilabel:`Access Rights`.
 
 .. screenshot:: productivity-knowledge-access
    :menu: Knowledge ‣ Content
-   :shows: The Page settings dialog open on the Access Rights tab, with the Base Access selection, the "Custom Access" toggle and one user line with the Write permission.
+   :shows: The Page Settings dialog scrolled to the Access Rights section, with the Base Access selection, the "Custom access" checkbox and one user line with the Write permission.
    :highlight: The "Base Access" field and the access list (red frame).
    :data: Page "Salary policy" with Base Access "No access" and one group granted "Read".
    :module: knowledge
@@ -146,9 +157,10 @@ Depending on these settings, a page is listed in one of three sidebar sections:
 Import articles from another database
 =====================================
 
-The *Knowledge Importer* (``knowledge_importer``) module copies articles from another eYssen
-database into the Knowledge app. Go to :menuselection:`Knowledge --> Configuration --> Import` and
-follow the steps:
+Articles can be copied from another eYssen database into the Knowledge app. First go to
+:menuselection:`Settings --> General Settings`, enable :guilabel:`Import Knowledge Articles` in the
+:guilabel:`Integrations` section, and click :guilabel:`Save`. Then go to :menuselection:`Knowledge
+--> Configuration --> Import` and follow the steps:
 
 #. :guilabel:`Select Source`: choose the import source.
 #. :guilabel:`Connection Settings`: enter the :guilabel:`Odoo URL`, the :guilabel:`Database`, the
@@ -164,8 +176,7 @@ follow the steps:
    an :guilabel:`Import Log`.
 
 .. note::
-   The import requires the *Knowledge Importer* (``knowledge_importer``) module and a user with API
-   access on the source database.
+   The import requires a user with API access on the source database.
 
 .. screenshot:: productivity-knowledge-import
    :menu: Knowledge ‣ Configuration ‣ Import

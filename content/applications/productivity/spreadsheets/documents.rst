@@ -1,71 +1,87 @@
-====================
-Workbooks in folders
-====================
+======================
+Workbooks in documents
+======================
 
-The *Spreadsheet · Document management* app connects the workbooks with the :doc:`Documents
-<../documents>` app: you can open Excel and CSV files as workbooks, and keep workbooks in folders.
-Install it from :menuselection:`Apps`. It needs *Spreadsheet · Workbooks* and *Document Management*.
+When the :doc:`Documents <../documents>` app and the workbooks are both installed, Excel files can
+be opened, compared and edited in the browser, wherever they are: in a folder or attached to a
+record. The part that connects the two is installed automatically.
 
-Open a file as a workbook
-=========================
+The menu of the workbooks is then inside the Documents app, under :menuselection:`Documents -->
+Spreadsheets`. Every user of the workbooks also gets access to the Documents app.
 
-Select or open an XLSX, CSV or ``.osheet.json`` file in :menuselection:`Documents --> Documents` and
-use the :icon:`fa-cog` :guilabel:`Actions` menu:
+View an Excel file
+==================
 
-- :guilabel:`Munkalapok előnézete` ("Preview of the sheets") shows the content without changing
-  anything. In the chatter, the table icon of an attachment does the same;
-- :guilabel:`Open in workbook` opens the file in the editor;
-- :guilabel:`Átalakítás munkafüzetté` ("Convert to workbook") lets you choose how to convert it.
+Click an Excel file (XLSX, XLSM) to see it as a workbook in the viewer. Everybody who may read the
+file sees it, also without access to the workbooks. Nothing can be changed there. XLS, ODS and CSV
+files are shown as a simple table; :guilabel:`Open as XLSX Copy` saves such a file as an Excel file
+next to it, which you can then edit.
 
-Convert a file
---------------
+.. _spreadsheets/documents/edit:
 
-In :guilabel:`Átalakítás` ("Conversion"), choose:
+Edit an Excel file
+==================
 
-- :guilabel:`Önálló másolat` ("Independent copy"): the workbook has no connection with the file;
-- :guilabel:`Forráskapcsolat megtartása` ("Keep the link to the source"): the workbook stays
-  connected to the file and its folder. This is the default;
-- :guilabel:`Forráskapcsolat és az eredeti elrejtése a mappából` ("Link to the source, and hide the
-  original from the folder").
+#. Open the file in the viewer and click :guilabel:`Edit`. You need the right to change the file,
+   access to the workbooks, and the right to export data.
+#. If the editor cannot keep everything that is in the file, a window lists what would be missing
+   after you save, for example comments in cells, macros or some charts. Click :guilabel:`Edit` to
+   go on, or :guilabel:`Edit a Copy` to leave the file as it is and work in a new one.
+#. Make your changes. They are stored in the workbook of the file, which is the same for everybody
+   who edits it.
+#. Click :guilabel:`Save to File` to write them into the Excel file. The content before stays as a
+   :ref:`version <documents/versions>`. :guilabel:`Save as New Version` does the same and lets you
+   give the version a name.
 
-With a connected workbook, you can also take over the readers, editors and folder rights of the
-file, and let the workbook follow later changes of the internal rights. For a CSV file, check the
-encoding and the separator with :guilabel:`Előnézet` ("Preview") before you convert.
+The line under the title shows the name and the version of the file, and whether your changes are
+already in it. The file itself changes only when you save: who only opens or downloads it does not
+see the unsaved changes. The editor asks before you leave with unsaved changes.
 
-Create a workbook in a folder
-=============================
-
-On the folder form, click :guilabel:`Új munkafüzet` ("New workbook"). Choose a template or leave the
-field empty, enter a name and click :guilabel:`Létrehozás` ("Create"). The button is not available
-on automatic folders. The :guilabel:`Workbooks` button lists the workbooks of the folder.
-
-A document manager can set who has access to the workbooks of a folder in
-:guilabel:`Munkafüzet-olvasók` ("Workbook readers") and :guilabel:`Munkafüzet-szerkesztők`
-("Workbook editors"). These groups only apply to a workbook when :guilabel:`A mappa és szülőmappái
-csoportjai is hozzáférnek` ("The groups of the folder and its parent folders also have access") is
-ticked in its :guilabel:`Sharing` tab.
-
-.. screenshot:: productivity-workbooks-documents-tab
-   :menu: Spreadsheets ‣ Workbooks ‣ (open a workbook linked to a document)
-   :shows: The Sharing tab of a workbook with the "Dokumentumok" group: the folder, the document, the original document, the option for folder groups and the shortcut folders.
-   :highlight: The "Dokumentumok" group (red frame).
-   :data: Workbook "Price list 2026" in the folder "Contracts".
+.. screenshot:: productivity-workbooks-documents-edit
+   :menu: Documents ‣ Documents ‣ (open an Excel file) ‣ Edit
+   :shows: The editor with an Excel file: the buttons "Save to File" and "Save as New Version" and the line with the file name, the version and the status "There are changes here that are not in the file yet".
+   :highlight: The two save buttons and the status line.
+   :data: File "Price list 2026.xlsx" in the folder "Contracts", with one changed cell.
+   :module: document_management_spreadsheet
    :notes: English UI, light theme, 1440px width.
 
-To show a workbook in more folders, add them in :guilabel:`Parancsikonok ezekben a mappákban`
-("Shortcuts in these folders"). A shortcut does not give access to the workbook.
+.. note::
+   - Only a copy can be edited of a file with macros (XLSM) and of a template (XLTX). Files
+     protected with a password cannot be edited.
+   - The formulas in a workbook that comes from an Excel file do not read data of your database.
+   - Such a workbook cannot be published, or used as a dashboard or a template. Share, rename, move
+     and delete the file instead.
 
-Keep the file up to date
-========================
+When the file has changed
+-------------------------
 
-When a workbook is linked to a document, :guilabel:`Mentés` ("Save") in the editor also updates the
-file. Changes that are only synchronized do not.
+If somebody uploads or restores another content of the file, its workbook takes it over. If the
+workbook has changes that are not in the file yet, a message offers a choice:
 
-If someone replaced the file in the meantime, saving is refused, so that their file is not
-overwritten. To continue with that file, click :guilabel:`Munkafüzet cseréje a fájl új verziójára`
-("Replace the workbook with the new version of the file") on the workbook form.
+- :guilabel:`Save as Copy` keeps what you see in a new file;
+- :guilabel:`Load New Content` shows what is in the file now. Your changes stay among the earlier
+  states of the workbook.
 
-.. important::
-   To remove a linked workbook, archive it with :guilabel:`Kapcsolt munkafüzet archiválása`
-   ("Archive linked workbook") on the document. If you then delete the archived workbook, its linked
-   file is deleted too. The file that was originally converted is kept.
+Compare two versions
+====================
+
+Open the versions of an Excel file, and click :guilabel:`Compare` in the menu of a version. The two
+versions are compared cell by cell. The list shows the new, changed and deleted cells and sheets;
+click a line to see the cell. Only the contents are compared, not colors, formats, charts and
+pictures.
+
+Versions and earlier states
+===========================
+
+The :guilabel:`Verziók` ("Versions") panel of the editor has up to three lists: the
+:guilabel:`Versions of the file`, the :guilabel:`Earlier states of the workbook`, and the
+:guilabel:`Single changes`. After you restore an earlier state or a single change, click
+:guilabel:`Save to File` to bring it into the file.
+
+Before you uninstall
+====================
+
+To uninstall the connection, an administrator first closes the workbooks of the files under
+:menuselection:`Settings --> Apps --> Keep or Export Documents`, with :guilabel:`Close the
+Workbooks`. The files and their versions stay; the notes, discussions and earlier states of the
+workbooks are deleted.

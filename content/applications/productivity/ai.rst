@@ -25,10 +25,7 @@ rules and write confirmation.
    users, or exposing AI to untrusted requesters. Default install is read-oriented
    and write-denied; every privilege you add is a deliberate decision.
 
-.. note::
-   The technical module name is ``ai`` (Productivity / AI). It depends on
-   **Mail**, **Web**, **Project**, and eYssen's project template/category helpers
-   used for the AI Ops work queue.
+The app also installs the *Project* app, which holds the work queue of the AI agents.
 
 What you can do
 ===============
@@ -60,8 +57,8 @@ What you can do
   chatter, an AI search bar, a command palette, AI-filled fields and AI in
   server actions and automations (see :doc:`ai/writing_assistant`,
   :doc:`ai/search_and_commands` and :doc:`ai/fields_and_automation`).
-- **Knowledge sources** — answers with citations from files, web pages, records,
-  Knowledge articles and Documents (see :doc:`ai/knowledge_sources` and
+- **Knowledge sources** — answers with citations from files, web pages, records
+  and Knowledge articles (see :doc:`ai/knowledge_sources` and
   :doc:`ai/knowledge_documents`).
 - **MCP server** — connect Claude, ChatGPT or another AI app to your database
   with OAuth sign-in and per-user consent (see :doc:`ai/mcp_server`).

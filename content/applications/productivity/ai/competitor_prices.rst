@@ -2,7 +2,7 @@
 AI for competitor prices
 ========================
 
-The *AI for Competitor Prices* module adds the AI to the :doc:`Competitor Prices
+*AI for Competitor Prices* adds the AI to the :doc:`Competitor Prices
 </applications/sales/sales/products_prices/competitor_prices>` app. The AI does the slow parts of
 setting up price tracking:
 
@@ -16,15 +16,15 @@ The AI never sets a price and never confirms a doubtful match: a person confirms
 listing, and sales prices change only when a manager accepts a recommendation.
 
 .. note::
-   The module requires the *AI* application with at least one chat model set up (see
+   It requires the *AI* application with at least one chat model set up (see
    :doc:`models_and_providers`) and the *Competitor Prices* app. The AI calls run with the access
    rights and limits of the user who clicks, or, in the background, of the user chosen in the
    settings.
 
 .. warning::
    To judge a page, the AI provider receives the text of the competitor's product page and the name,
-   codes and brand of your product. Every call uses your AI quota. Content of a web page is treated as untrusted data: instructions written in a
-   page are not followed.
+   codes and brand of your product. Every call uses your AI quota. Content of a web page is treated
+   as untrusted data: instructions written in a page are not followed.
 
 Settings
 ========
@@ -39,9 +39,9 @@ Go to :menuselection:`Competitor Prices --> Configuration --> Settings`, section
      - Meaning
    * - :guilabel:`AI Models`
      - One model per task. :guilabel:`Rules and finding` writes and repairs extraction rules, picks
-       links from search results and finds a shop's search page. :guilabel:`Product matching` decides
-       whether a competitor page sells the same product (model, variant, pack size) and reads prices
-       when no rule works: use the most careful model here. Empty: the main AI model.
+       links from search results and finds a shop's search page. :guilabel:`Product matching`
+       decides whether a competitor page sells the same product (model, variant, pack size) and
+       reads prices when no rule works: use the most careful model here. Empty: the main AI model.
    * - :guilabel:`Scheduled AI Work Runs As`
      - The user whose AI rights and limits are used for the background work (product finding and
        repair). Empty: the AI does no background work.
@@ -58,8 +58,8 @@ Go to :menuselection:`Competitor Prices --> Configuration --> Settings`, section
 .. screenshot:: ai-competitor-prices-settings
    :menu: Competitor Prices ‣ Configuration ‣ Settings
    :shows: The "AI" block of the Competitor Prices settings with the two model fields, the "Scheduled AI
-      Work Runs As" user, the GTIN and repair options and the "AI Reads the Price When No Rule Works"
-      option.
+      Work Runs As" user, the GTIN and repair options and the "AI Reads the Price When No Rule
+      Works" option.
    :highlight: The "AI Models" setting (red frame).
    :data: A cheap model for rules and finding, a careful model for matching, an AI user selected.
    :notes: English UI, light theme, 1440px width, crop to the AI block.
@@ -69,9 +69,9 @@ Analyse a website
 
 On the form of a competitor website click :guilabel:`Analyse Website` (managers). The app reads the
 home page and reports in a notification and in the chatter: the shop engine (:guilabel:`Platform`),
-the search page, the sitemap listed in *robots.txt*, whether *robots.txt* allows reading, and whether
-the home page carries structured product data. The search page and the platform are saved on the
-website (:guilabel:`Search URL`, :guilabel:`Finding Products` tab).
+the search page, the sitemap listed in *robots.txt*, whether *robots.txt* allows reading, and
+whether the home page carries structured product data. The search page and the platform are saved on
+the website (:guilabel:`Search URL`, :guilabel:`Finding Products` tab).
 
 The :guilabel:`Finding Products` tab also shows the state of the sitemap (:guilabel:`Sitemap`:
 :guilabel:`Not loaded`, :guilabel:`Loading`, :guilabel:`Loaded` or :guilabel:`Not available`), the
@@ -99,7 +99,8 @@ tab.
    :notes: English UI, light theme, dialog only.
 
 :guilabel:`Products` and :guilabel:`Competitor Websites`
-   The products to look up and the websites to search (the websites with fetching on are preselected).
+   The products to look up and the websites to search (the websites with fetching on are
+   preselected).
 
 :guilabel:`Skip Products Already Listed`
    Skips a product that already has a listing on the website.
@@ -119,11 +120,11 @@ for the product with its GTIN (barcode), manufacturer part number, internal refe
 
 When the website has no better address, a page address built from the brand, the model and the size
 of the product (without the internal reference) is also tried. Candidate pages are downloaded
-politely, within the limits of the website, and the page's identity is compared with your product.
-A page of the same brand but of another model is dropped. A page with the **same GTIN** is confirmed at once (if
-:guilabel:`Confirm Matches with the Same GTIN` is on). A page with the same manufacturer part number
-and brand, or one the AI judges to be the same product (also checking the model, variant and pack
-size, which sets :guilabel:`Units per Listing`), is **proposed**: it becomes a listing
+politely, within the limits of the website, and the page's identity is compared with your product. A
+page of the same brand but of another model is dropped. A page with the **same GTIN** is confirmed
+at once (if :guilabel:`Confirm Matches with the Same GTIN` is on). A page with the same manufacturer
+part number and brand, or one the AI judges to be the same product (also checking the model, variant
+and pack size, which sets :guilabel:`Units per Listing`), is **proposed**: it becomes a listing
 :guilabel:`To Review`.
 
 The tasks are in :menuselection:`Competitor Prices --> Listings --> Product Finding`:
@@ -139,17 +140,18 @@ The tasks are in :menuselection:`Competitor Prices --> Listings --> Product Find
    * - :guilabel:`Found (same GTIN)`
      - A listing was created and confirmed.
    * - :guilabel:`Found, to review`
-     - A listing was proposed; confirm or reject it in :menuselection:`Competitor Prices --> Listings
-       --> To Review`.
+     - A listing was proposed; confirm or reject it in :menuselection:`Competitor Prices -->
+       Listings --> To Review`.
    * - :guilabel:`Not found`
      - No matching page; the notes say what was tried.
    * - :guilabel:`Error`
      - For example the website blocks automated access.
 
 The filters :guilabel:`Waiting`, :guilabel:`Found` and :guilabel:`Not Found` narrow the list;
-:guilabel:`Retry` (on a not found or failed task) searches again, and the list action :guilabel:`Process
-Now` runs the selected tasks at once. If a website blocks the search, its fetching pauses as usual
-(see :doc:`/applications/sales/sales/products_prices/competitor_prices/websites`).
+:guilabel:`Retry` (on a not found or failed task) searches again, and the list action
+:guilabel:`Process Now` runs the selected tasks at once. If a website blocks the search, its
+fetching pauses as usual (see
+:doc:`/applications/sales/sales/products_prices/competitor_prices/websites`).
 
 .. screenshot:: ai-competitor-prices-product-finding
    :menu: Competitor Prices ‣ Listings ‣ Product Finding
@@ -162,14 +164,14 @@ Now` runs the selected tasks at once. If a website blocks the search, its fetchi
 Build a rule with AI
 ====================
 
-For a listing whose price cannot be read from the structured data of the page, click :guilabel:`Build
-Rule with AI` on the listing form. The AI:
+For a listing whose price cannot be read from the structured data of the page, click
+:guilabel:`Build Rule with AI` on the listing form. The AI:
 
 #. checks whether the page has structured product data (then no rule is needed);
 #. checks whether the website's rule already works on the page;
-#. otherwise asks the model for a rule, **audits** it (the selector must match, point to a number and
-   read the price the page shows), and, when other confirmed pages of the website exist, checks that
-   the rule also works there.
+#. otherwise asks the model for a rule, **audits** it (the selector must match, point to a number
+   and read the price the page shows), and, when other confirmed pages of the website exist, checks
+   that the rule also works there.
 
 A rule that works on several pages is saved as the **website's rule** (:guilabel:`Validated`)
 when the user the AI works for is a manager; otherwise it is saved as the listing's :guilabel:`Own
@@ -184,8 +186,8 @@ Repair broken listings
 
 When a listing becomes broken and :guilabel:`Repair Broken Listings with AI` is on, the listing is
 queued (:guilabel:`AI Repair Queued`). A scheduled job (*Competitor Prices: repair broken listings
-(AI)*, hourly) builds and audits a new rule as above and, if it works, confirms the listing again.
-A failed repair is noted on the listing (:guilabel:`AI Notes`) and not repeated. The number of repairs
+(AI)*, hourly) builds and audits a new rule as above and, if it works, confirms the listing again. A
+failed repair is noted on the listing (:guilabel:`AI Notes`) and not repeated. The number of repairs
 a website had today is shown as :guilabel:`AI Repairs Today` on its :guilabel:`Extraction Rule` tab;
 the daily cap keeps the cost and the load on the website in check.
 

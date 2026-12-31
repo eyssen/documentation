@@ -2,7 +2,7 @@
 Custom dashboards
 =================
 
-The *Dashboard* module (``dashboard``) adds a second, fully configurable dashboard application.
+The *Dashboard* app is a second, fully configurable dashboard application.
 Unlike the standard dashboards, custom dashboards are built record by record: each dashboard (or
 *board*) is a grid of *widgets* — charts, |KPIs|, tables, and shortcuts — that read live data from
 the database.
@@ -11,14 +11,15 @@ the database.
 .. |KPI| replace:: :abbr:`KPI (Key Performance Indicator)`
 
 .. note::
-   This documentation describes the *Dashboard* (``dashboard``) module. The standard, pre-configured
-   dashboards described in :doc:`../dashboards` are provided by a different application, which also
-   uses the name :guilabel:`Dashboards`.
+   To install the app, go to :menuselection:`Settings --> General Settings`, enable
+   :guilabel:`Dashboard` in the :guilabel:`Integrations` section, and click :guilabel:`Save`. The
+   standard, pre-configured dashboards described in :doc:`../dashboards` belong to a different app,
+   which also uses the name :guilabel:`Dashboards`.
 
 Access rights
 =============
 
-The module defines three access levels in the :guilabel:`Dashboard` category of a user's
+The app has three access levels in the :guilabel:`Dashboard` category of a user's
 :ref:`access rights <access-rights/users>`:
 
 - :guilabel:`User`: can open the dashboards they have been granted access to.

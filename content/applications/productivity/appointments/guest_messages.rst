@@ -13,8 +13,10 @@ work for every appointment type, including the restaurants of :doc:`table bookin
 </applications/sales/point_of_sale/restaurant/table_booking>`.
 
 .. note::
-   - SMS and WhatsApp are two separate, optional features of the Appointments app; an
-     administrator installs the one(s) needed from :menuselection:`Apps`. The emails are sent as
+   - SMS and WhatsApp are two separate options: enable :guilabel:`SMS Messages of Bookings` or
+     :guilabel:`WhatsApp Messages of Bookings` in the :guilabel:`Appointment` section of
+     :menuselection:`Settings --> Calendar`. The WhatsApp option also installs the website and the
+     WhatsApp messages. The emails are sent as
      before: the text messages are sent in addition to them.
    - SMS uses the SMS provider configured in the database (for example :doc:`Twilio
      </applications/marketing/sms_marketing/twilio>`).

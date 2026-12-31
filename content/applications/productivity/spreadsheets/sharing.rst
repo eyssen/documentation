@@ -26,7 +26,8 @@ Share frozen values
 ===================
 
 #. Select the cells and open the :guilabel:`Megosztás` ("Sharing") panel. To share everything, tick
-   :guilabel:`Minden munkalap, a rejtettek is` ("Every sheet, also the hidden ones").
+   :guilabel:`Minden munkalap rögzítése formázással és diagramokkal, a rejtett lapokkal együtt`
+   ("Freeze every sheet with formatting and charts, including the hidden sheets").
 #. Set the validity.
 #. To limit the link to one person, enter the ID of their contact in :guilabel:`Partnerazonosító`
    ("Contact ID"). They must then log in to the portal. Without it, the link is public.
@@ -121,7 +122,8 @@ Withdraw a link
 ===============
 
 The panel lists the links of the workbook. Click :guilabel:`Visszavonás` ("Withdraw") next to a
-link, or :guilabel:`Minden link visszavonása` ("Withdraw all links"). On the workbook form,
-:guilabel:`Revoke public links` does the same for all links. Archiving the workbook also ends them.
+link, or :guilabel:`A munkafüzet saját linkjeinek visszavonása` ("Withdraw the links of the
+workbook"). On the workbook form, :guilabel:`Revoke public links` does the same for all links.
+Archiving the workbook also ends them.
 
 Files that a recipient has already downloaded are not affected.

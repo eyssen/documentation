@@ -60,11 +60,12 @@ ticked by default:
 - :guilabel:`Filter Write`: they can only change the matching records;
 - :guilabel:`Filter Delete`: they can only delete the matching records.
 
-Build the condition with the editor. A condition on the current user, such as "the user is among
-the assignees", is typed in the :guilabel:`# Code editor` of the filter, shown in
-:ref:`developer mode <developer-mode>`, for example `[('user_ids', 'in', [user.id])]`. A filter
-that is not a valid condition of the model cannot be saved (*Invalid record filter on …*). A
-filter that cannot be applied for a user hides every record of the model from that user.
+Build the condition with the editor. A condition on the current user, such as "the user is among the
+assignees", is typed in the :guilabel:`# Code editor` of the filter, shown in :ref:`developer mode
+<developer-mode>`, for example `[('user_ids', 'in', [user.id])]`. The editor checks such a filter
+and counts the matching records with the values of the user who edits the role. A filter that is not
+a valid condition of the model cannot be saved (*Invalid record filter on …*). A filter that cannot
+be applied for a user hides every record of the model from that user.
 
 .. note::
    *Related fields may still show the name of a filtered record*: a document the member may read

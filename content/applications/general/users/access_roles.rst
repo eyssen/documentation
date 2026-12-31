@@ -51,9 +51,8 @@ old and the new values, for everyone or for the members of a role (see
 Install
 =======
 
-Go to :menuselection:`Settings --> Apps`, remove the :guilabel:`Apps` filter from the search bar,
-search for `Access Management`, and install the module whose description reads *Roles with
-inheritance that grant and remove access groups for users*.
+Go to :menuselection:`Settings --> General Settings`, enable :guilabel:`Access Management` in the
+:guilabel:`Permissions` section, and click :guilabel:`Save`.
 
 The restriction of journals, points of sale, projects, warehouses and sales teams is installed
 automatically with it when the matching application (Accounting or Invoicing, Point of Sale,

@@ -243,8 +243,9 @@ Cc and Bcc on email templates
 In the :guilabel:`Email Configuration` tab of an email template, the :guilabel:`Cc` field contains
 the comma-separated addresses that receive a carbon copy of the emails sent with the template.
 
-With the *Email CC and BCC* module (`mail_composer_cc_bcc`), a :guilabel:`Bcc` field is added under
-it, for blind carbon copy recipients, and default Cc and Bcc contacts can be set on the company. See
+When :guilabel:`Cc and Bcc in the Composer` is enabled in the :guilabel:`Emails` section of
+:menuselection:`Settings --> General Settings`, a :guilabel:`Bcc` field is added under it, for blind
+carbon copy recipients, and default Cc and Bcc contacts can be set on the company. See
 :ref:`discuss/chatter-cc-bcc`.
 
 .. note::

@@ -15,9 +15,9 @@ allow you to add conditions that must be met for the automation rule to run, e.g
 must be assigned to a specific salesperson, or the state of the record must not be
 :guilabel:`Draft`.
 
-Automation rules are provided by the *Automation Rules* module (`base_automation`). If the menu
-described below is not available, go to the :guilabel:`Apps` app, remove the :guilabel:`Apps` filter
-from the search bar, search for `Automation Rules`, and click :guilabel:`Activate`.
+If the menu described below is not available, go to the :guilabel:`Apps` app, remove the
+:guilabel:`Apps` filter from the search bar, search for `Automation Rules`, and click
+:guilabel:`Activate`.
 
 .. note::
    Managing automation rules requires :ref:`developer mode <developer-mode>` and the
@@ -53,8 +53,8 @@ To create an automation rule, proceed as follows:
    .. screenshot:: general-automation-rules-example-activity-conditions
       :menu: Settings ‣ Technical ‣ Automation ‣ Automation Rules
       :shows: Automation rule on the Sales Order model with trigger "After creation", delay 3 months,
-         an extra condition on the customer satisfaction field lower than 30%, and a "Create Activity"
-         action in the "Actions To Do" tab.
+         an extra condition on the customer satisfaction field lower than 30%, and a "Create
+         Activity" action in the "Actions To Do" tab.
       :highlight: The Trigger/Delay block and the extra condition.
       :data: Rule "Follow up unhappy customers"; activity type "To-Do".
       :module: base_automation, sale

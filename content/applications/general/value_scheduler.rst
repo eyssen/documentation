@@ -2,7 +2,7 @@
 Value scheduler
 ===============
 
-The *eYssen Value Scheduler* application (`value_scheduler`) changes the value of one field on many
+The *Value Scheduler* application changes the value of one field on many
 records at once, from a two-column CSV or Excel file, either immediately or at a date and time
 chosen in advance. Typical examples are price list tags that must be switched at the start of a
 promotion, or product attributes to be updated for a whole supplier catalog during the night.
@@ -11,8 +11,10 @@ Every operation relies on a **preset**, prepared once by an administrator, which
 and the field to update and how the records are found. The users then only have to upload a file.
 
 .. note::
-   The application requires the *Price List Validation by Tags* module
-   (`eyssen_product_pricelist_tag`), which is installed along with it.
+   To install the application, go to :menuselection:`Settings --> General Settings`, enable
+   :guilabel:`Scheduled Value Changes` in the :guilabel:`Integrations` section, and click
+   :guilabel:`Save`. The *Sales* app and the :guilabel:`Price List Validation by Tags` option are
+   installed along with it.
 
 .. _value-scheduler/access:
 
@@ -33,8 +35,8 @@ Import a file
 =============
 
 #. Open the :guilabel:`Value Scheduler` app, and, in the :guilabel:`Operations` menu, click the
-   operation to perform (e.g., :guilabel:`Pricelist Tag Update`). The list of the previous imports of
-   that operation is displayed.
+   operation to perform (e.g., :guilabel:`Pricelist Tag Update`). The list of the previous imports
+   of that operation is displayed.
 #. Click :guilabel:`New`, and upload the file in the :guilabel:`File` field.
 #. Select the :guilabel:`Run Mode`:
 

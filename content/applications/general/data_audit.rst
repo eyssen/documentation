@@ -2,9 +2,9 @@
 Data audit
 ==========
 
-The *Data Audit* module (`eyssen_data_audit`) provides a tool to check, and if needed repair, the
-consistency of the **inventory valuation** of storable products valued at average cost (AVCO). For
-every product, it compares three figures:
+The *data audit* is a tool to check, and if needed repair, the consistency of the **inventory
+valuation** of storable products valued at average cost (AVCO). For every product, it compares three
+figures:
 
 - the value of the *stock valuation layers* (the lines of the :guilabel:`Valuation` report of the
   Inventory app);
@@ -19,16 +19,12 @@ every delivery made afterwards was valued with a wrong average cost, and the sto
 matches the inventory valuation.
 
 .. note::
-   - To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the
-     :guilabel:`General Modules` section, enable :guilabel:`Data Audit`. The *Inventory*,
-     *Purchase*, and *Accounting* (automated inventory valuation) apps are required. The
-     :ref:`correction <data-audit/fix>` step additionally relies on the valuation change history
-     of the *Hungarian Accounting* module (`eyssen_l10n_hu_accountant`), which must be installed.
+   - To install the tool, go to :menuselection:`Inventory --> Configuration --> Settings`, enable
+     :guilabel:`Data Audit` in the :guilabel:`Valuation` section, and click :guilabel:`Save`. It
+     requires the *Purchase* app, which is installed along with it if needed.
    - The tool is reserved for users with the :guilabel:`Administration: Settings` access right. Its
      menu, :menuselection:`Settings --> Technical --> Data Audit --> Stock Valuation Audit`, is
      displayed in :ref:`developer mode <developer-mode>`.
-   - The titles of the audit views are displayed in Hungarian (*Készletérték Audit*), whatever the
-     language of the user.
 
 .. _data-audit/run:
 
@@ -72,7 +68,7 @@ The expected value is computed as follows:
    :shows: A draft stock valuation audit with the header buttons (Import References, Refresh, Fix Errors, View All, Print Errors), the date, the error count, the three totals with the accounting total in red, and the Products tab with two red product lines.
    :highlight: The header buttons and the "Error Count" field (red frames).
    :data: Audit dated today; 12 products, 2 of them with errors.
-   :module: eyssen_data_audit
+   :module: stock_valuation_audit
    :notes: English UI, light theme, 1440px width, developer mode enabled.
 
 .. _data-audit/reference-prices:
@@ -142,4 +138,4 @@ records.
 
 .. seealso::
    - :doc:`../inventory_and_mrp/inventory/product_management/inventory_valuation/using_inventory_valuation`
-   - :doc:`audit_log`
+   - :doc:`users/access_roles/audit_log`

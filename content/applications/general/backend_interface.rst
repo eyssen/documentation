@@ -2,31 +2,35 @@
 Backend interface
 =================
 
-Several eYssen and community modules change the look and the ergonomics of the back end (the
-interface used by internal users). This page describes what they add for the users, and how an
-administrator can adapt the appearance to the company.
+The back end (the interface used by internal users) can be adapted to the company and to the habits
+of each user. This page describes what the backend theme and the related options add for the users,
+and how an administrator can adapt the appearance to the company.
 
 .. _backend-interface/theme:
 
 eYssen backend theme
 ====================
 
-The *eYssen Backend Theme* module (`eyssen_backend_theme`) replaces the standard navigation of the
-back end and lets each company use its own colors.
+The *backend theme* adds an application bar, a search in the menus, a dark mode, and the colors of
+the company to the back end.
 
 .. note::
    The theme is installed automatically on every new database. On an existing database, go to
-   :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable
-   :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column
-   width <backend-interface/column-width>` modules described below, the :doc:`chatter placement
-   <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator
-   (`odoo_calculator_tool`).
+   :menuselection:`Settings --> General Settings`, enable :guilabel:`Backend Theme` in the
+   :guilabel:`Companies` section, and click :guilabel:`Save`.
+
+With the theme, three more options appear under :guilabel:`Backend Theme` in the same section. Each
+one is switched on separately, for all internal users:
+
+- :guilabel:`Remember Column Widths`: see :ref:`backend-interface/column-width`;
+- :guilabel:`Chatter Tools`: see :ref:`discuss/chatter-tools`;
+- :guilabel:`Full Size Dialogs`: see :ref:`backend-interface/dialog-size`.
 
 Home menu
 ---------
 
-Click the home menu icon (the colorful grid of squares), in the top-left corner, or press
-:kbd:`Alt` + :kbd:`H`, to open the home menu: a panel showing the icon and the name of every application the
+Click the home menu icon (the colorful grid of squares), in the top-left corner, or press :kbd:`Alt`
++ :kbd:`H`, to open the home menu: a panel showing the icon and the name of every application the
 user has access to. Click an application to open it, or click outside the icons to close the panel.
 
 A search field is displayed at the top of the home menu and is ready for typing as soon as the menu
@@ -42,8 +46,8 @@ highlighted one. The first press of :kbd:`Esc` clears the search, the next one c
    :data: Demo company "YourCompany HU", Sales app installed.
    :notes: English UI, dark theme, 1440px width, full window.
 
-The eYssen logo is displayed in the middle of the navigation bar. It disappears when the menus of the
-current application or the icons on the right of the bar need the room.
+The eYssen logo is displayed in the middle of the navigation bar. It disappears when the menus of
+the current application or the icons on the right of the bar need the room.
 
 Apps bar
 --------
@@ -77,9 +81,9 @@ Reload the page to apply the change.
 
 .. screenshot:: general-backend-interface-appsbar-positions
    :menu: Avatar ‣ Preferences
-   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large, Right Small, Right Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Placement" fields.
+   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large, Right Small, Right Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Placement" fields ("Full Size Dialogs" and "Chatter Tools" are enabled in the settings).
    :highlight: The "Appsbar Position" field (red frame).
-   :module: eyssen_backend_theme, muk_web_dialog, muk_web_chatter
+   :module: web_backend_theme
    :notes: English UI, light theme, crop to the dialog.
 
 .. screenshot:: general-backend-interface-left-large
@@ -87,7 +91,7 @@ Reload the page to apply the change.
    :shows: The quotations list with the apps bar in "Left Large" position: application icons and names on the left, the current application highlighted, and the company image at the bottom of the bar.
    :highlight: The apps bar (red frame).
    :data: Demo company "YourCompany HU" with a company logo used as apps bar image.
-   :module: eyssen_backend_theme
+   :module: web_backend_theme
    :notes: English UI, light theme, 1440px width, full window.
 
 Company appearance
@@ -96,17 +100,19 @@ Company appearance
 To adapt the theme to the company, go to :menuselection:`Settings --> General Settings`, and scroll
 down to the :guilabel:`Companies` section:
 
+- :guilabel:`Browser Icon`: upload the icon displayed on the browser tab while working in the back
+  end. The setting is company-specific, and is available without the theme. The website has its own
+  icon.
 - :guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the
   bottom of the apps bar in the :guilabel:`Left Large` and :guilabel:`Right Large` positions. The
-  setting is company-specific; when the theme is installed, the image and the :guilabel:`Favicon` of
-  each company are initialized with the eYssen default images.
-- :guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`,
+  setting is company-specific; when the theme is installed, the image of each company is initialized
+  with the eYssen logo.
+- :guilabel:`Backend Theme Colors`: pick the :guilabel:`Brand`, :guilabel:`Primary`,
   :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The
   brand color replaces the standard brand color (e.g., in the navigation bar), the primary color is
   used for the main buttons and the links, and the four others for the corresponding badges, alerts,
   and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is
-  a deep blue (`#093f7d`); databases that were using the former red primary color switched to the
-  blue one, unless the color had been customized.
+  a deep blue (`#093f7d`).
 
 Click :guilabel:`Save`. The style sheets of the back end are regenerated with the new colors, and
 the page reloads.
@@ -114,17 +120,16 @@ the page reloads.
 .. note::
    - The colors are stored on the company, but they are applied to the whole database: the colors
      saved last are the ones in use for all companies.
-   - The :guilabel:`Favicon` field is not used yet.
    - On a new database, the colors of the email layout (:guilabel:`Document Layout`) are also set
      to the theme: ink for the header, deep blue for the buttons. They can be changed afterwards
      in the same settings.
 
 .. screenshot:: general-backend-interface-theme-settings
    :menu: Settings ‣ General Settings ‣ Companies section
-   :shows: The "Backend Theme Appearance" setting with the Appsbar Image and Favicon image fields, and the "Backend ThemeColors" setting with the six color pickers.
-   :highlight: The two setting blocks (red frame).
-   :module: eyssen_backend_theme
-   :notes: English UI, light theme, 1440px width, crop to the two blocks.
+   :shows: The "Browser Icon" setting, the ticked "Backend Theme" option, the "Backend Theme Appearance" setting with the Appsbar Image, the "Backend Theme Colors" setting with the six color pickers, and the "Remember Column Widths", "Chatter Tools" and "Full Size Dialogs" options.
+   :highlight: The "Backend Theme Appearance" and "Backend Theme Colors" settings (red frames).
+   :module: web_backend_theme
+   :notes: English UI, light theme, 1440px width, crop to the Companies section.
 
 .. _backend-interface/color-scheme:
 
@@ -141,15 +146,14 @@ The back end comes in a light and a dark version. Each user chooses their own:
   back end follows the light or dark setting of the operating system or the browser.
 
 The choice is stored on the user, so it follows them from one computer to the other. When the theme
-is installed on a database, the dark version is set for all the existing users and becomes the
-default for the new users. On a database where the theme was already running before the dark version
-became the default, the users keep the light version until they change it, and so do the new users.
+is installed on a database, the light version is set for all the existing users and is the default
+for the new users.
 
 The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the
-bill of materials selector, the knowledge editor, the pop-ups of the HTML editor (command menu, table picker, link pop-up), the
-tooltips and the calendar colors. The body of
-an email template is displayed on a light "paper", so that the text and the colors of the message
-stay readable, as the recipient will see them.
+bill of materials selector, the knowledge editor, the pop-ups of the HTML editor (command menu,
+table picker, link pop-up), the tooltips and the calendar colors. The body of an email template is
+displayed on a light "paper", so that the text and the colors of the message stay readable, as the
+recipient will see them.
 
 .. note::
    The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website,
@@ -162,7 +166,7 @@ stay readable, as the recipient will see them.
    :shows: The quotations list in dark mode, with the top bar showing the "Switch to light mode" button.
    :highlight: The color scheme button in the top bar (red frame).
    :data: Demo company "YourCompany HU".
-   :module: eyssen_backend_theme
+   :module: web_backend_theme
    :notes: English UI, dark theme, 1440px width, full window.
 
 .. _backend-interface/login:
@@ -181,35 +185,35 @@ login page is the one of the website and keeps the design of the website.
    :highlight: The whole login card (red frame).
    :notes: English UI, 1440px width, database without the website.
 
-Recipients of a message
------------------------
-
-In the chatter, clicking the :icon:`fa-envelope-o` (:guilabel:`envelope`) icon of a message lists
-the recipients who were notified by email. With the theme installed, the email address of each
-recipient is displayed next to their name.
-
 .. _backend-interface/dialog-size:
 
 Dialog size
 ===========
 
-With the *MuK Dialog* module (`muk_web_dialog`), pop-up windows (dialogs) can be displayed in
-full-screen mode:
+Pop-up windows (dialogs) can be displayed in the full size of the window. To let the users do it, go
+to :menuselection:`Settings --> General Settings`, enable :guilabel:`Full Size Dialogs` in the
+:guilabel:`Companies` section, and click :guilabel:`Save`. The option requires the :ref:`backend
+theme <backend-interface/theme>`. Then:
 
-- click the :icon:`fa-expand` (:guilabel:`expand`) icon in the header of a dialog to enlarge it to
-  the whole window, and the :icon:`fa-compress` (:guilabel:`compress`) icon to restore it;
-- to choose the initial state of all dialogs, click the profile avatar, select
-  :guilabel:`Preferences`, and set :guilabel:`Dialog Size` to :guilabel:`Minimize` (default) or
-  :guilabel:`Maximize`.
+- click the :icon:`fa-expand` :guilabel:`(Full size)` icon in the header of a dialog to enlarge it
+  to the whole window, and the :icon:`fa-compress` icon, at the same place, to restore it. On
+  dialogs that can also open their record in the main window, the button for that shows the
+  :icon:`fa-external-link` icon;
+- to choose the size all dialogs start with, click the profile avatar, select
+  :guilabel:`Preferences`, and set :guilabel:`Dialog Size` to :guilabel:`Normal` (default) or
+  :guilabel:`Full size`.
 
 .. _backend-interface/column-width:
 
 Column widths in list views
 ===========================
 
-With the *List View Column width Adjustment* module (`web_listview_column_width_cr`), the width
-given to a column of a list view is remembered: drag the right border of a column header to resize
-the column, and the same width is applied the next time a list of the same model is displayed.
+The width given to a column of a list view can be remembered. Go to :menuselection:`Settings -->
+General Settings`, enable :guilabel:`Remember Column Widths` in the :guilabel:`Companies` section,
+and click :guilabel:`Save`. The option requires the :ref:`backend theme <backend-interface/theme>`.
+
+Drag the right border of a column header to resize the column: the same width is applied the next
+time a list of the same model is displayed.
 
 .. note::
    The widths are stored in the browser, per model and per field. They are therefore specific to
@@ -221,22 +225,35 @@ Quick creation disabled in many2one fields
 ==========================================
 
 When typing a new value in a many2one field (e.g., a customer on a quotation), eYssen normally
-offers :guilabel:`Create "value"`, which creates the record at once with just a name. With the
-*Disable Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one
-fields, to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains,
-which opens the full creation form.
+offers :guilabel:`Create "value"`, which creates the record at once with just a name. To avoid
+incomplete contacts, products, etc., go to :menuselection:`Settings --> General Settings`, enable
+:guilabel:`No Quick Creation` in the :guilabel:`Integrations` section, and click :guilabel:`Save`.
+Only :guilabel:`Create and edit...` remains, which opens the full creation form.
+
+.. _backend-interface/background-jobs:
+
+Long exports and printing in the background
+===========================================
+
+Exporting a long list or printing many documents can take minutes. Two options of the
+:guilabel:`Integrations` section of the :guilabel:`General Settings` let the user go on working in
+the meantime, and announce the file when it is ready to download:
+
+- :guilabel:`Export of Long Lists in the Background`;
+- :guilabel:`Printing of Many Documents in the Background`.
+
+See :doc:`/applications/essentials/background_jobs` for the use and the thresholds.
 
 .. _backend-interface/clickable-tags:
 
 Clickable tags
 ==============
 
-The *Clickable Many2many Tags Widget* module (`widget_many2many_clickable`) provides a variant of
-the tags field in which clicking a tag opens the form of the corresponding record. It is used, for
-example, by the eYssen return merchandise (RMA) forms to jump from a tag to the linked document.
-In other tags fields, clicking a tag keeps its standard behavior.
+On some forms, clicking a tag of a tags field opens the form of the corresponding record. This is
+the case, for example, on the return merchandise (RMA) forms, to jump from a tag to the linked
+document. In other tags fields, clicking a tag keeps its standard behavior.
 
 .. seealso::
-   - :doc:`eyssen_erp_settings`
+   - :doc:`optional_features`
    - :doc:`../productivity/discuss/chatter`
    - :doc:`../essentials/keyboard_shortcuts`

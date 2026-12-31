@@ -48,7 +48,7 @@ are never changed. The coordinates of a single contact can also be computed from
 .. note::
    The :guilabel:`Geolocate addresses` button uses the service chosen in the :doc:`geolocation
    settings <integrations/geolocation>`. The feature must be enabled in :menuselection:`Settings
-   --> General Settings --> Integrations --> Geo Localization`.
+   --> General Settings --> Integrations --> Geolocation`.
 
 Map provider
 ============

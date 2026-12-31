@@ -51,6 +51,29 @@ create, change, confirm, cancel or delete them. The refusals read:
 - *You cannot change …: it belongs to …, which is limited to certain roles. You can read it, but
   only a user allowed on … can change it. Ask your administrator for such a role.*
 
+.. _access-roles/resource-list-only:
+
+Hide from lists only
+--------------------
+
+As soon as :guilabel:`Allowed Roles` holds a role, the :guilabel:`Hide from Lists Only` checkbox is
+displayed next to it. It is unticked by default. With the box ticked, the restriction is lighter:
+
+  *The record and its documents are left out of the lists and reports of the other users, but they
+  can still open a document through a link or another document, and work with it. Otherwise they
+  have no access to the documents at all.*
+
+Use it to keep the lists of the users short, not to protect confidential documents. The
+:guilabel:`Effect` line then counts the users who see the record in their lists: *With this list, …
+internal users see it in their lists and … do not (administrators not counted).* The table of
+documents described below is not displayed while the box is ticked.
+
+.. note::
+   - On a **point of sale**, only the point of sale itself is left out of the lists of the other
+     users. They can still open its sessions, and its orders, payments and sessions stay in their
+     lists and reports.
+   - Only administrators see and set the checkbox. It is not copied when the record is duplicated.
+
 .. _access-roles/coverage:
 
 What a restriction applies to

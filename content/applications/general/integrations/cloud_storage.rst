@@ -239,12 +239,15 @@ eYssen configuration
 Attachment object storage (server-wide)
 =======================================
 
-The *Attachment Object Storage* module stores **all** the attachment files of a database in an
-S3-compatible bucket (for example, OCI Object Storage, Amazon S3, or MinIO), whatever the
-application, instead of the cloud storage providers above. It is meant for installations where the
-server has no durable file storage, so that a server restart cannot lose any file. It has no menu
-or setting in the database: it is configured by the system administrator or the hosting provider in
-the configuration file of the server, and, without that configuration, the module changes nothing.
+The object storage keeps **all** the attachment files of a database in an S3-compatible bucket (for
+example, OCI Object Storage, Amazon S3, or MinIO), whatever the application, instead of the cloud
+storage providers above. It is meant for installations where the server has no durable file storage,
+so that a server restart cannot lose any file. To install it, activate the :ref:`developer mode
+<developer-mode>`, go to :menuselection:`Settings --> General Settings`, enable
+:guilabel:`Attachments in Object Storage` in the :guilabel:`Performance` section, and click
+:guilabel:`Save`. The bucket itself is configured by the system administrator or the hosting
+provider in the configuration file of the server; without that configuration, the option changes
+nothing.
 
 The files are stored in the bucket under the name of the database. The local file storage of the
 server stays in use as a cache: the files are written to both places, and read from the bucket when
@@ -278,12 +281,12 @@ The following options are set in the configuration file of the server (`odoo.con
 
 .. note::
    - After a change of the size or file type options, the existing attachments stay where they are
-     until the system administrator moves them with the rebalance function of the module (run from
+     until the system administrator moves them with the rebalance function of the storage (run from
      the server shell, in batches that can be interrupted and run again).
-   - The module cannot be uninstalled while the object storage is configured, as the attachment files
-     of the database are in the bucket: an error message says so.
+   - The option cannot be switched off while the object storage is configured, as the attachment
+     files of the database are in the bucket: an error message says so.
    - The standard backup of a database from the database manager copies the local file storage,
-     which may be only a partial cache. The module provides a backup function that writes the usual
-     backup archive (database dump and file storage) with the files read from the bucket; the archive can be restored in the standard
-     way. The function reads the database through a read-only connection, so it can be run against a
-     standby database server.
+     which may be only a partial cache. The object storage has a backup function that writes the
+     usual backup archive (database dump and file storage) with the files read from the bucket; the
+     archive can be restored in the standard way. The function reads the database through a
+     read-only connection, so it can be run against a standby database server.

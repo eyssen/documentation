@@ -12,8 +12,10 @@ EPL, ESC/POS) to label printers.
 
 .. note::
    A `PrintNode <https://www.printnode.com>`_ account, with the client installed on the computers
-   the printers are connected to, is required. Once the feature is installed (see
-   :doc:`apps_modules`), a :guilabel:`PrintNode` application appears in the main menu.
+   the printers are connected to, is required. To install the feature, go to
+   :menuselection:`Settings --> General Settings`, enable :guilabel:`PrintNode` in the
+   :guilabel:`Integrations` section, and click :guilabel:`Save`. A :guilabel:`PrintNode` application
+   then appears in the main menu.
 
 Access rights
 =============

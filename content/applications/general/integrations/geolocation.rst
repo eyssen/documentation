@@ -2,7 +2,7 @@
 Geolocation
 ===========
 
-The *Geo Localization* feature computes the geographic coordinates (latitude and longitude) of
+The *Geolocation* feature computes the geographic coordinates (latitude and longitude) of
 contacts from their address.
 
 .. screenshot:: general-geolocation-partner-tab
@@ -14,7 +14,7 @@ contacts from their address.
    :notes: English UI, crop to the tab.
 
 To use the feature, open the :guilabel:`Settings` app, and, under the :guilabel:`Integrations`,
-section, activate :guilabel:`Geo Localization`. Then, choose between using the OpenStreetMap or
+section, activate :guilabel:`Geolocation`. Then, choose between using the OpenStreetMap or
 Google Places API.
 
 Once the feature is enabled, open a contact, go to the :guilabel:`Partner Assignment` tab, and click
@@ -44,7 +44,7 @@ To use it, select :guilabel:`Google Place Map` and enter your :ref:`API Key
 
 .. screenshot:: general-geolocation-google-key
    :menu: Settings ‣ General Settings ‣ Integrations
-   :shows: The "Geo Localization" setting with "Google Place Map" selected and the API Key field.
+   :shows: The "Geolocation" setting with "Google Place Map" selected and the API Key field.
    :highlight: The API Key field.
    :module: base_geolocalize
    :notes: English UI, crop to the setting; blur the key.

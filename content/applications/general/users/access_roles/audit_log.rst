@@ -321,8 +321,8 @@ What the log does not record
    - **A Modify line names no record**: it shows the :guilabel:`Record ID`. The name of the record
      is on its :guilabel:`Create` and :guilabel:`Delete` lines.
    - **The log protects against changes in the application, not against the database owner.** A
-     person with direct access to the database can change or delete lines, and uninstalling the
-     Access Management module deletes the whole log.
+     person with direct access to the database can change or delete lines, and switching off Access
+     Management deletes the whole log.
 
 .. seealso::
    - :doc:`roles_and_users`

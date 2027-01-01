@@ -15,7 +15,8 @@ Access rights
 The :guilabel:`Knowledge` category of the :ref:`access rights <access-rights/users>` offers two
 levels:
 
-- :guilabel:`User`: can read all pages, create pages, and edit the pages they created.
+- :guilabel:`User`: can create pages, read the pages to which they have access, and edit their own
+  pages and those for which they have the :guilabel:`Write` right.
 - :guilabel:`Manager`: can additionally manage spaces, all pages, and the app's configuration.
 
 Spaces
@@ -129,15 +130,11 @@ open it and who can edit it:
 The author of the page, the managers, and the users with the :guilabel:`Write` right can edit it. The
 base access :guilabel:`Full edit` alone does not let other users edit the page: give them the
 :guilabel:`Write` right. Only the author and the managers can change the access of a page or move it
-under another page.
+under another page. If pages of other people under it inherit its access, only a manager can do so.
 
 A page that a user cannot open does not appear in the page tree, in the search, or in the AI answers,
-and its link, attachments, and comments cannot be opened either.
-
-.. important::
-   Hidden pages are protected from version 18.0.1.2.0 of the *Knowledge* module. In earlier versions,
-   every user of the app can open every page, whatever its settings are. Update the module before you
-   store confidential information in the app.
+and its link, attachments, and comments cannot be opened either. Where another page refers to it, the
+user sees :guilabel:`Restricted page` instead of its title.
 
 Depending on these settings, the page belongs to one of three sections, displayed in the
 :guilabel:`Page settings`:

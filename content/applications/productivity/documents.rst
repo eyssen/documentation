@@ -70,8 +70,9 @@ To create a folder, open the menu of an existing folder in the tree and click :g
 Folder`. You need the :guilabel:`Editor` or :guilabel:`Owner` role there. A manager creates a new
 common folder under :menuselection:`New --> New Top Level Folder`.
 
-The same menu contains :guilabel:`Rename`, :guilabel:`Move`, :guilabel:`Access`, :guilabel:`Add to
-Favorites`, :guilabel:`Download` and :guilabel:`Move to Trash`, as far as your role allows them.
+The same menu contains :guilabel:`Rename`, :guilabel:`Move`, :guilabel:`Access`, :guilabel:`Share with
+a Link`, :guilabel:`Add to Favorites`, :guilabel:`Download` and :guilabel:`Move to Trash`, as far as
+your role allows them.
 
 .. _documents/upload:
 
@@ -163,9 +164,53 @@ have access. :guilabel:`History of the Rights` shows who changed what.
 To share something from :guilabel:`My folder`, create a subfolder in it and give access to that one.
 The others find it under :guilabel:`Shared with me`.
 
-.. note::
-   Folders are for internal users. To give a file to a customer or a vendor, send a copy as an
-   attachment of a message on a record.
+The roles are for internal users. To show a file or a folder to a customer, a vendor or anybody else
+outside, :ref:`share it with a link <documents/share-link>`.
+
+.. _documents/share-link:
+
+Share with a link
+-----------------
+
+With a link, people without a user account can open one file or one folder in their browser.
+
+#. Select the file and click :guilabel:`Share with a Link` above the list, in the right-click menu or
+   in the :guilabel:`Details`. For a folder, use the same entry in the menu of the folder. You need
+   the right to change the file, or the :guilabel:`Owner` role of the folder.
+#. Choose in :guilabel:`Works until` the last day of the link: 30 days from now by default, one year
+   at most.
+#. Enter a :guilabel:`Password (optional)` of at least 8 characters, and send it separately from the
+   link.
+#. Switch on :guilabel:`Allow download` if people may save the files. What they can see they can also
+   keep, even without the download.
+#. Click :guilabel:`Create Link`, then :guilabel:`Copy Link`, and send the link. Copy it right away:
+   it cannot be shown again. If it is lost, create a new one.
+
+.. screenshot:: productivity-documents-share
+   :menu: Documents ‣ Documents ‣ (menu of a folder) ‣ Share with a Link
+   :shows: The Share with a Link window of a folder: the last day, the optional password, the Allow download switch and the Create Link button, and below them an active link with a password and download allowed, with the Change Password and Revoke buttons.
+   :highlight: The Create Link button and the active link (red frames).
+   :data: Common folder "Brochures" with one active link.
+   :module: document_management
+   :notes: English UI, light theme, crop to the dialog.
+
+The link of a folder shows all its files, also those that are added later. It includes the
+subfolders of which the person who created the link is an owner, too. Visitors can open the files in
+the viewer, and download them if that is allowed. They cannot change anything.
+
+Under :guilabel:`Active links`, the same window lists the links that still work: who created them,
+until when they work, and how often and when they were last opened. There you can:
+
+- click :guilabel:`Set Password` or :guilabel:`Change Password`: whoever has the page open has to
+  enter the new one;
+- click :guilabel:`Revoke`: nobody can open the link any more.
+
+A link also ends for good when the file or folder is moved or put into the trash, and when the person
+who created it loses the right to share it or is archived. Visitors then see :guilabel:`This link
+does not work`. After ten wrong passwords, a link with a password is locked for 15 minutes.
+
+Editors and owners see in the :guilabel:`Details` of a shared file or folder that :guilabel:`People
+outside can open this through a link.` The history shows who created or revoked a link.
 
 Take over a folder
 ------------------

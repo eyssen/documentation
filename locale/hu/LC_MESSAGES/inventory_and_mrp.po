@@ -10242,10 +10242,6 @@ msgstr ":ref:`accounting/invoice-from-delivery/options`"
 msgid "Payment-gated delivery"
 msgstr "Fizetéshez kötött szállítás"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:5
-msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
-msgstr "Előre fizetéses értékesítési folyamatoknál — proforma számla, előleg vagy bármilyen más „fizess előbb, szállíts később” jellegű megállapodás esetén — az árunak fizikailag nem szabad elhagynia a raktárt, mielőtt a pénz ténylegesen megérkezett. A **fizetéshez kötött szállítás** mindaddig visszatartja egy értékesítési rendelés kimenő szállítását, amíg a rendelés nincs kifizetve: a szállítás nem érvényesíthető, és a fizetési feltételtől függően a készlete felszabadul vagy lefoglalva marad. A visszatartás automatikusan feloldódik, amint minden számla kiegyenlítésre kerül. Egy jogosultsággal rendelkező felhasználó továbbra is felülbírálhatja a visszatartást és korábban is elindíthatja a szállítást, a felülbírálást pedig az üzenőfal rögzíti."
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:14
 msgid ":doc:`delivery_payment` — restricting payment methods per delivery method"
 msgstr ":doc:`delivery_payment` — fizetési módok korlátozása szállítási módonként"
@@ -10338,35 +10334,23 @@ msgstr "A transzfer :guilabel:`Felfüggesztés` kapcsolója (lásd: :doc:`../war
 msgid "Automatic release when the order is paid"
 msgstr "Automatikus feloldás a rendelés kifizetésekor"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:118
-msgid "If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
-msgstr "Ha egy fizetést később visszafordítanak, így a számla már nem számít kifizetettnek, a rendelés még el nem végzett szállításai ismét visszatartásra kerülnek, kivéve, ha valaki kézzel oldotta fel őket."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:122
-msgid ":guilabel:`In Payment` counts as paid: the full amount has been registered, only the reconciliation with the bank statement is pending. A **partial** payment never releases the hold."
-msgstr "A :guilabel:`Kiegyenlítés alatt` állapot kifizetettnek számít: a teljes összeget rögzítették, csak a bankkivonattal való egyeztetés van hátra. A **részleges** fizetés soha nem oldja fel a visszatartást."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:126
-msgid "Only the existing invoices are checked, not the amount of the order. If a down payment invoice covers a part of the order and is fully paid, the whole delivery is released."
-msgstr "Csak a meglévő számlákat ellenőrzi a rendszer, a rendelés összegét nem. Ha egy előlegszámla a rendelés egy részét fedezi, és teljesen ki van fizetve, a teljes szállítás feloldásra kerül."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:140
 msgid "Release a delivery before payment"
 msgstr "Szállítás feloldása fizetés előtt"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:132
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:142
 msgid "Sometimes a delivery needs to ship before the order is fully paid, for example for a trusted customer. Users in the :guilabel:`Deliver without payment` group see the :guilabel:`Release for delivery` button on a held transfer. After a confirmation, the hold is lifted, and the chatter records who released the delivery and when."
 msgstr "Néha a szállítást a rendelés teljes kifizetése előtt kell elindítani, például egy megbízható vevő esetében. A :guilabel:`Szállítás fizetés nélkül` csoport felhasználói a visszatartott transzferen látják a :guilabel:`Szállításra feloldás` gombot. Megerősítés után a visszatartás feloldódik, és az üzenőfal rögzíti, hogy ki és mikor oldotta fel a szállítást."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:137
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:147
 msgid "A delivery released by hand is not held again, even if the order is still unpaid."
 msgstr "A kézzel feloldott szállítás nem kerül újra visszatartásra, akkor sem, ha a rendelés még nincs kifizetve."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:144
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:154
 msgid "Backorders"
 msgstr "Hátralékok"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:146
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:156
 msgid "If a delivery is shipped partially and a backorder is created for the rest while the order is still unpaid, the backorder is held too, even if the original transfer was released by hand. Its stock follows the :guilabel:`Stock before payment` choice of the payment term."
 msgstr "Ha egy szállítást részben kiszállítanak, és a fennmaradó részre hátralék jön létre, miközben a rendelés még nincs kifizetve, a hátralék is visszatartásra kerül, akkor is, ha az eredeti transzfert kézzel oldották fel. A készlete a fizetési feltétel :guilabel:`Készlet fizetés előtt` választását követi."
 
@@ -28726,10 +28710,6 @@ msgstr "Lépjen a :menuselection:`Értékesítés --> Konfiguráció --> Beáll�
 msgid "When :guilabel:`Deliveries Wait for the Payment` is switched off in the settings, the held deliveries can be shipped."
 msgstr "Ha :guilabel:`A szállítás megvárja a fizetést` ki van kapcsolva a beállításokban, a visszatartott szállítások elküldhetők."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:113
-msgid "An order counts as paid once every posted customer invoice linked to it reaches the payment status :guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are left out: the order waits for the payment of the invoice that replaces them. The held deliveries are then released automatically, and the stock is reserved if it was not."
-msgstr "Egy rendelés akkor számít kifizetettnek, ha a hozzá kapcsolódó minden könyvelt vevői számla fizetési állapota :guilabel:`Kifizetve` vagy :guilabel:`Fizetés folyamatban`. A jóváírással teljesen sztornózott számlák kimaradnak: a rendelés az azokat helyettesítő számla kifizetésére vár. Ekkor a visszatartott szállítások automatikusan feloldódnak, és ha még nem volt, a készlet lefoglalásra kerül."
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:39
 msgid "A further strategy, :guilabel:`Priority`, takes stock from the locations in the order of a number that is set on each location. It has to be enabled first, see :doc:`../warehouses_storage/locations_and_picking`."
 msgstr "Egy további stratégia, a :guilabel:`Prioritás`, a készletet a lokációkból a minden lokáción beállított szám sorrendjében veszi ki. Először be kell kapcsolni, lásd: :doc:`../warehouses_storage/locations_and_picking`."
@@ -30177,6 +30157,61 @@ msgstr ":guilabel:`Szállítás előrehaladása`, a :guilabel:`Szállítás` sza
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates.rst:32
 msgid ":guilabel:`Delivery Progress on the Portal`, in the :guilabel:`Quotations & Orders` section: the same information for the customers on the portal. It also installs the *Website* app and switches on :guilabel:`Delivery Progress`."
 msgstr ":guilabel:`Szállítás állapota a portálon`, az :guilabel:`Ajánlatok és rendelések` szakaszban: ugyanezek az adatok az ügyfelek számára a portálon. A *Weboldal* alkalmazást is telepíti, és bekapcsolja a :guilabel:`Szállítás előrehaladása` beállítást."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:5
+msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically as soon as the money received covers the whole order. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
+msgstr "Előre fizetéses értékesítési folyamatoknál — proforma számla, előleg vagy bármilyen más „fizess előbb, szállíts később” jellegű megállapodás esetén — az árunak fizikailag nem szabad elhagynia a raktárt, mielőtt a pénz ténylegesen megérkezett. A **fizetéshez kötött szállítás** mindaddig visszatartja egy értékesítési rendelés kimenő szállítását, amíg a rendelés nincs kifizetve: a szállítás nem érvényesíthető, és a fizetési feltételtől függően a készlete felszabadul vagy lefoglalva marad. A visszatartás automatikusan feloldódik, amint a beérkezett pénz a teljes rendelést fedezi. Egy jogosultsággal rendelkező felhasználó továbbra is felülbírálhatja a visszatartást és korábban is elindíthatja a szállítást, a felülbírálást pedig az üzenőfal rögzíti."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:113
+msgid "An order counts as paid once the money received for it reaches the total of the order. The program adds up the payments of its invoices and down payment invoices, and the online payments that are not on an invoice yet. An order that was paid online in full is therefore released without an invoice. The held deliveries are then released automatically, and the stock is reserved if it was not."
+msgstr "Egy rendelés akkor számít kifizetettnek, ha a rá beérkezett pénz eléri a rendelés végösszegét. A program összeadja a számláira és előlegszámláira érkezett fizetéseket, valamint azokat az online fizetéseket, amelyek még nem szerepelnek számlán. Az online teljesen kifizetett rendelés ezért számla nélkül is feloldódik. A visszatartott szállítások ekkor automatikusan felszabadulnak, és a készlet lefoglalásra kerül, ha addig nem volt lefoglalva."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:119
+msgid "A paid down payment invoice that covers only a part of the order does not release the delivery. The rest has to arrive first."
+msgstr "Az a kifizetett előlegszámla, amely a rendelésnek csak egy részét fedezi, nem oldja fel a szállítást. Előbb a fennmaradó összegnek is be kell érkeznie."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:123
+msgid ":guilabel:`In Payment` counts as paid: the amount has been registered, only the reconciliation with the bank statement is pending. Differences from cash rounding do not hold the delivery."
+msgstr "A :guilabel:`Kiegyenlítés alatt` állapot kifizetettnek számít: az összeget rögzítették, csak a bankkivonattal való egyeztetés van hátra. A készpénzkerekítésből adódó eltérés nem tartja vissza a szállítást."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:126
+msgid "If the money is no longer enough later, for example because a payment is reversed or the order becomes larger, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
+msgstr "Ha a pénz később már nem elég, például mert egy fizetést visszafordítanak vagy a rendelés összege megnő, a rendelés még nem teljesített szállításai ismét visszatartásra kerülnek, kivéve ha valaki kézzel oldotta fel őket."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:130
+msgid "Credit notes change the amount that is expected:"
+msgstr "A jóváíró számlák megváltoztatják a várt összeget:"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:132
+msgid "a credit note for returned goods or for a price reduction lowers it;"
+msgstr "a visszaküldött árura vagy árengedményre kiállított jóváíró számla csökkenti;"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:133
+msgid "a credit note for half of the price or more, on goods that are not delivered yet, counts as a cancellation of these goods. They stay held until they are removed from the transfer;"
+msgstr "a még le nem szállított árura kiállított, az ár felét elérő vagy meghaladó jóváíró számla az áru lemondásának számít. Ez az áru visszatartva marad, amíg el nem távolítják az átadásból;"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:135
+msgid "a credited down payment counts as money that was given back."
+msgstr "a jóváírt előleg visszaadott pénznek számít."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:137
+msgid "Deliveries that had been released before the program was updated to this rule stay released."
+msgstr "Azok a szállítások, amelyeket még azelőtt oldottak fel, hogy a program erre a szabályra frissült, feloldva maradnak."
+
+#~ msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
+#~ msgstr "Előre fizetéses értékesítési folyamatoknál — proforma számla, előleg vagy bármilyen más „fizess előbb, szállíts később” jellegű megállapodás esetén — az árunak fizikailag nem szabad elhagynia a raktárt, mielőtt a pénz ténylegesen megérkezett. A **fizetéshez kötött szállítás** mindaddig visszatartja egy értékesítési rendelés kimenő szállítását, amíg a rendelés nincs kifizetve: a szállítás nem érvényesíthető, és a fizetési feltételtől függően a készlete felszabadul vagy lefoglalva marad. A visszatartás automatikusan feloldódik, amint minden számla kiegyenlítésre kerül. Egy jogosultsággal rendelkező felhasználó továbbra is felülbírálhatja a visszatartást és korábban is elindíthatja a szállítást, a felülbírálást pedig az üzenőfal rögzíti."
+
+#~ msgid "If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
+#~ msgstr "Ha egy fizetést később visszafordítanak, így a számla már nem számít kifizetettnek, a rendelés még el nem végzett szállításai ismét visszatartásra kerülnek, kivéve, ha valaki kézzel oldotta fel őket."
+
+#~ msgid ":guilabel:`In Payment` counts as paid: the full amount has been registered, only the reconciliation with the bank statement is pending. A **partial** payment never releases the hold."
+#~ msgstr "A :guilabel:`Kiegyenlítés alatt` állapot kifizetettnek számít: a teljes összeget rögzítették, csak a bankkivonattal való egyeztetés van hátra. A **részleges** fizetés soha nem oldja fel a visszatartást."
+
+#~ msgid "Only the existing invoices are checked, not the amount of the order. If a down payment invoice covers a part of the order and is fully paid, the whole delivery is released."
+#~ msgstr "Csak a meglévő számlákat ellenőrzi a rendszer, a rendelés összegét nem. Ha egy előlegszámla a rendelés egy részét fedezi, és teljesen ki van fizetve, a teljes szállítás feloldásra kerül."
+
+#~ msgid "An order counts as paid once every posted customer invoice linked to it reaches the payment status :guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are left out: the order waits for the payment of the invoice that replaces them. The held deliveries are then released automatically, and the stock is reserved if it was not."
+#~ msgstr "Egy rendelés akkor számít kifizetettnek, ha a hozzá kapcsolódó minden könyvelt vevői számla fizetési állapota :guilabel:`Kifizetve` vagy :guilabel:`Fizetés folyamatban`. A jóváírással teljesen sztornózott számlák kimaradnak: a rendelés az azokat helyettesítő számla kifizetésére vár. Ekkor a visszatartott szállítások automatikusan feloldódnak, és ha még nem volt, a készlet lefoglalásra kerül."
 
 #~ msgid "Go to :menuselection:`Sales --> Configuration --> Settings`. In the :guilabel:`Shipping` section, enable:"
 #~ msgstr "Lépjen a :menuselection:`Értékesítés --> Konfiguráció --> Beállítások` menüpontra. A :guilabel:`Szállítás` szakaszban kapcsolja be:"

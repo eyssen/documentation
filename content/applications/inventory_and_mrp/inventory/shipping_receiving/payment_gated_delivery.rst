@@ -6,8 +6,8 @@ For prepayment sales flows — a proforma invoice, a down payment, or any other 
 later" arrangement — goods must not physically leave the warehouse before the money has actually
 arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the
 order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is
-released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A
-privileged user can still override the hold and ship early, and the override is recorded in the
+released or kept reserved. The hold is lifted automatically as soon as the money received covers the
+whole order. A privileged user can still override the hold and ship early, and the override is recorded in the
 chatter.
 
 .. seealso::
@@ -110,21 +110,31 @@ points to the :guilabel:`Release for delivery` button.
 Automatic release when the order is paid
 ========================================
 
-An order counts as paid once every posted customer invoice linked to it reaches the payment status
-:guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are
-left out: the order waits for the payment of the invoice that replaces them. The held deliveries are
-then released automatically, and the stock is reserved if it was not.
-
-If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order
-that are not done yet are held again, unless somebody released them by hand.
-
-.. note::
-   :guilabel:`In Payment` counts as paid: the full amount has been registered, only the
-   reconciliation with the bank statement is pending. A **partial** payment never releases the hold.
+An order counts as paid once the money received for it reaches the total of the order. The program
+adds up the payments of its invoices and down payment invoices, and the online payments that are not
+on an invoice yet. An order that was paid online in full is therefore released without an invoice.
+The held deliveries are then released automatically, and the stock is reserved if it was not.
 
 .. important::
-   Only the existing invoices are checked, not the amount of the order. If a down payment invoice
-   covers a part of the order and is fully paid, the whole delivery is released.
+   A paid down payment invoice that covers only a part of the order does not release the delivery. The
+   rest has to arrive first.
+
+.. note::
+   :guilabel:`In Payment` counts as paid: the amount has been registered, only the reconciliation
+   with the bank statement is pending. Differences from cash rounding do not hold the delivery.
+
+If the money is no longer enough later, for example because a payment is reversed or the order becomes
+larger, the deliveries of the order that are not done yet are held again, unless somebody released
+them by hand.
+
+Credit notes change the amount that is expected:
+
+- a credit note for returned goods or for a price reduction lowers it;
+- a credit note for half of the price or more, on goods that are not delivered yet, counts as a
+  cancellation of these goods. They stay held until they are removed from the transfer;
+- a credited down payment counts as money that was given back.
+
+Deliveries that had been released before the program was updated to this rule stay released.
 
 Release a delivery before payment
 =================================

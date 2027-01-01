@@ -10264,10 +10264,6 @@ msgstr ":ref:`accounting/invoice-from-delivery/options`"
 msgid "Payment-gated delivery"
 msgstr "Entrega condicionada al pago"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:5
-msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
-msgstr "En los flujos de venta con pago anticipado (una factura proforma, un anticipo o cualquier otro acuerdo de «pagar primero, enviar después»), los bienes no deben salir físicamente del almacén antes de que el dinero haya llegado realmente. La **entrega condicionada al pago** retiene la entrega saliente de un pedido de venta mientras el pedido esté sin pagar: la entrega no se puede validar y, según el plazo de pago, su stock se libera o se mantiene reservado. La retención se levanta automáticamente en cuanto todas las facturas están saldadas. Un usuario con privilegios puede anular la retención y enviar antes de tiempo, y esa anulación queda registrada en el chatter."
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:14
 msgid ":doc:`delivery_payment` — restricting payment methods per delivery method"
 msgstr ":doc:`delivery_payment`: restringir los métodos de pago por método de entrega"
@@ -10360,35 +10356,23 @@ msgstr "El interruptor :guilabel:`Retener` de un traslado (consulte :doc:`../war
 msgid "Automatic release when the order is paid"
 msgstr "Liberación automática cuando se paga el pedido"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:118
-msgid "If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
-msgstr "Si posteriormente se revierte un pago, de modo que la factura deja de estar pagada, las entregas del pedido que aún no se han realizado vuelven a retenerse, a menos que alguien las haya liberado manualmente."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:122
-msgid ":guilabel:`In Payment` counts as paid: the full amount has been registered, only the reconciliation with the bank statement is pending. A **partial** payment never releases the hold."
-msgstr ":guilabel:`En proceso de pago` cuenta como pagado: se ha registrado el importe total y solo está pendiente la conciliación con el extracto bancario. Un pago **parcial** nunca levanta la retención."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:126
-msgid "Only the existing invoices are checked, not the amount of the order. If a down payment invoice covers a part of the order and is fully paid, the whole delivery is released."
-msgstr "Solo se comprueban las facturas existentes, no el importe del pedido. Si una factura de anticipo cubre una parte del pedido y está totalmente pagada, se libera la entrega completa."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:140
 msgid "Release a delivery before payment"
 msgstr "Liberar una entrega antes del pago"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:132
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:142
 msgid "Sometimes a delivery needs to ship before the order is fully paid, for example for a trusted customer. Users in the :guilabel:`Deliver without payment` group see the :guilabel:`Release for delivery` button on a held transfer. After a confirmation, the hold is lifted, and the chatter records who released the delivery and when."
 msgstr "A veces es necesario enviar una entrega antes de que el pedido esté totalmente pagado, por ejemplo a un cliente de confianza. Los usuarios del grupo :guilabel:`Entregar sin pago` ven el botón :guilabel:`Liberar para entrega` en un traslado retenido. Tras una confirmación, se levanta la retención y el chatter registra quién liberó la entrega y cuándo."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:137
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:147
 msgid "A delivery released by hand is not held again, even if the order is still unpaid."
 msgstr "Una entrega liberada manualmente no vuelve a retenerse, aunque el pedido siga sin pagar."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:144
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:154
 msgid "Backorders"
 msgstr "Backorders"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:146
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:156
 msgid "If a delivery is shipped partially and a backorder is created for the rest while the order is still unpaid, the backorder is held too, even if the original transfer was released by hand. Its stock follows the :guilabel:`Stock before payment` choice of the payment term."
 msgstr "Si una entrega se envía parcialmente y se crea un backorder para el resto mientras el pedido sigue sin pagar, el backorder también se retiene, incluso si el traslado original se liberó manualmente. Su stock sigue la opción :guilabel:`Stock antes del pago` del plazo de pago."
 
@@ -28748,10 +28732,6 @@ msgstr "Vaya a :menuselection:`Ventas --> Configuración --> Ajustes` y active :
 msgid "When :guilabel:`Deliveries Wait for the Payment` is switched off in the settings, the held deliveries can be shipped."
 msgstr "Cuando :guilabel:`Las entregas esperan el pago` se desactiva en los ajustes, las entregas retenidas se pueden enviar."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:113
-msgid "An order counts as paid once every posted customer invoice linked to it reaches the payment status :guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are left out: the order waits for the payment of the invoice that replaces them. The held deliveries are then released automatically, and the stock is reserved if it was not."
-msgstr "Un pedido se considera pagado cuando todas las facturas de cliente contabilizadas vinculadas a él alcanzan el estado de pago :guilabel:`Pagado` o :guilabel:`En proceso de pago`. Las facturas anuladas por completo con un abono no se tienen en cuenta: el pedido espera el pago de la factura que las sustituye. Las entregas retenidas se liberan entonces automáticamente y las existencias se reservan si no lo estaban."
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:39
 msgid "A further strategy, :guilabel:`Priority`, takes stock from the locations in the order of a number that is set on each location. It has to be enabled first, see :doc:`../warehouses_storage/locations_and_picking`."
 msgstr "Otra estrategia, :guilabel:`Prioridad`, toma las existencias de las ubicaciones en el orden de un número que se establece en cada ubicación. Primero hay que activarla, consulte :doc:`../warehouses_storage/locations_and_picking`."
@@ -30199,6 +30179,61 @@ msgstr ":guilabel:`Progreso de la entrega`, en la sección :guilabel:`Envío`: e
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates.rst:32
 msgid ":guilabel:`Delivery Progress on the Portal`, in the :guilabel:`Quotations & Orders` section: the same information for the customers on the portal. It also installs the *Website* app and switches on :guilabel:`Delivery Progress`."
 msgstr ":guilabel:`Progreso de la entrega en el portal`, en la sección :guilabel:`Presupuestos y pedidos`: la misma información para los clientes en el portal. También instala la aplicación *Sitio web* y activa :guilabel:`Progreso de la entrega`."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:5
+msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically as soon as the money received covers the whole order. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
+msgstr "En los flujos de venta con pago anticipado (una factura proforma, un anticipo o cualquier otro acuerdo de «pagar primero, enviar después»), los bienes no deben salir físicamente del almacén antes de que el dinero haya llegado realmente. La **entrega condicionada al pago** retiene la entrega saliente de un pedido de venta mientras el pedido esté sin pagar: la entrega no se puede validar y, según el plazo de pago, su stock se libera o se mantiene reservado. La retención se levanta automáticamente en cuanto el dinero recibido cubre todo el pedido. Un usuario con privilegios puede anular la retención y enviar antes de tiempo, y esa anulación queda registrada en el chatter."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:113
+msgid "An order counts as paid once the money received for it reaches the total of the order. The program adds up the payments of its invoices and down payment invoices, and the online payments that are not on an invoice yet. An order that was paid online in full is therefore released without an invoice. The held deliveries are then released automatically, and the stock is reserved if it was not."
+msgstr "Un pedido cuenta como pagado cuando el dinero recibido por él alcanza el total del pedido. El programa suma los pagos de sus facturas y facturas de anticipo, y los pagos en línea que todavía no figuran en una factura. Por eso, un pedido pagado por completo en línea se libera sin factura. Las entregas retenidas se liberan entonces automáticamente y el stock se reserva si no lo estaba."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:119
+msgid "A paid down payment invoice that covers only a part of the order does not release the delivery. The rest has to arrive first."
+msgstr "Una factura de anticipo pagada que cubre solo una parte del pedido no libera la entrega. Antes tiene que llegar el resto."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:123
+msgid ":guilabel:`In Payment` counts as paid: the amount has been registered, only the reconciliation with the bank statement is pending. Differences from cash rounding do not hold the delivery."
+msgstr ":guilabel:`En proceso de pago` cuenta como pagado: se ha registrado el importe y solo está pendiente la conciliación con el extracto bancario. Las diferencias por el redondeo de efectivo no retienen la entrega."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:126
+msgid "If the money is no longer enough later, for example because a payment is reversed or the order becomes larger, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
+msgstr "Si más adelante el dinero ya no alcanza, por ejemplo porque se revierte un pago o el pedido aumenta, las entregas del pedido que aún no se han realizado se retienen de nuevo, salvo que alguien las haya liberado a mano."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:130
+msgid "Credit notes change the amount that is expected:"
+msgstr "Las facturas rectificativas cambian el importe esperado:"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:132
+msgid "a credit note for returned goods or for a price reduction lowers it;"
+msgstr "una factura rectificativa por bienes devueltos o por una rebaja del precio lo reduce;"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:133
+msgid "a credit note for half of the price or more, on goods that are not delivered yet, counts as a cancellation of these goods. They stay held until they are removed from the transfer;"
+msgstr "una factura rectificativa por la mitad del precio o más, sobre bienes aún no entregados, cuenta como una cancelación de esos bienes. Quedan retenidos hasta que se quiten del traslado;"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:135
+msgid "a credited down payment counts as money that was given back."
+msgstr "un anticipo rectificado cuenta como dinero devuelto."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:137
+msgid "Deliveries that had been released before the program was updated to this rule stay released."
+msgstr "Las entregas que ya se habían liberado antes de que el programa se actualizara a esta regla siguen liberadas."
+
+#~ msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
+#~ msgstr "En los flujos de venta con pago anticipado (una factura proforma, un anticipo o cualquier otro acuerdo de «pagar primero, enviar después»), los bienes no deben salir físicamente del almacén antes de que el dinero haya llegado realmente. La **entrega condicionada al pago** retiene la entrega saliente de un pedido de venta mientras el pedido esté sin pagar: la entrega no se puede validar y, según el plazo de pago, su stock se libera o se mantiene reservado. La retención se levanta automáticamente en cuanto todas las facturas están saldadas. Un usuario con privilegios puede anular la retención y enviar antes de tiempo, y esa anulación queda registrada en el chatter."
+
+#~ msgid "If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
+#~ msgstr "Si posteriormente se revierte un pago, de modo que la factura deja de estar pagada, las entregas del pedido que aún no se han realizado vuelven a retenerse, a menos que alguien las haya liberado manualmente."
+
+#~ msgid ":guilabel:`In Payment` counts as paid: the full amount has been registered, only the reconciliation with the bank statement is pending. A **partial** payment never releases the hold."
+#~ msgstr ":guilabel:`En proceso de pago` cuenta como pagado: se ha registrado el importe total y solo está pendiente la conciliación con el extracto bancario. Un pago **parcial** nunca levanta la retención."
+
+#~ msgid "Only the existing invoices are checked, not the amount of the order. If a down payment invoice covers a part of the order and is fully paid, the whole delivery is released."
+#~ msgstr "Solo se comprueban las facturas existentes, no el importe del pedido. Si una factura de anticipo cubre una parte del pedido y está totalmente pagada, se libera la entrega completa."
+
+#~ msgid "An order counts as paid once every posted customer invoice linked to it reaches the payment status :guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are left out: the order waits for the payment of the invoice that replaces them. The held deliveries are then released automatically, and the stock is reserved if it was not."
+#~ msgstr "Un pedido se considera pagado cuando todas las facturas de cliente contabilizadas vinculadas a él alcanzan el estado de pago :guilabel:`Pagado` o :guilabel:`En proceso de pago`. Las facturas anuladas por completo con un abono no se tienen en cuenta: el pedido espera el pago de la factura que las sustituye. Las entregas retenidas se liberan entonces automáticamente y las existencias se reservan si no lo estaban."
 
 #~ msgid "Go to :menuselection:`Sales --> Configuration --> Settings`. In the :guilabel:`Shipping` section, enable:"
 #~ msgstr "Vaya a :menuselection:`Ventas --> Configuración --> Ajustes`. En la sección :guilabel:`Envío`, active:"

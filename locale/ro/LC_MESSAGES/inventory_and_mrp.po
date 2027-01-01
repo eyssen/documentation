@@ -10257,10 +10257,6 @@ msgstr ":ref:`accounting/invoice-from-delivery/options`"
 msgid "Payment-gated delivery"
 msgstr "Livrarea condiționată de plată"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:5
-msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
-msgstr "Pentru fluxurile de vânzări cu plată în avans — o factură proformă, o plată în avans sau orice alt aranjament „plătiți întâi, expediem apoi” — mărfurile nu trebuie să părăsească fizic depozitul înainte ca banii să fi ajuns efectiv. **Livrarea condiționată de plată** reține livrarea de ieșire a unei comenzi de vânzare cât timp comanda este neplătită: livrarea nu poate fi validată și, în funcție de termenul de plată, stocul acesteia este eliberat sau păstrat rezervat. Reținerea este ridicată automat în momentul în care toate facturile sunt achitate. Un utilizator privilegiat poate totuși să anuleze reținerea și să expedieze mai devreme, iar această acțiune este consemnată în chatter."
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:14
 msgid ":doc:`delivery_payment` — restricting payment methods per delivery method"
 msgstr ":doc:`delivery_payment` — restricționarea metodelor de plată pe metodă de livrare"
@@ -10353,35 +10349,23 @@ msgstr "Comutatorul :guilabel:`Suspendă` al unui transfer (consultați :doc:`..
 msgid "Automatic release when the order is paid"
 msgstr "Eliberare automată când comanda este plătită"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:118
-msgid "If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
-msgstr "Dacă o plată este ulterior anulată, astfel încât factura nu mai este plătită, livrările comenzii care nu sunt încă finalizate sunt reținute din nou, cu excepția cazului în care cineva le-a eliberat manual."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:122
-msgid ":guilabel:`In Payment` counts as paid: the full amount has been registered, only the reconciliation with the bank statement is pending. A **partial** payment never releases the hold."
-msgstr ":guilabel:`În plată` este considerată plată: întreaga sumă a fost înregistrată, fiind în așteptare doar reconcilierea cu extrasul bancar. O plată **parțială** nu eliberează niciodată reținerea."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:126
-msgid "Only the existing invoices are checked, not the amount of the order. If a down payment invoice covers a part of the order and is fully paid, the whole delivery is released."
-msgstr "Se verifică numai facturile existente, nu suma comenzii. Dacă o factură de avans acoperă o parte din comandă și este plătită integral, întreaga livrare este eliberată."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:140
 msgid "Release a delivery before payment"
 msgstr "Eliberarea unei livrări înainte de plată"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:132
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:142
 msgid "Sometimes a delivery needs to ship before the order is fully paid, for example for a trusted customer. Users in the :guilabel:`Deliver without payment` group see the :guilabel:`Release for delivery` button on a held transfer. After a confirmation, the hold is lifted, and the chatter records who released the delivery and when."
 msgstr "Uneori o livrare trebuie expediată înainte ca comanda să fie plătită integral, de exemplu pentru un client de încredere. Utilizatorii din grupul :guilabel:`Livrare fără plată` văd butonul :guilabel:`Eliberează pentru livrare` pe un transfer reținut. După o confirmare, reținerea este ridicată, iar chatter-ul consemnează cine a eliberat livrarea și când."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:137
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:147
 msgid "A delivery released by hand is not held again, even if the order is still unpaid."
 msgstr "O livrare eliberată manual nu mai este reținută din nou, chiar dacă comanda este încă neplătită."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:144
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:154
 msgid "Backorders"
 msgstr "Comenzi restante"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:146
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:156
 msgid "If a delivery is shipped partially and a backorder is created for the rest while the order is still unpaid, the backorder is held too, even if the original transfer was released by hand. Its stock follows the :guilabel:`Stock before payment` choice of the payment term."
 msgstr "Dacă o livrare este expediată parțial și se creează o comandă restantă pentru rest cât timp comanda este încă neplătită, comanda restantă este de asemenea reținută, chiar dacă transferul original a fost eliberat manual. Stocul acesteia respectă alegerea :guilabel:`Stoc înainte de plată` a termenului de plată."
 
@@ -28741,10 +28725,6 @@ msgstr "Accesați :menuselection:`Vânzări --> Configurare --> Setări` și act
 msgid "When :guilabel:`Deliveries Wait for the Payment` is switched off in the settings, the held deliveries can be shipped."
 msgstr "Când :guilabel:`Livrările așteaptă plata` este dezactivată în setări, livrările reținute pot fi expediate."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:113
-msgid "An order counts as paid once every posted customer invoice linked to it reaches the payment status :guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are left out: the order waits for the payment of the invoice that replaces them. The held deliveries are then released automatically, and the stock is reserved if it was not."
-msgstr "O comandă este considerată plătită când fiecare factură client postată legată de ea ajunge la starea de plată :guilabel:`Plătit` sau :guilabel:`În plată`. Facturile anulate integral printr-o notă de credit sunt excluse: comanda așteaptă plata facturii care le înlocuiește. Livrările reținute sunt atunci eliberate automat, iar stocul este rezervat dacă nu era."
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:39
 msgid "A further strategy, :guilabel:`Priority`, takes stock from the locations in the order of a number that is set on each location. It has to be enabled first, see :doc:`../warehouses_storage/locations_and_picking`."
 msgstr "O altă strategie, :guilabel:`Prioritate`, preia stocul din locații în ordinea unui număr setat pe fiecare locație. Trebuie mai întâi activată, consultați :doc:`../warehouses_storage/locations_and_picking`."
@@ -30192,6 +30172,61 @@ msgstr ":guilabel:`Progresul livrării`, în secțiunea :guilabel:`Livrare`: pro
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates.rst:32
 msgid ":guilabel:`Delivery Progress on the Portal`, in the :guilabel:`Quotations & Orders` section: the same information for the customers on the portal. It also installs the *Website* app and switches on :guilabel:`Delivery Progress`."
 msgstr ":guilabel:`Stadiul livrării pe portal`, în secțiunea :guilabel:`Oferte și Comenzi`: aceleași informații pentru clienți în portal. Instalează și aplicația *Site web* și activează :guilabel:`Progresul livrării`."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:5
+msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically as soon as the money received covers the whole order. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
+msgstr "Pentru fluxurile de vânzări cu plată în avans — o factură proformă, o plată în avans sau orice alt aranjament „plătiți întâi, expediem apoi” — mărfurile nu trebuie să părăsească fizic depozitul înainte ca banii să fi ajuns efectiv. **Livrarea condiționată de plată** reține livrarea de ieșire a unei comenzi de vânzare cât timp comanda este neplătită: livrarea nu poate fi validată și, în funcție de termenul de plată, stocul acesteia este eliberat sau păstrat rezervat. Reținerea este ridicată automat imediat ce banii încasați acoperă întreaga comandă. Un utilizator privilegiat poate totuși să anuleze reținerea și să expedieze mai devreme, iar această acțiune este consemnată în chatter."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:113
+msgid "An order counts as paid once the money received for it reaches the total of the order. The program adds up the payments of its invoices and down payment invoices, and the online payments that are not on an invoice yet. An order that was paid online in full is therefore released without an invoice. The held deliveries are then released automatically, and the stock is reserved if it was not."
+msgstr "O comandă este considerată plătită când banii încasați pentru ea ating totalul comenzii. Programul adună plățile facturilor și ale facturilor de avans, precum și plățile online care nu apar încă pe o factură. O comandă plătită integral online este deci eliberată și fără factură. Livrările reținute sunt apoi eliberate automat, iar stocul este rezervat dacă nu era."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:119
+msgid "A paid down payment invoice that covers only a part of the order does not release the delivery. The rest has to arrive first."
+msgstr "O factură de avans plătită care acoperă doar o parte din comandă nu eliberează livrarea. Mai întâi trebuie să sosească restul."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:123
+msgid ":guilabel:`In Payment` counts as paid: the amount has been registered, only the reconciliation with the bank statement is pending. Differences from cash rounding do not hold the delivery."
+msgstr ":guilabel:`În plată` este considerată plată: suma a fost înregistrată, fiind în așteptare doar reconcilierea cu extrasul bancar. Diferențele din rotunjirea numerarului nu rețin livrarea."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:126
+msgid "If the money is no longer enough later, for example because a payment is reversed or the order becomes larger, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
+msgstr "Dacă ulterior banii nu mai sunt suficienți, de exemplu pentru că o plată este stornată sau comanda crește, livrările comenzii care nu sunt încă efectuate sunt reținute din nou, cu excepția cazului în care cineva le-a eliberat manual."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:130
+msgid "Credit notes change the amount that is expected:"
+msgstr "Notele de credit modifică suma așteptată:"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:132
+msgid "a credit note for returned goods or for a price reduction lowers it;"
+msgstr "o notă de credit pentru bunuri returnate sau pentru o reducere de preț o micșorează;"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:133
+msgid "a credit note for half of the price or more, on goods that are not delivered yet, counts as a cancellation of these goods. They stay held until they are removed from the transfer;"
+msgstr "o notă de credit de jumătate din preț sau mai mult, pentru bunuri care nu au fost încă livrate, este considerată o anulare a acestor bunuri. Ele rămân reținute până când sunt scoase din transfer;"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:135
+msgid "a credited down payment counts as money that was given back."
+msgstr "un avans creditat este considerat bani înapoiați."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:137
+msgid "Deliveries that had been released before the program was updated to this rule stay released."
+msgstr "Livrările care fuseseră eliberate înainte ca programul să fie actualizat la această regulă rămân eliberate."
+
+#~ msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sales order for as long as the order is unpaid: the delivery cannot be validated, and depending on the payment term its stock is released or kept reserved. The hold is lifted automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is recorded in the chatter."
+#~ msgstr "Pentru fluxurile de vânzări cu plată în avans — o factură proformă, o plată în avans sau orice alt aranjament „plătiți întâi, expediem apoi” — mărfurile nu trebuie să părăsească fizic depozitul înainte ca banii să fi ajuns efectiv. **Livrarea condiționată de plată** reține livrarea de ieșire a unei comenzi de vânzare cât timp comanda este neplătită: livrarea nu poate fi validată și, în funcție de termenul de plată, stocul acesteia este eliberat sau păstrat rezervat. Reținerea este ridicată automat în momentul în care toate facturile sunt achitate. Un utilizator privilegiat poate totuși să anuleze reținerea și să expedieze mai devreme, iar această acțiune este consemnată în chatter."
+
+#~ msgid "If a payment is later reversed, so that the invoice is no longer paid, the deliveries of the order that are not done yet are held again, unless somebody released them by hand."
+#~ msgstr "Dacă o plată este ulterior anulată, astfel încât factura nu mai este plătită, livrările comenzii care nu sunt încă finalizate sunt reținute din nou, cu excepția cazului în care cineva le-a eliberat manual."
+
+#~ msgid ":guilabel:`In Payment` counts as paid: the full amount has been registered, only the reconciliation with the bank statement is pending. A **partial** payment never releases the hold."
+#~ msgstr ":guilabel:`În plată` este considerată plată: întreaga sumă a fost înregistrată, fiind în așteptare doar reconcilierea cu extrasul bancar. O plată **parțială** nu eliberează niciodată reținerea."
+
+#~ msgid "Only the existing invoices are checked, not the amount of the order. If a down payment invoice covers a part of the order and is fully paid, the whole delivery is released."
+#~ msgstr "Se verifică numai facturile existente, nu suma comenzii. Dacă o factură de avans acoperă o parte din comandă și este plătită integral, întreaga livrare este eliberată."
+
+#~ msgid "An order counts as paid once every posted customer invoice linked to it reaches the payment status :guilabel:`Paid` or :guilabel:`In Payment`. Invoices that were fully reversed by a credit note are left out: the order waits for the payment of the invoice that replaces them. The held deliveries are then released automatically, and the stock is reserved if it was not."
+#~ msgstr "O comandă este considerată plătită când fiecare factură client postată legată de ea ajunge la starea de plată :guilabel:`Plătit` sau :guilabel:`În plată`. Facturile anulate integral printr-o notă de credit sunt excluse: comanda așteaptă plata facturii care le înlocuiește. Livrările reținute sunt atunci eliberate automat, iar stocul este rezervat dacă nu era."
 
 #~ msgid "Go to :menuselection:`Sales --> Configuration --> Settings`. In the :guilabel:`Shipping` section, enable:"
 #~ msgstr "Accesați :menuselection:`Vânzări --> Configurare --> Setări`. În secțiunea :guilabel:`Livrare`, activați:"

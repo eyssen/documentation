@@ -8,7 +8,7 @@ from . import image_fields, pygments_override, translator
 
 # Change the asset revision whenever a release changes the theme or search index.
 # Register before Sphinx creates its css_tag and js_tag template helpers.
-ASSET_REVISION = '20261231'
+ASSET_REVISION = '20270101'
 VERSIONED_ASSETS = {
     '_static/style.css', '_static/js/layout.js', '_static/js/menu.js',
     '_static/js/page_toc.js', '_static/js/switchers.js', '_static/js/utils.js',

@@ -65,7 +65,7 @@ steps:
   - write: {key: company, sudo: true, values: {cashbook_key: minta}}
   - write: {key: pf, values: {partner_bank_id: "@own_bank", cashbook_no: true}, then: [action_post]}
   - shot: {id: finance-fl-hungary-proforma-form, record: pf, open: &pf account_proforma.account_proforma_action, mark: "first: button[name=action_register_payment]"}
-  - shot: {id: finance-fl-hungary-proforma-payment, record: pf, open: *pf, do: [{click: "button[name=action_register_payment]"}, {wait: ".modal %fulfillment_date"}], mark: [".modal %line_ids td[name=amount]", ".modal %fulfillment_date"], crop: modal}
+  - shot: {id: finance-fl-hungary-proforma-payment, record: pf, open: *pf, do: [{click: "button[name=action_register_payment]"}, {wait: ".modal %fulfillment_date"}], mark: ["first: .modal %amount", ".modal %fulfillment_date"], crop: modal}
 
   # --- Extended producer responsibility ------------------------------------------------------------
   - record: {key: epr_contact, model: res.partner, values: {name: Kovács Anna, parent_id: {field: [company, partner_id]}, function: ügyvezető, phone: "+36 62 000 010", email: anna@eyssen.example}}

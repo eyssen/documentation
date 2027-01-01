@@ -259,19 +259,20 @@ To create a pro forma invoice from a sales order:
 
 #. Go to :menuselection:`Accounting --> Configuration --> Payment Terms`, open the payment terms of
    the order, and tick :guilabel:`Enable Pro Forma`.
-#. On the confirmed sales order, click :guilabel:`Create Proforma`. The button is displayed as long
-   as the order has quantities to invoice.
+#. On the confirmed sales order, click :guilabel:`Create Proforma`. Users with invoicing rights see
+   the button as long as the order has quantities to invoice.
 #. Select the :guilabel:`Amount Type` (:guilabel:`Percentage` of the order total, or a fixed
    :guilabel:`Amount` including taxes), enter the :guilabel:`Value` and the :guilabel:`Due Date
-   (days)`, and click :guilabel:`Create`. An order can have several pro forma invoices, but together
-   they cannot exceed the order total.
+   (days)`, and click :guilabel:`Create`. The pro forma invoice gets one line for each combination of
+   taxes on the order. An order can have several pro forma invoices, but together they cannot exceed
+   the order total.
 
 To create one without a sales order, go to :menuselection:`Accounting --> Customers --> Pro Forma
 Invoices` and click :guilabel:`New`.
 
 Click :guilabel:`Confirm`, then :guilabel:`Send & Print` to email the document to the customer. When
-the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the received
-:guilabel:`Gross Amount`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`,
+the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the
+:guilabel:`Amount Received`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`,
 and confirm. A down payment invoice is created, posted, and paid in one step, and it is deducted
 from the final invoice of the sales order. A pro forma invoice can be paid in several installments;
 one without a down payment invoice can be withdrawn with :guilabel:`Cancel`.

@@ -52,16 +52,18 @@ Invoices`:
 Account of the advance
 ----------------------
 
-The advance is a single line without a product, so its account is taken from the products of the
-sales order. To book advances on a separate account, open the product category in
+The lines of the advance have no product, so their account is taken from the products of the sales
+order. To book advances on a separate account, open the product category in
 :menuselection:`Accounting --> Configuration --> Product Categories` and set the
 :guilabel:`Downpayment Account`. A category without this account uses the account of its parent
 category.
 
 - Only the goods and services of the order are taken into account. A delivery line does not change
   the account.
-- If the products of the order lead to different down payment accounts, the account of the line with
-  the largest untaxed amount is used.
+- Each line of the advance uses the account of the products that have the same taxes. If these have no
+  account, all products of the order are taken into account.
+- If the products lead to different down payment accounts, the account with the largest untaxed
+  amount is used.
 - If no category has a :guilabel:`Downpayment Account`, the income account of the products is used.
 - The account mapping of the fiscal position of the order is applied to the selected account.
 
@@ -73,7 +75,7 @@ From a sales order
 
 The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if
 :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked
-and the order still has quantities to invoice. Click it and
+and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and
 fill in the dialog:
 
 - :guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed
@@ -86,9 +88,10 @@ fill in the dialog:
   advance line; the notes are copied to the advance invoice as well.
 
 Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment
-terms, customer reference and bank account of the order, and a single line *Down payment*
-(translated to the language of the customer) for the requested gross amount with the taxes of the
-order lines. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if
+terms, customer reference and bank account of the order. The requested gross amount is divided among
+*Down payment* lines (translated to the language of the customer), one for each combination of taxes
+on the order, so an order with 27% and 5% VAT gets two lines. Fixed taxes, which are charged by
+quantity, are not added to an advance. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if
 :guilabel:`Automatic Cash Rounding` is enabled in the settings.
 
 The :guilabel:`Delivery Address` of the pro-forma invoice is the customer's
@@ -136,8 +139,9 @@ Confirm and send
 pro-forma invoice again or to another recipient. The PDF created at the first sending is reused.
 
 The list opens with the :guilabel:`Not Paid` filter. The :guilabel:`Payment Status` of a pro-forma
-invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment` or
-:guilabel:`Paid`, depending on its advance invoices.
+invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment`,
+:guilabel:`Paid` or :guilabel:`Reversed`. It follows the payments and the credit notes of its advance
+invoices.
 
 A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with
 :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to
@@ -157,28 +161,33 @@ Register the payment and issue the advance invoice
 When the money arrives, open the pro-forma invoice and click :guilabel:`Register Payment`. In the
 dialog:
 
-- adjust the :guilabel:`Gross Amount` of the lines if the customer paid only a part
-  of the requested amount. The field is pre-filled with the amount not yet invoiced, so a pro-forma
-  invoice can be paid in several installments;
+- enter the :guilabel:`Amount Received`. It is pre-filled with the amount that is still open. If the
+  customer paid only a part of it, enter that part: the pro-forma invoice stays open for the rest and
+  can be paid in several installments;
+- check how the amount is divided among the lines. You can change the :guilabel:`Gross Amount` of a
+  line; :guilabel:`Amount Received` then follows the sum of the lines;
 - select the :guilabel:`Bank Journal` (bank or cash journal of the payment) and the
   :guilabel:`Invoice Journal` (sales journal of the advance invoice);
 - set the :guilabel:`Fulfillment Date`: the day the payment was received;
 - check the :guilabel:`Payment Terms` of the advance invoice and the :guilabel:`Payment Method` of
   the payment;
-- keep or clear the :guilabel:`Email Template` to send or not to send the advance invoice to the
-  customer (:guilabel:`Send Invoice`).
+- choose the :guilabel:`Email Template`, and leave :guilabel:`Send Invoice` on to send the advance
+  invoice to the customer.
 
 Click :guilabel:`Register Payment`. In a single step, eYssen
 
 #. creates the advance invoice with today's invoice date and the given fulfillment and accounting
-   date, with lines named after the pro-forma lines and the pro-forma number. The
+   date, with lines named after the pro-forma lines and the pro-forma number. Its total is exactly
+   the received amount. The
    :guilabel:`Customer Reference` of the pro-forma invoice (taken from the sales order) becomes the
    reference printed on the advance invoice; if it is empty, the :guilabel:`Reference` of the
    pro-forma invoice is used;
 #. links the advance to the sales order, so that it is deducted on the final invoice;
 #. confirms the invoice, which is :doc:`reported to NAV <nav_online_invoice>`;
 #. registers the payment and reconciles it with the invoice;
-#. e-mails the paid advance invoice to the customer, if an e-mail template was selected.
+#. e-mails the paid advance invoice to the customer, if :guilabel:`Send Invoice` was on.
+
+A payment cannot be registered when the sales order is cancelled.
 
 When the pro-forma invoice comes from a sales order, the advance invoice takes
 the :guilabel:`Delivery Address` selected on that order. A delivery address
@@ -193,8 +202,8 @@ invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field o
 
 .. screenshot:: finance-fl-hungary-proforma-payment
    :menu: Accounting ‣ Customers ‣ Pro Forma Invoices ‣ (posted pro-forma invoice) ‣ Register Payment
-   :shows: The payment dialog with the pro-forma line and its editable gross amount, the bank journal, the invoice journal, the fulfillment date, the payment terms, the payment method, the e-mail template and the "Register Payment" button.
-   :highlight: The gross amount column and the fulfillment date (red frames).
+   :shows: The payment dialog with the amount received, the pro-forma line with its taxes and its editable gross amount, the bank journal, the invoice journal, the fulfillment date, the payment terms, the payment method, the e-mail template and the "Register Payment" button.
+   :highlight: The amount received and the fulfillment date (red frames).
    :data: Pro-forma invoice "D/2026/00003", 127,000 HUF; bank journal "Bank"; invoice journal "Customer Invoices".
    :module: account_proforma
    :notes: English UI, light theme, 1440px width, crop to the dialog.
@@ -203,7 +212,8 @@ Final invoice
 =============
 
 Invoice the sales order as usual with :guilabel:`Create Invoice` once the goods are delivered or the
-service is performed. The advance invoices are deducted automatically; see :ref:`advance and final
+service is performed. The advance invoices are deducted automatically, with the same lines and taxes
+that were invoiced in advance; see :ref:`advance and final
 invoices <localizations/hungary/corrective>` for the option limiting the deduction.
 
 The final invoice takes the :guilabel:`Delivery Address` of the sales order. When the payment term

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:50+0100\n"
+"POT-Creation-Date: 2027-01-01 03:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -116,7 +116,7 @@ msgstr ""
 #: ../../content/applications/finance/accounting.rst:46
 #: ../../content/applications/finance/accounting.rst:139
 #: ../../content/applications/finance/accounting.rst:183
-#: ../../content/applications/finance/accounting/customer_invoices.rst:471
+#: ../../content/applications/finance/accounting/customer_invoices.rst:472
 #: ../../content/applications/finance/accounting/reporting.rst:5
 #: ../../content/applications/finance/fiscal_localizations/new_zealand.rst:110
 msgid "Reporting"
@@ -261,7 +261,7 @@ msgid "Statement"
 msgstr ""
 
 #: ../../content/applications/finance/accounting.rst:191
-#: ../../content/applications/finance/accounting/customer_invoices.rst:519
+#: ../../content/applications/finance/accounting/customer_invoices.rst:520
 msgid "Balance sheet"
 msgstr ""
 
@@ -3583,253 +3583,253 @@ msgid "Go to :menuselection:`Accounting --> Configuration --> Payment Terms`, op
 msgstr ""
 
 #: ../../content/applications/finance/accounting/customer_invoices.rst:262
-msgid "On the confirmed sales order, click :guilabel:`Create Proforma`. The button is displayed as long as the order has quantities to invoice."
+msgid "On the confirmed sales order, click :guilabel:`Create Proforma`. Users with invoicing rights see the button as long as the order has quantities to invoice."
 msgstr ""
 
 #: ../../content/applications/finance/accounting/customer_invoices.rst:264
-msgid "Select the :guilabel:`Amount Type` (:guilabel:`Percentage` of the order total, or a fixed :guilabel:`Amount` including taxes), enter the :guilabel:`Value` and the :guilabel:`Due Date (days)`, and click :guilabel:`Create`. An order can have several pro forma invoices, but together they cannot exceed the order total."
+msgid "Select the :guilabel:`Amount Type` (:guilabel:`Percentage` of the order total, or a fixed :guilabel:`Amount` including taxes), enter the :guilabel:`Value` and the :guilabel:`Due Date (days)`, and click :guilabel:`Create`. The pro forma invoice gets one line for each combination of taxes on the order. An order can have several pro forma invoices, but together they cannot exceed the order total."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:269
+#: ../../content/applications/finance/accounting/customer_invoices.rst:270
 msgid "To create one without a sales order, go to :menuselection:`Accounting --> Customers --> Pro Forma Invoices` and click :guilabel:`New`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:272
-msgid "Click :guilabel:`Confirm`, then :guilabel:`Send & Print` to email the document to the customer. When the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the received :guilabel:`Gross Amount`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`, and confirm. A down payment invoice is created, posted, and paid in one step, and it is deducted from the final invoice of the sales order. A pro forma invoice can be paid in several installments; one without a down payment invoice can be withdrawn with :guilabel:`Cancel`."
+#: ../../content/applications/finance/accounting/customer_invoices.rst:273
+msgid "Click :guilabel:`Confirm`, then :guilabel:`Send & Print` to email the document to the customer. When the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the :guilabel:`Amount Received`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`, and confirm. A down payment invoice is created, posted, and paid in one step, and it is deducted from the final invoice of the sales order. A pro forma invoice can be paid in several installments; one without a down payment invoice can be withdrawn with :guilabel:`Cancel`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:279
+#: ../../content/applications/finance/accounting/customer_invoices.rst:280
 msgid "The options of the :guilabel:`Pro Forma Invoices` section of the settings, the account of the advance, and each field of the dialogs are described on the :doc:`Hungarian pro forma page <../fiscal_localizations/hungary/proforma>`. In other countries, everything on that page applies except reporting to the Hungarian tax authority, and the :guilabel:`Pro Forma` field of the down payment invoice is in its :guilabel:`Other Info` tab."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:286
+#: ../../content/applications/finance/accounting/customer_invoices.rst:287
 msgid "To create recurring invoices automatically, enable :guilabel:`Subscription Management` in the :guilabel:`Customer Invoices` section of the settings. See :doc:`/applications/sales/subscriptions`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:291
+#: ../../content/applications/finance/accounting/customer_invoices.rst:292
 #: ../../content/applications/finance/accounting/customer_invoices/overview.rst:47
 msgid ":doc:`/applications/sales/sales/invoicing/proforma`"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:296
+#: ../../content/applications/finance/accounting/customer_invoices.rst:297
 msgid "Invoice confirmation"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:298
+#: ../../content/applications/finance/accounting/customer_invoices.rst:299
 msgid "Click :guilabel:`Confirm` when the invoice is completed. The invoice's status changes to :guilabel:`Posted`, and a journal entry is generated based on the invoice configuration. On confirmation, eYssen assigns each invoice a unique number from a defined :doc:`sequence <customer_invoices/sequence>`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:304
+#: ../../content/applications/finance/accounting/customer_invoices.rst:305
 msgid "Once confirmed, an invoice can no longer be updated. Click :guilabel:`Reset to draft` if changes are needed."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:306
+#: ../../content/applications/finance/accounting/customer_invoices.rst:307
 msgid "If required, invoices and other journal entries can be locked once posted using the :ref:`Secure posted entries with hash <data-inalterability/restricted>` feature."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:308
+#: ../../content/applications/finance/accounting/customer_invoices.rst:309
 msgid "If an :doc:`approval rule <customer_invoices/invoice_approval>` applies to the invoice, it must be approved before it can be confirmed."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:314
+#: ../../content/applications/finance/accounting/customer_invoices.rst:315
 msgid "Changing the account of a posted line"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:316
+#: ../../content/applications/finance/accounting/customer_invoices.rst:317
 msgid "To let accounting managers correct the bookkeeping of a posted invoice without resetting it to draft, go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Change Accounts on Posted Entries` in the :guilabel:`Audit Trail` section, and :guilabel:`Save`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:320
+#: ../../content/applications/finance/accounting/customer_invoices.rst:321
 msgid "On the posted invoice, open the :guilabel:`Journal Items` tab and click :icon:`fa-map-signs` (:guilabel:`Change Account`) on the line. In the :guilabel:`Change Posted Account` window, set the :guilabel:`New Account`, the :guilabel:`Tax Grids`, and the :guilabel:`Analytic Distribution`, then click :guilabel:`Change`. The amounts do not change, and the old and new values are logged in the chatter of the entry. The button is also available on the income and expense lines of invoices in the list of journal items."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:328
+#: ../../content/applications/finance/accounting/customer_invoices.rst:329
 msgid "If the entry is :ref:`secured <data-inalterability/restricted>`, its hash is kept when the account is changed. The hash no longer matches, and the data integrity report shows the entry as changed."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:335
+#: ../../content/applications/finance/accounting/customer_invoices.rst:336
 msgid "Correcting posted entries (administrators)"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:337
+#: ../../content/applications/finance/accounting/customer_invoices.rst:338
 msgid "In Hungarian companies, go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Correction of Posted Invoices` in the :guilabel:`Hungarian Invoicing` section, and :guilabel:`Save`. An :guilabel:`Edit Posted Move` button is then displayed on posted journal entries, visible only to users with the :guilabel:`Administration: Settings` access right. The :guilabel:`Edit Posted Move` window allows the administrator to:"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:343
+#: ../../content/applications/finance/accounting/customer_invoices.rst:344
 msgid "modify the :guilabel:`Debit`, :guilabel:`Credit`, :guilabel:`Quantity` and :guilabel:`Unit Price` of the existing lines (:guilabel:`Lines` tab);"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:345
+#: ../../content/applications/finance/accounting/customer_invoices.rst:346
 msgid "change the :guilabel:`Exchange Rate` of a foreign currency document;"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:346
+#: ../../content/applications/finance/accounting/customer_invoices.rst:347
 msgid "add new product lines with their :guilabel:`Product`, :guilabel:`Description`, :guilabel:`Quantity`, :guilabel:`Unit Price`, :guilabel:`Taxes` and :guilabel:`Account` (:guilabel:`Add New Lines` tab)."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:350
+#: ../../content/applications/finance/accounting/customer_invoices.rst:351
 msgid "Click :guilabel:`Apply Changes` to save. The document totals are recomputed, and the changes are logged in the chatter."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:354
+#: ../../content/applications/finance/accounting/customer_invoices.rst:355
 msgid "The changes are written directly into the database, without resetting the document to draft and bypassing the usual checks (e.g., lock dates, entry hashing, electronic invoicing). Use this tool only to correct technical errors, and preferably with the help of your accountant: legally, a posted invoice must be corrected with a credit note."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:370
+#: ../../content/applications/finance/accounting/customer_invoices.rst:371
 msgid "Invoice sending"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:372
+#: ../../content/applications/finance/accounting/customer_invoices.rst:373
 msgid "To set a preferred :guilabel:`Invoice sending` method for a customer, go to :menuselection:`Accounting --> Customers --> Customers` and select the customer. In the :guilabel:`Accounting` tab of the contact form (:guilabel:`Invoicing` tab if only the Invoicing app is installed), select the preferred :guilabel:`Invoice sending` method in the :guilabel:`Customer Invoices` section."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:379
+#: ../../content/applications/finance/accounting/customer_invoices.rst:380
 msgid "Sending letters in eYssen requires :doc:`In-App Purchase (IAP) <../../essentials/in_app_purchase>` credit or tokens."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:382
+#: ../../content/applications/finance/accounting/customer_invoices.rst:383
 msgid "To send the invoice to the customer, navigate back to the invoice record and follow these steps:"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:384
+#: ../../content/applications/finance/accounting/customer_invoices.rst:385
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:48
 #: ../../content/applications/finance/fiscal_localizations/france.rst:141
 #: ../../content/applications/finance/fiscal_localizations/jordan.rst:177
 msgid "Click :guilabel:`Send`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:385
+#: ../../content/applications/finance/accounting/customer_invoices.rst:386
 msgid "If the default invoice layout has not been customized yet, a :guilabel:`Configure your document layout` pop-up window appears. Configure the layout and click :guilabel:`Continue`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:390
+#: ../../content/applications/finance/accounting/customer_invoices.rst:391
 msgid "The document layout can be changed at any time in the general settings."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:391
+#: ../../content/applications/finance/accounting/customer_invoices.rst:392
 msgid "To add a QR code for banking app payments to the invoice, enable the :guilabel:`QR Code` option in the :guilabel:`Configure Your Document Layout` window. To modify this option, go to :menuselection:`Accounting --> Configuration --> Settings`, scroll down to the :guilabel:`Customer Payments` section, and enable/disable the :guilabel:`QR Codes` option."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:396
+#: ../../content/applications/finance/accounting/customer_invoices.rst:397
 msgid "In the :guilabel:`Send` window:"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:398
+#: ../../content/applications/finance/accounting/customer_invoices.rst:399
 msgid "If a preferred :guilabel:`Invoice sending` method was set in the contact form, it is selected by default. Select another one if needed."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:400
+#: ../../content/applications/finance/accounting/customer_invoices.rst:401
 msgid "If no preferred :guilabel:`Invoice sending` method was set in the contact form, select the method to use for sending the invoice to the customer."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:403
+#: ../../content/applications/finance/accounting/customer_invoices.rst:404
 msgid "Click :guilabel:`Send` if the :guilabel:`by Email` option is selected, or click :guilabel:`Download`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:407
+#: ../../content/applications/finance/accounting/customer_invoices.rst:408
 msgid "If :guilabel:`Followers in the Composer` is enabled in the :guilabel:`Emails` section of the general settings, the :guilabel:`Send` window has a :guilabel:`Notify Followers` option. Untick it to send the email only to the selected recipients and not to the followers of the invoice."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:414
+#: ../../content/applications/finance/accounting/customer_invoices.rst:415
 msgid "Printing an invoice"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:416
+#: ../../content/applications/finance/accounting/customer_invoices.rst:417
 msgid "To get the PDF without sending anything to the customer, click :guilabel:`Print` on the invoice. For a posted customer invoice, credit note, or sales receipt, the first print creates the final PDF and saves it on the invoice, just as sending the invoice does. Printing or sending the invoice again provides the same file, so the customer always receives an identical document. After the first print, the invoice no longer appears under the :guilabel:`Not Sent` filter of the invoice list."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:422
+#: ../../content/applications/finance/accounting/customer_invoices.rst:423
 msgid "Draft invoices and vendor bills are printed from their current content, and the PDF is not saved."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:425
+#: ../../content/applications/finance/accounting/customer_invoices.rst:426
 msgid "The PDF is saved only if the user who prints it is allowed to edit the invoice."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:430
+#: ../../content/applications/finance/accounting/customer_invoices.rst:431
 msgid "Sending multiple invoices"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:432
+#: ../../content/applications/finance/accounting/customer_invoices.rst:433
 msgid "To send and print multiple invoices, go to :menuselection:`Accounting --> Customers --> Invoices`, select them in the :guilabel:`Invoices` list view and click :guilabel:`Send`. The :guilabel:`Send` window displays the selected invoice sending methods based on the preferred method set."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:437
+#: ../../content/applications/finance/accounting/customer_invoices.rst:438
 msgid "A banner is added to the selected invoices to indicate they are part of an ongoing send and print batch. This helps prevent the process from being triggered manually again, as it may take some time to complete for exceptionally large batches."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:441
+#: ../../content/applications/finance/accounting/customer_invoices.rst:442
 msgid "To check all invoices that have not yet been sent, go to :menuselection:`Accounting --> Customers --> Invoices`. In the :guilabel:`Invoices` list view, click into the search bar and filter on :guilabel:`Not Sent`."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:448
+#: ../../content/applications/finance/accounting/customer_invoices.rst:449
 #: ../../content/applications/finance/accounting/vendor_bills.rst:164
 msgid "Payment and reconciliation"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:450
+#: ../../content/applications/finance/accounting/customer_invoices.rst:451
 msgid "In eYssen, an invoice is considered :guilabel:`Paid` when the associated accounting entry has been reconciled with a corresponding bank transaction."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:454
+#: ../../content/applications/finance/accounting/customer_invoices.rst:455
 #: ../../content/applications/finance/accounting/vendor_bills.rst:183
 msgid ":doc:`payments`"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:455
+#: ../../content/applications/finance/accounting/customer_invoices.rst:456
 #: ../../content/applications/finance/accounting/payments.rst:19
 #: ../../content/applications/finance/accounting/vendor_bills.rst:184
 msgid ":doc:`bank/reconciliation`"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:460
+#: ../../content/applications/finance/accounting/customer_invoices.rst:461
 msgid "Payment follow-up"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:462
+#: ../../content/applications/finance/accounting/customer_invoices.rst:463
 msgid "eYssen's :doc:`follow-up actions <payments/follow_up>` help companies follow up on customer invoices. Different actions can be set up to remind customers to pay their outstanding invoices, depending on how much the customer is overdue. These actions are bundled into follow-up levels that trigger when an invoice is overdue by a certain number of days. If there are multiple overdue invoices for the same customer, the actions are performed on the most overdue invoice."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:476
+#: ../../content/applications/finance/accounting/customer_invoices.rst:477
 msgid "Partner reports"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:481
+#: ../../content/applications/finance/accounting/customer_invoices.rst:482
 #: ../../content/applications/finance/accounting/reporting.rst:117
 msgid "Partner Ledger"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:483
+#: ../../content/applications/finance/accounting/customer_invoices.rst:484
 msgid "The :guilabel:`Partner Ledger` report shows the balance of customers and suppliers. To access it, go to :menuselection:`Accounting --> Accounting --> Ledgers --> Partner Ledger` (PDF report) or :menuselection:`Accounting --> Reporting --> Dynamic Reports --> Partner Ledger` (interactive report)."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:491
+#: ../../content/applications/finance/accounting/customer_invoices.rst:492
 #: ../../content/applications/finance/accounting/reporting.rst:135
 msgid "Aged Receivable"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:493
+#: ../../content/applications/finance/accounting/customer_invoices.rst:494
 msgid "To review outstanding customer invoices and their related due dates, use the :ref:`Aged Receivable <accounting/reporting/aged-receivable>` report. To access it, go to :menuselection:`Accounting --> Reporting --> Dynamic Reports --> Aged Receivable`, or use the :menuselection:`Accounting --> Reporting --> Partner Reports --> Aged Partner Balance` PDF report."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:501
+#: ../../content/applications/finance/accounting/customer_invoices.rst:502
 #: ../../content/applications/finance/accounting/reporting.rst:143
 msgid "Aged Payable"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:503
+#: ../../content/applications/finance/accounting/customer_invoices.rst:504
 msgid "To review outstanding vendor bills and their related due dates, use the :ref:`Aged Payable <accounting/reporting/aged-payable>` report. To access it, go to :menuselection:`Accounting --> Reporting --> Dynamic Reports --> Aged Payable`, or use the :menuselection:`Accounting --> Reporting --> Partner Reports --> Aged Partner Balance` PDF report."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:511
+#: ../../content/applications/finance/accounting/customer_invoices.rst:512
 msgid "Profit and Loss"
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:513
+#: ../../content/applications/finance/accounting/customer_invoices.rst:514
 msgid "The :ref:`Profit and Loss <accounting/reporting/profit-and-loss>` statement shows details of income and expenses."
 msgstr ""
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:521
+#: ../../content/applications/finance/accounting/customer_invoices.rst:522
 msgid "The :ref:`Balance Sheet <accounting/reporting/balance-sheet>` summarizes the company's assets, liabilities, and equity at a specific time."
 msgstr ""
 
@@ -14854,7 +14854,7 @@ msgid "Bill creation"
 msgstr ""
 
 #: ../../content/applications/finance/accounting/vendor_bills.rst:23
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:119
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:122
 msgid "Manually"
 msgstr ""
 
@@ -25220,7 +25220,7 @@ msgid "Account of the advance"
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:55
-msgid "The advance is a single line without a product, so its account is taken from the products of the sales order. To book advances on a separate account, open the product category in :menuselection:`Accounting --> Configuration --> Product Categories` and set the :guilabel:`Downpayment Account`. A category without this account uses the account of its parent category."
+msgid "The lines of the advance have no product, so their account is taken from the products of the sales order. To book advances on a separate account, open the product category in :menuselection:`Accounting --> Configuration --> Product Categories` and set the :guilabel:`Downpayment Account`. A category without this account uses the account of its parent category."
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:61
@@ -25228,166 +25228,178 @@ msgid "Only the goods and services of the order are taken into account. A delive
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:63
-msgid "If the products of the order lead to different down payment accounts, the account of the line with the largest untaxed amount is used."
+msgid "Each line of the advance uses the account of the products that have the same taxes. If these have no account, all products of the order are taken into account."
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:65
+msgid "If the products lead to different down payment accounts, the account with the largest untaxed amount is used."
+msgstr ""
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:67
 msgid "If no category has a :guilabel:`Downpayment Account`, the income account of the products is used."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:66
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:68
 msgid "The account mapping of the fiscal position of the order is applied to the selected account."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:69
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:71
 msgid "Create a pro-forma invoice"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:72
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:74
 msgid "From a sales order"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:74
-msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Click it and fill in the dialog:"
-msgstr ""
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:79
-msgid ":guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed amount, the default);"
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:76
+msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:81
+msgid ":guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed amount, the default);"
+msgstr ""
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:83
 msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:84
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:86
 msgid ":guilabel:`Due Date (days)` (2 by default): the due date is today plus this number of days;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:85
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:87
 msgid ":guilabel:`Add Lines`: lists the products of the order as notes under the advance line; the notes are copied to the advance invoice as well."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:88
-msgid "Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment terms, customer reference and bank account of the order, and a single line *Down payment* (translated to the language of the customer) for the requested gross amount with the taxes of the order lines. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if :guilabel:`Automatic Cash Rounding` is enabled in the settings."
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:90
+msgid "Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment terms, customer reference and bank account of the order. The requested gross amount is divided among *Down payment* lines (translated to the language of the customer), one for each combination of taxes on the order, so an order with 27% and 5% VAT gets two lines. Fixed taxes, which are charged by quantity, are not added to an advance. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if :guilabel:`Automatic Cash Rounding` is enabled in the settings."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:94
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:97
 msgid "The :guilabel:`Delivery Address` of the pro-forma invoice is the customer's default delivery address. The printed pro-forma invoice shows the customer address only."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:106
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:109
 msgid "An order can have several pro-forma invoices, but together they cannot exceed the gross total of the order, rounded with the :ref:`cash rounding <localizations/hungary/cash-rounded-collection>` of its payment term. Every pro-forma invoice that is not cancelled counts with its original gross amount, also after it has been paid; a cancelled pro-forma invoice frees its amount. When the order total is already reached, :guilabel:`Create Proforma` is refused with the message *Proformas on ... already reach the order total (...)*: increase the order or revoke a pro-forma invoice first. A pro-forma invoice of the order that would exceed the order total (also when its lines are changed later) is refused with the remaining amount. The check is made only when a change can alter the amount (lines, currency, cash rounding, date, order or status), and the pro-forma invoices of a cancelled sales order are not checked. The :guilabel:`Pro Formas` smart button of the sales order opens the related pro-forma invoices."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:121
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:124
 msgid "Go to :menuselection:`Accounting --> Customers --> Pro Forma Invoices` and click :guilabel:`New` to create a pro-forma invoice that is not linked to a sales order. Fill in the customer, the payment terms or due date, the :guilabel:`Bank Account` (of the company, mandatory) and the :guilabel:`Pro Forma Lines`."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:127
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:130
 msgid "Confirm and send"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:129
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:132
 msgid "Click :guilabel:`Confirm`. The pro-forma invoice gets its number and the status *Posted*; no journal entry is created."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:131
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:134
 msgid "Click :guilabel:`Send & Print` to e-mail the PDF to the customer with the *Send Pro Forma* template, or to download it. :guilabel:`Preview` shows the document as the customer sees it in the portal."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:135
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:138
 msgid ":guilabel:`Send & Print` stays available after the first sending, for example to e-mail the pro-forma invoice again or to another recipient. The PDF created at the first sending is reused."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:138
-msgid "The list opens with the :guilabel:`Not Paid` filter. The :guilabel:`Payment Status` of a pro-forma invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment` or :guilabel:`Paid`, depending on its advance invoices."
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:141
+msgid "The list opens with the :guilabel:`Not Paid` filter. The :guilabel:`Payment Status` of a pro-forma invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment`, :guilabel:`Paid` or :guilabel:`Reversed`. It follows the payments and the credit notes of its advance invoices."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:142
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:146
 msgid "A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:155
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:159
 msgid "Register the payment and issue the advance invoice"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:157
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:161
 msgid "When the money arrives, open the pro-forma invoice and click :guilabel:`Register Payment`. In the dialog:"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:160
-msgid "adjust the :guilabel:`Gross Amount` of the lines if the customer paid only a part of the requested amount. The field is pre-filled with the amount not yet invoiced, so a pro-forma invoice can be paid in several installments;"
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:164
+msgid "enter the :guilabel:`Amount Received`. It is pre-filled with the amount that is still open. If the customer paid only a part of it, enter that part: the pro-forma invoice stays open for the rest and can be paid in several installments;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:163
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:167
+msgid "check how the amount is divided among the lines. You can change the :guilabel:`Gross Amount` of a line; :guilabel:`Amount Received` then follows the sum of the lines;"
+msgstr ""
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:169
 msgid "select the :guilabel:`Bank Journal` (bank or cash journal of the payment) and the :guilabel:`Invoice Journal` (sales journal of the advance invoice);"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:165
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:171
 msgid "set the :guilabel:`Fulfillment Date`: the day the payment was received;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:166
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:172
 msgid "check the :guilabel:`Payment Terms` of the advance invoice and the :guilabel:`Payment Method` of the payment;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:168
-msgid "keep or clear the :guilabel:`Email Template` to send or not to send the advance invoice to the customer (:guilabel:`Send Invoice`)."
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:174
+msgid "choose the :guilabel:`Email Template`, and leave :guilabel:`Send Invoice` on to send the advance invoice to the customer."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:171
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:177
 msgid "Click :guilabel:`Register Payment`. In a single step, eYssen"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:173
-msgid "creates the advance invoice with today's invoice date and the given fulfillment and accounting date, with lines named after the pro-forma lines and the pro-forma number. The :guilabel:`Customer Reference` of the pro-forma invoice (taken from the sales order) becomes the reference printed on the advance invoice; if it is empty, the :guilabel:`Reference` of the pro-forma invoice is used;"
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:179
+msgid "creates the advance invoice with today's invoice date and the given fulfillment and accounting date, with lines named after the pro-forma lines and the pro-forma number. Its total is exactly the received amount. The :guilabel:`Customer Reference` of the pro-forma invoice (taken from the sales order) becomes the reference printed on the advance invoice; if it is empty, the :guilabel:`Reference` of the pro-forma invoice is used;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:178
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:185
 msgid "links the advance to the sales order, so that it is deducted on the final invoice;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:179
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:186
 msgid "confirms the invoice, which is :doc:`reported to NAV <nav_online_invoice>`;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:180
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:187
 msgid "registers the payment and reconciles it with the invoice;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:181
-msgid "e-mails the paid advance invoice to the customer, if an e-mail template was selected."
-msgstr ""
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:183
-msgid "When the pro-forma invoice comes from a sales order, the advance invoice takes the :guilabel:`Delivery Address` selected on that order. A delivery address changed later on the pro-forma invoice stays on the pro-forma invoice. The fiscal position of the advance invoice remains the fiscal position of the pro-forma invoice. A pro-forma invoice created without a sales order uses the customer's default delivery address on the advance invoice as well."
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:188
+msgid "e-mails the paid advance invoice to the customer, if :guilabel:`Send Invoice` was on."
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:190
+msgid "A payment cannot be registered when the sales order is cancelled."
+msgstr ""
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:192
+msgid "When the pro-forma invoice comes from a sales order, the advance invoice takes the :guilabel:`Delivery Address` selected on that order. A delivery address changed later on the pro-forma invoice stays on the pro-forma invoice. The fiscal position of the advance invoice remains the fiscal position of the pro-forma invoice. A pro-forma invoice created without a sales order uses the customer's default delivery address on the advance invoice as well."
+msgstr ""
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:199
 msgid "The advance invoices are listed in the :guilabel:`Down Payment Invoices` tab of the pro-forma invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field of the :guilabel:`Related Invoices` tab of the advance invoice."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:203
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:212
 msgid "Final invoice"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:205
-msgid "Invoice the sales order as usual with :guilabel:`Create Invoice` once the goods are delivered or the service is performed. The advance invoices are deducted automatically; see :ref:`advance and final invoices <localizations/hungary/corrective>` for the option limiting the deduction."
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:214
+msgid "Invoice the sales order as usual with :guilabel:`Create Invoice` once the goods are delivered or the service is performed. The advance invoices are deducted automatically, with the same lines and taxes that were invoiced in advance; see :ref:`advance and final invoices <localizations/hungary/corrective>` for the option limiting the deduction."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:209
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:219
 msgid "The final invoice takes the :guilabel:`Delivery Address` of the sales order. When the payment term has a :ref:`cash rounding <localizations/hungary/cash-rounded-collection>`, the rounding line of the final invoice is set so that an order paid in full in advance closes at zero."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:214
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:224
 msgid "Reports and customer portal"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:216
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:226
 msgid "Two PDF reports are available in the :guilabel:`Print` menu: :guilabel:`Proformas` and :guilabel:`Proformas without Payment`. The document is titled *Pro Forma Invoice* (*Draft* or *Cancelled Pro Forma Invoice*) and shows the Hungarian tax number, the group tax number, the EU VAT number and the company registry number of the customer, the dates, the payment method, the bank account and payment reference, the lines with net, VAT and gross amounts, and the exchange rate for foreign-currency documents."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:223
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:233
 msgid "Customers receive a secure link to the pro-forma invoice in the e-mail and can view it, print it and download it as a PDF in the portal. Online payment of pro-forma invoices is not available."
 msgstr ""
 

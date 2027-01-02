@@ -138,6 +138,19 @@ entry, and click it again to remove it.
    The search bar of the tab allows you to look for specific journal items, for example by invoice
    number when the bank label does not contain it.
 
+.. _reconciliation/proforma:
+
+Pay a pro forma invoice
+-----------------------
+
+When the :guilabel:`Pro Forma Invoices` feature is enabled, the :guilabel:`Pay Pro Forma` button books
+incoming money directly on a pro forma invoice: the advance invoice is created and matched with the
+bank transaction in one step. If the text of the transaction names a pro forma invoice or its sales
+order, it is listed above the resulting entry. See :ref:`localizations/hungary/proforma-bank`.
+
+Reconciliation models do not validate such a transaction on their own, unless they find exactly the
+invoice or the payment that waits for the money.
+
 .. _reconciliation/manual-operations:
 
 Manual operations

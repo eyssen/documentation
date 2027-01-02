@@ -100,6 +100,9 @@ with` section.
    eYssen will **only** offer payment options on the :guilabel:`Validate Order` pop-up window that
    have been published and configured on the :guilabel:`Payment Providers` page.
 
+The customer is asked only for the amount that has not arrived yet. Money received in another way, for
+example a down payment by bank transfer, is taken off. The same applies to payment links.
+
 Once the customer selects their desired method of payment, they will click the :guilabel:`Pay`
 button on the pop-up window to confirm the order. eYssen instantly notifies the assigned salesperson
 upon order confirmation with an online payment.

@@ -63,6 +63,21 @@ To configure **Wire Transfer**:
 .. tip::
    You can also test wire transfers using the :ref:`payment_providers/test-mode`.
 
+Amount of an open transaction
+=============================
+
+Until you confirm it, the transaction follows what is left to pay, so the same money is not booked
+twice:
+
+- when a part of the order is paid in another way, for example with a down payment from the bank, the
+  open transaction asks only for the rest. A note on the order shows the old and the new amount. It
+  never asks for more than at first;
+- when the whole amount has arrived in another way, the transaction is closed without a payment;
+- when the order is cancelled, its open transactions are cancelled too, unless a posted invoice is
+  still to be paid.
+
+This also applies to other payment methods that are confirmed manually, such as payment in the store.
+
 Payment status page
 ===================
 

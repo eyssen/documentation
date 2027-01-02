@@ -47,6 +47,9 @@ document.
    - If the uploaded file is a structured electronic invoice (e.g., UBL, Factur-X, or a PDF with an
      embedded XML), the bill is completed automatically from its content. Bills received via
      :ref:`Peppol <accounting/e-invoicing/receive-vendor-bills>` are also created automatically.
+   - A bill can also be :ref:`created from a file in the Documents app <documents/vendor-bill>`,
+     where bills that arrive by e-mail or from a scanner can wait in an :ref:`inbox
+     <documents/inbox>`.
 
 To automatically post bills from selected vendors, go to :menuselection:`Accounting --> Vendors -->
 Vendors` and select the relevant vendor. In the :guilabel:`Accounting` tab, under the

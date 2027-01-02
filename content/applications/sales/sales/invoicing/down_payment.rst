@@ -261,6 +261,20 @@ After clicking :guilabel:`Create Payment`, eYssen reveals the customer invoice, 
 database has configured and if manual confirmation of payments is required. The process is now
 complete, and the 100% down payment has been successfully applied.
 
+.. _sales/invoicing/protect-down-payments:
+
+Orders with a down payment invoice
+==================================
+
+The money received for an order stays linked to it, also when the order is a quotation again:
+
+- a down payment line with an invoice cannot be deleted, and neither can its order. Cancel the order
+  instead;
+- the customer, the company and the currency of a quotation cannot be changed until the down payment
+  invoice is cancelled or :doc:`credited in full
+  </applications/finance/accounting/customer_invoices/credit_notes>`;
+- a quotation template, or an update of the prices or the taxes, leaves the down payment line as it is.
+
 .. _sales/invoicing/adjust-down-payments:
 
 Adjust the deduction of down payments

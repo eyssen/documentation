@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:51+0100\n"
+"POT-Creation-Date: 2027-01-02 03:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -11622,34 +11622,54 @@ msgid "After clicking :guilabel:`Create Payment`, eYssen reveals the customer in
 msgstr ""
 
 #: ../../content/applications/sales/sales/invoicing/down_payment.rst:267
-msgid "Adjust the deduction of down payments"
+msgid "Orders with a down payment invoice"
 msgstr ""
 
 #: ../../content/applications/sales/sales/invoicing/down_payment.rst:269
+msgid "The money received for an order stays linked to it, also when the order is a quotation again:"
+msgstr ""
+
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:271
+msgid "a down payment line with an invoice cannot be deleted, and neither can its order. Cancel the order instead;"
+msgstr ""
+
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:273
+msgid "the customer, the company and the currency of a quotation cannot be changed until the down payment invoice is cancelled or :doc:`credited in full </applications/finance/accounting/customer_invoices/credit_notes>`;"
+msgstr ""
+
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:276
+msgid "a quotation template, or an update of the prices or the taxes, leaves the down payment line as it is."
+msgstr ""
+
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:281
+msgid "Adjust the deduction of down payments"
+msgstr ""
+
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:283
 msgid "When an order is invoiced in several parts, the whole down payment is deducted on the first regular invoice. To deduct only as much as the invoice amounts to, go to :menuselection:`Sales app --> Configuration --> Settings`, enable :guilabel:`Adjust Down Payment Deductions` in the :guilabel:`Order Details` section, and :guilabel:`Save`. The setting applies to the current company."
 msgstr ""
 
-#: ../../content/applications/sales/sales/invoicing/down_payment.rst:274
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:288
 msgid "The :guilabel:`Create invoice(s)` pop-up then has the :guilabel:`Limit the down payment deduction to the amount to invoice` checkbox for regular invoices. When it is ticked, at most the amount of the invoiced products with the same taxes is deducted. The rest of the down payment is kept on the order and deducted on the next invoices."
 msgstr ""
 
-#: ../../content/applications/sales/sales/invoicing/down_payment.rst:279
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:293
 msgid "For orders in a foreign currency, the setting also matches the tax of the deduction with the tax of the products, so that no rounding difference remains."
 msgstr ""
 
-#: ../../content/applications/sales/sales/invoicing/down_payment.rst:285
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:299
 msgid "Income account modification on down payments"
 msgstr ""
 
-#: ../../content/applications/sales/sales/invoicing/down_payment.rst:288
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:302
 msgid "To change or adjust the income account attached to down payments, the **Accounting** app must be installed. With the **Accounting** app installed, the :guilabel:`Accounting` column becomes available on the draft invoice."
 msgstr ""
 
-#: ../../content/applications/sales/sales/invoicing/down_payment.rst:292
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:306
 msgid "Navigate to the invoice to be modified by going to :menuselection:`Sales app --> Orders --> Orders`. Open an order, then click the :guilabel:`Invoices` smart button. Open an invoice, click the drop-down arrow on the entry in the :guilabel:`Account` column and click :guilabel:`Search more...` to bring up the :guilabel:`Search: Account` form. In this form, a different account can be chosen from the list of pre-existing accounts. A new account can also be created by clicking the :guilabel:`New` button."
 msgstr ""
 
-#: ../../content/applications/sales/sales/invoicing/down_payment.rst:308
+#: ../../content/applications/sales/sales/invoicing/down_payment.rst:322
 #: ../../content/applications/sales/sales/invoicing/expense.rst:314
 #: ../../content/applications/sales/sales/invoicing/milestone.rst:298
 #: ../../content/applications/sales/sales/invoicing/proforma.rst:87
@@ -12783,199 +12803,203 @@ msgstr ""
 msgid "With :guilabel:`Barcode Scanner`, enabled in the :guilabel:`Document Line Tools` section of the settings, products are added to a draft quotation by scanning their barcodes. Each scan adds one piece."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:169
+#: ../../content/applications/sales/sales/order_extensions.rst:171
 msgid "Order versions"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:171
+#: ../../content/applications/sales/sales/order_extensions.rst:173
 msgid "With :guilabel:`Versioning`, enabled in the :guilabel:`Quotations & Orders` section of the settings, the successive offers made to a customer are kept instead of overwriting one quotation."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:174
+#: ../../content/applications/sales/sales/order_extensions.rst:176
 msgid "Click :guilabel:`Create Version` on a quotation that has been sent to produce a copy. It is named after the first order, followed by the version number, for example `S00042/2`. The :guilabel:`Version Number` is one higher than the highest version so far, and :guilabel:`Parent Version` links to the first order. The :guilabel:`Versions` smart button opens the whole family of versions."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:180
+#: ../../content/applications/sales/sales/order_extensions.rst:182
 msgid "Only one version of a family can be confirmed. Confirming a version cancels the sibling versions, so the pipeline never contains two confirmed variants of the same offer."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:192
-msgid "Quantity totals on the order"
-msgstr ""
-
-#: ../../content/applications/sales/sales/order_extensions.rst:194
-msgid "With :guilabel:`Quantity Totals`, enabled in the :guilabel:`Document Line Tools` section of the settings, the ordered quantities are totaled below the amounts of the order."
+#: ../../content/applications/sales/sales/order_extensions.rst:185
+msgid "If a version already has a down payment invoice, the other versions cannot be confirmed. Confirm that version, or cancel or credit its down payment invoice first."
 msgstr ""
 
 #: ../../content/applications/sales/sales/order_extensions.rst:197
+msgid "Quantity totals on the order"
+msgstr ""
+
+#: ../../content/applications/sales/sales/order_extensions.rst:199
+msgid "With :guilabel:`Quantity Totals`, enabled in the :guilabel:`Document Line Tools` section of the settings, the ordered quantities are totaled below the amounts of the order."
+msgstr ""
+
+#: ../../content/applications/sales/sales/order_extensions.rst:202
 msgid "Because quantities of different units cannot simply be added up, the total is shown per unit of measure. :guilabel:`Sum Qty (detailed)`, on the order, lists the number of goods and services and the quantity of each unit. :guilabel:`Sum Qty`, a column of the order list, shows the same in a compact form."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:203
+#: ../../content/applications/sales/sales/order_extensions.rst:208
 msgid "Copying ordered quantity to delivered"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:205
+#: ../../content/applications/sales/sales/order_extensions.rst:210
 msgid ":guilabel:`Ordered Quantity as Delivered`, enabled in the :guilabel:`Quotations & Orders` section of the settings, speeds up service lines that are delivered manually."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:208
+#: ../../content/applications/sales/sales/order_extensions.rst:213
 msgid "On a confirmed order, a right-arrow button appears between the ordered and the delivered quantity of a **service** line whenever the two differ. Clicking it copies the ordered quantity into :guilabel:`Delivered`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:213
+#: ../../content/applications/sales/sales/order_extensions.rst:218
 msgid "The button only appears on service lines whose delivery is set manually. Lines delivered through a stock operation or a timesheet keep their computed quantity."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:217
+#: ../../content/applications/sales/sales/order_extensions.rst:222
 msgid "Price calculator"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:219
+#: ../../content/applications/sales/sales/order_extensions.rst:224
 msgid ":guilabel:`Sale Price Calculator`, enabled in the :guilabel:`Pricing` section of the settings, helps the salesperson set a line price from the prices that are known for the product."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:222
+#: ../../content/applications/sales/sales/order_extensions.rst:227
 msgid "Click the calculator icon next to the unit price of a line on a draft quotation; the :guilabel:`Sale Price Calculator` pop-up shows four reference groups:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:225
+#: ../../content/applications/sales/sales/order_extensions.rst:230
 msgid ":guilabel:`Base Prices`: the product's sales price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:226
+#: ../../content/applications/sales/sales/order_extensions.rst:231
 msgid ":guilabel:`Pricelist Prices`: the price each pricelist would give."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:227
+#: ../../content/applications/sales/sales/order_extensions.rst:232
 msgid ":guilabel:`Vendor Prices`: the supplier prices recorded on the product, with the supplier quantity and its unit."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:229
+#: ../../content/applications/sales/sales/order_extensions.rst:234
 msgid ":guilabel:`Purchase Prices`: the prices actually paid on past purchase orders, with their dates."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:231
+#: ../../content/applications/sales/sales/order_extensions.rst:236
 msgid "Select a reference line, then adjust it with the :guilabel:`Percent Plus` / :guilabel:`Percent Minus`, :guilabel:`Net Plus` / :guilabel:`Net Minus` and :guilabel:`Gross Plus` / :guilabel:`Gross Minus` fields. The calculator shows the resulting :guilabel:`Calculated Net Price` and :guilabel:`Calculated Gross Price`; prices in another currency are converted to the order currency. The :guilabel:`Method` field decides whether :guilabel:`Set Price` writes the result as a :guilabel:`Price` or as a :guilabel:`Discount` on the order line:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:238
+#: ../../content/applications/sales/sales/order_extensions.rst:243
 msgid ":guilabel:`Price`: the calculated price becomes the unit price of the line, and the discount of the line is cleared, so that a pricelist discount is not added on top of the new price;"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:240
+#: ../../content/applications/sales/sales/order_extensions.rst:245
 msgid ":guilabel:`Discount`: the unit price stays the sales price, and the discount is computed from the calculated net price and the net sales price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:243
+#: ../../content/applications/sales/sales/order_extensions.rst:248
 msgid "The net and gross prices follow the taxes of the order line. When the taxes of the line are included in the price, the sales price and the pricelist prices are taken as gross prices and split into net and gross; the vendor and purchase prices are always net prices."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:256
+#: ../../content/applications/sales/sales/order_extensions.rst:261
 msgid "Enabling the calculator also installs the *Purchase* app, which the vendor and purchase prices come from."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:260
+#: ../../content/applications/sales/sales/order_extensions.rst:265
 msgid "Overdue-payment warning"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:262
+#: ../../content/applications/sales/sales/order_extensions.rst:267
 msgid "A banner appears on the quotation or sales order when the customer has overdue invoices, so the salesperson sees the payment risk before confirming."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:265
+#: ../../content/applications/sales/sales/order_extensions.rst:270
 msgid "It comes with the payment warning on invoices: go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Payment Follow-up`, then :guilabel:`Payment Warning on Invoices`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:268
+#: ../../content/applications/sales/sales/order_extensions.rst:273
 msgid "The banner has three levels — informational, warning and danger — depending on how much is overdue and for how long."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:272
+#: ../../content/applications/sales/sales/order_extensions.rst:277
 msgid "For the thresholds, see :doc:`../../finance/accounting/payments/follow_up`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:275
+#: ../../content/applications/sales/sales/order_extensions.rst:280
 msgid "Warehouse per order line"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:277
+#: ../../content/applications/sales/sales/order_extensions.rst:282
 msgid "With :guilabel:`Sale Multiple Warehouse`, enabled in the :guilabel:`Shipping` section of the settings, the :guilabel:`Warehouse` can be chosen **per order line** instead of only once for the whole order, so one order can be shipped from several warehouses."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:281
+#: ../../content/applications/sales/sales/order_extensions.rst:286
 msgid "Set the warehouse on each line in the :guilabel:`Order Lines` tab; the delivery orders generated on confirmation are split accordingly."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:285
+#: ../../content/applications/sales/sales/order_extensions.rst:290
 msgid ":doc:`../../inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:288
+#: ../../content/applications/sales/sales/order_extensions.rst:293
 msgid "Comment templates"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:290
+#: ../../content/applications/sales/sales/order_extensions.rst:295
 msgid "With :guilabel:`Comments on Quotations and Orders`, enabled in the :guilabel:`Quotations & Orders` section of the settings, reusable comment texts can be printed on quotations and sales orders instead of retyping the same conditions."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:294
+#: ../../content/applications/sales/sales/order_extensions.rst:299
 msgid "Maintain the texts in :menuselection:`Sales app --> Configuration --> Document Comments`. Each template has a position (before or after the document lines) and can be set to apply automatically to a partner or a document type."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:299
+#: ../../content/applications/sales/sales/order_extensions.rst:304
 msgid "Order quantity limits"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:301
+#: ../../content/applications/sales/sales/order_extensions.rst:306
 msgid ":guilabel:`Quantity Limits`, enabled in the :guilabel:`Order Details` section of the settings, enforces ordering rules per product."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:304
+#: ../../content/applications/sales/sales/order_extensions.rst:309
 msgid "Open a product and fill in the :guilabel:`Quantity Limitation` group of the :guilabel:`Sales` tab:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:306
+#: ../../content/applications/sales/sales/order_extensions.rst:311
 msgid ":guilabel:`Minimum Quantity`: the smallest quantity that may be ordered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:307
+#: ../../content/applications/sales/sales/order_extensions.rst:312
 msgid ":guilabel:`Maximum Quantity`: the largest quantity that may be ordered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:308
+#: ../../content/applications/sales/sales/order_extensions.rst:313
 msgid ":guilabel:`Quantity Multiplier`: the quantity must be a multiple of this number — for example `6` for a product sold by the half-dozen."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:311
+#: ../../content/applications/sales/sales/order_extensions.rst:316
 msgid "The minimum and the maximum must be multiples of the multiplier."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:313
+#: ../../content/applications/sales/sales/order_extensions.rst:318
 msgid "A sales order line that breaks one of these rules is refused with an explanatory message. When the product is added to an order, the smallest allowed quantity is proposed."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:325
+#: ../../content/applications/sales/sales/order_extensions.rst:330
 msgid "The same rules apply in the online store: the product page shows the minimum, the maximum and the multiples of the quantity, and the quantity selector and the cart respect them."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:331
+#: ../../content/applications/sales/sales/order_extensions.rst:336
 msgid "Report logo per sales team"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:333
+#: ../../content/applications/sales/sales/order_extensions.rst:338
 msgid "The logo of the **sales team** can be printed instead of the company logo in the header of the PDF documents, which is useful when several brands or business units sell under the same company. Enable :guilabel:`Logo by Sales Team` in the :guilabel:`Order Details` section of the settings."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:337
+#: ../../content/applications/sales/sales/order_extensions.rst:342
 msgid "Go to :menuselection:`Sales --> Configuration --> Sales Teams`, open a team, and upload its image in the :guilabel:`Report Logo` group at the bottom of the form."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:340
+#: ../../content/applications/sales/sales/order_extensions.rst:345
 msgid "From then on, every document that has a :guilabel:`Sales Team` field (quotations, sales orders, and customer invoices) is printed with the logo of its team, in all the document layouts. Documents whose team has no logo, and documents without a sales team (e.g., purchase orders or delivery slips), keep the company logo."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:344
+#: ../../content/applications/sales/sales/order_extensions.rst:349
 msgid "The feature can be switched off without removing the logos: go to :menuselection:`Sales --> Configuration --> Conditional Report Logos`, and turn off the :guilabel:`Active` toggle of the :guilabel:`Sales Team` source. A source can also be limited to one :guilabel:`Company`. The menu is reserved for the users with the :guilabel:`Sales: Administrator` access right."
 msgstr ""
 
@@ -16492,7 +16516,7 @@ msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:360
 #: ../../content/applications/sales/sales/sales_quotations/deadline.rst:68
-#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:116
+#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:119
 #: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:105
 #: ../../content/applications/sales/sales/sales_quotations/optional_products.rst:111
 #: ../../content/applications/sales/sales/sales_quotations/pdf_quote_builder.rst:305
@@ -16504,7 +16528,7 @@ msgid ":doc:`deadline`"
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:362
-#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:117
+#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:120
 #: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:288
 msgid ":doc:`get_signature_to_validate`"
 msgstr ""
@@ -16696,7 +16720,7 @@ msgid "Clicking that link reveals a separate :guilabel:`Payment Providers` page,
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:71
-#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:118
+#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:121
 msgid ":doc:`../../../finance/payment_providers`"
 msgstr ""
 
@@ -16717,6 +16741,10 @@ msgid "eYssen will **only** offer payment options on the :guilabel:`Validate Ord
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:103
+msgid "The customer is asked only for the amount that has not arrived yet. Money received in another way, for example a down payment by bank transfer, is taken off. The same applies to payment links."
+msgstr ""
+
+#: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:106
 msgid "Once the customer selects their desired method of payment, they will click the :guilabel:`Pay` button on the pop-up window to confirm the order. eYssen instantly notifies the assigned salesperson upon order confirmation with an online payment."
 msgstr ""
 

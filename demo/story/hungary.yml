@@ -148,3 +148,7 @@ steps:
   - shot: {id: finance-fl-hungary-opf-register-form, record: reg, open: l10n_hu_opf.opf_register_action, tab: posting, mark: ["button[name=action_sync], button[name=action_query_status], button[name=action_import_files]", "%sync, %last_communication_date, %last_file_date, %min_available_file_no, %last_file_no"]}
   - find: {key: day42, model: l10n_hu.opf.day, domain: [[fiscal_day_no, "=", 42]]}
   - shot: {id: finance-fl-hungary-opf-day-form, record: day42, open: l10n_hu_opf.opf_day_action, mark: [".alert-danger", "%difference"]}
+
+  # --- A pro forma paid from the bank line ---------------------------------------------------------
+  - record: {key: credit, model: account.bank.statement.line, values: {journal_id: "@bank", date: {day: -1}, partner_id: "@office_customer", payment_ref: {field: [pf, name]}, amount: {field: [pf, amount_total]}}}
+  - shot: {id: finance-fl-hungary-proforma-bank, open: account.open_account_journal_dashboard_kanban, do: [{pause: 3000}, {click: "first: #dashboard_bank_cash_left button[name='@xml:account_reconcile_oca.action_bank_statement_line_reconcile']"}, {wait: "button[name=action_pay_proforma]"}, {click: "button[name=action_pay_proforma]"}, {wait: ".modal %line_ids tr.o_data_row"}, {pause: 500}], mark: [".modal %line_ids tr.o_data_row", ".modal button[name=action_confirm]"], crop: modal}

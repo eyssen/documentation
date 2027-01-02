@@ -165,6 +165,8 @@ With :guilabel:`Barcode Scanner`, enabled in the :guilabel:`Document Line Tools`
 settings, products are added to a draft quotation by scanning their barcodes. Each scan adds one
 piece.
 
+.. _sales/order-versions:
+
 Order versions
 ==============
 
@@ -179,6 +181,9 @@ after the first order, followed by the version number, for example `S00042/2`. T
 .. important::
    Only one version of a family can be confirmed. Confirming a version cancels the sibling versions,
    so the pipeline never contains two confirmed variants of the same offer.
+
+If a version already has a down payment invoice, the other versions cannot be confirmed. Confirm that
+version, or cancel or credit its down payment invoice first.
 
 .. screenshot:: sales-order-extensions-versions
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation)

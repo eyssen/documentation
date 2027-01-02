@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 08:51+0100\n"
+"POT-Creation-Date: 2027-01-02 03:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1280,99 +1280,103 @@ msgstr ""
 msgid "For abandoned cart emails, the customer must either have entered their contact details during the checkout process; or be logged-in when they added the product to their cart."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:82
+#: ../../content/applications/websites/ecommerce/order_handling.rst:79
+msgid "An order that is set back to quotation is not a cart any more if it has a down payment invoice or an open pro forma invoice. Only your team can change it, the customer gets no reminder for it, and a new cart is started for the next purchase."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/order_handling.rst:86
 msgid "Delivery orders"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:85
+#: ../../content/applications/websites/ecommerce/order_handling.rst:89
 msgid "Delivery flow"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:87
+#: ../../content/applications/websites/ecommerce/order_handling.rst:91
 msgid "Once a quotation has been confirmed, a delivery order is automatically created. The next step is to process this delivery."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:90
+#: ../../content/applications/websites/ecommerce/order_handling.rst:94
 msgid "Packing eCommerce orders usually requires picking the product, preparing the packaging, printing the shipping label(s) and shipping to the customer. Depending on the number of orders, strategy, or resources, those steps can be considered as one or multiple actions in eYssen."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:94
+#: ../../content/applications/websites/ecommerce/order_handling.rst:98
 msgid "An automatic email can be sent to the customer when the transfer status in eYssen is “done”. To do so, enable the feature in the settings of the :doc:`Inventory </applications/inventory_and_mrp/inventory>` app."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:99
+#: ../../content/applications/websites/ecommerce/order_handling.rst:103
 msgid "If customers are allowed to pay when picking up their order in stores or by wire transfer, the quotation is **not** be confirmed and the stock is **not** be reserved. Orders must be confirmed manually to reserve products in stock."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:104
+#: ../../content/applications/websites/ecommerce/order_handling.rst:108
 msgid ":doc:`../../inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:105
+#: ../../content/applications/websites/ecommerce/order_handling.rst:109
 msgid ":doc:`../../inventory_and_mrp/inventory/shipping_receiving/setup_configuration/labels`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:106
+#: ../../content/applications/websites/ecommerce/order_handling.rst:110
 msgid ":doc:`../../inventory_and_mrp/inventory/shipping_receiving/setup_configuration/multipack`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:109
+#: ../../content/applications/websites/ecommerce/order_handling.rst:113
 msgid "Returns and refunds"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:111
+#: ../../content/applications/websites/ecommerce/order_handling.rst:115
 msgid "Full refunds can be directly sent to customers from within the order interface. A refund-compatible payment provider needs to be enabled first."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:117
+#: ../../content/applications/websites/ecommerce/order_handling.rst:121
 msgid "Return requests from the portal"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:119
+#: ../../content/applications/websites/ecommerce/order_handling.rst:123
 msgid "Customers can request a return themselves from their customer portal, without contacting the sales team. To allow it, go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Returns on the Portal` in the :guilabel:`Shop - Checkout Process` section, and :guilabel:`Save`. This also enables the Inventory app and the returns and complaints (RMA) of the Sales app."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:125
+#: ../../content/applications/websites/ecommerce/order_handling.rst:129
 msgid "On a confirmed order in :menuselection:`My Account --> Orders`, a :guilabel:`Request Return` button opens the return request form, which lists the order lines that can still be returned. For each line, the customer selects the quantity, picks a :guilabel:`Reason` from the reasons published for the portal, and — for tracked products — selects the serial or lot numbers actually delivered to them. Only the delivered quantity that has not been returned or requested yet can be selected."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:139
+#: ../../content/applications/websites/ecommerce/order_handling.rst:143
 msgid "Once submitted, the request creates an RMA in the back end, where the sales team processes it. The customer follows its status under :menuselection:`My Account --> Returns (RMA)`, which lists the return requests together with the :doc:`withdrawal declarations </applications/sales/withdrawal/consumer_portal>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:153
+#: ../../content/applications/websites/ecommerce/order_handling.rst:157
 msgid "The reasons offered on the portal are the RMA reasons published for the portal. Configure them in :menuselection:`Sales --> Configuration --> RMA --> Reasons`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:157
+#: ../../content/applications/websites/ecommerce/order_handling.rst:161
 msgid ":doc:`/applications/sales/sales/products_prices/returns`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:158
+#: ../../content/applications/websites/ecommerce/order_handling.rst:162
 msgid ":doc:`/applications/sales/withdrawal`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:159
+#: ../../content/applications/websites/ecommerce/order_handling.rst:163
 msgid ":doc:`/applications/finance/payment_providers`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:164
+#: ../../content/applications/websites/ecommerce/order_handling.rst:168
 msgid "Invoice and legal requirements"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:166
+#: ../../content/applications/websites/ecommerce/order_handling.rst:170
 msgid "The final step of an ecommerce order is to generate the invoice and send it to the customer. Depending on your needs, an invoice can either be generated automatically or on demand of the customer. This process can be automated if (and when) the online payment is :ref:`confirmed <handling/sales>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:171
+#: ../../content/applications/websites/ecommerce/order_handling.rst:175
 msgid "To automate invoicing, go to :menuselection:`Website --> Configuration --> Settings` and in the :guilabel:`Invoicing` section, enable :guilabel:`Automatic Invoice`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:177
+#: ../../content/applications/websites/ecommerce/order_handling.rst:181
 msgid "Invoicing journal per website"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/order_handling.rst:179
+#: ../../content/applications/websites/ecommerce/order_handling.rst:183
 msgid "With several webshops in the same database, each website can invoice in its own sales journal. Go to :menuselection:`Website --> Configuration --> Settings`, select the website, and set the :guilabel:`Invoicing Journal` in the :guilabel:`Shop - Checkout Process` section, below the :guilabel:`Salesperson`. Orders placed on that website get the journal filled in automatically, and their invoices use it."
 msgstr ""
 

@@ -36,6 +36,8 @@ Invoices`:
 
 - :guilabel:`Pro Formas from Orders` (enabled by default): pro-forma invoices can be created from
   confirmed sales orders. Disable it to create them only manually.
+- :guilabel:`Pro Formas from Quotations` (disabled by default): pro-forma invoices can also be created
+  :ref:`before the order is confirmed <localizations/hungary/proforma-quotation>`.
 - :guilabel:`Prefill down payment invoice email` (enabled by default): the payment dialog is
   opened with the invoice e-mail template pre-selected, so the paid advance invoice is e-mailed to
   the customer automatically. Disable it to decide case by case.
@@ -73,7 +75,8 @@ Create a pro-forma invoice
 From a sales order
 ------------------
 
-The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if
+The :guilabel:`Create Proforma` button is displayed on a confirmed sales order, or also on a quotation
+if :guilabel:`Pro Formas from Quotations` is enabled, when
 :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked
 and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and
 fill in the dialog:
@@ -82,7 +85,8 @@ fill in the dialog:
   amount, the default);
 - :guilabel:`Value`: defaults to the part of the gross order total not yet covered by other
   pro-forma invoices of the order (as an amount, or as a percentage of the order total); the
-  pro-forma invoices of the order together cannot exceed the order total;
+  pro-forma invoices of the order together cannot exceed the order total. Online payments and
+  other invoices of the order are taken off;
 - :guilabel:`Due Date (days)` (2 by default): the due date is today plus this number of days;
 - :guilabel:`Add Lines`: lists the products of the order as notes under the
   advance line; the notes are copied to the advance invoice as well.
@@ -118,6 +122,33 @@ currency, cash rounding, date, order or status), and the pro-forma invoices of a
 order are not checked. The :guilabel:`Pro Formas` smart button of the sales order opens
 the related pro-forma invoices.
 
+If the order total later becomes smaller than its pro-forma invoices, a warning on the order and in
+the payment dialog asks you to revoke the unpaid pro-forma invoice and to create a new one.
+
+.. _localizations/hungary/proforma-quotation:
+
+From a quotation
+----------------
+
+If customers pay before they get an order confirmation, enable :guilabel:`Pro Formas from Quotations`
+in the settings. :guilabel:`Create Proforma` is then displayed on quotations too. The cart of a web
+shop customer is an exception: send the quotation first.
+
+Paying the pro-forma invoice creates the advance invoice, but **does not confirm the order**. Confirm
+it yourself, or let the customer sign the quotation in the portal: the order is confirmed when it is
+signed and the required amount has arrived, whether online or by bank transfer.
+
+Until then the money received is protected:
+
+- the customer, the company and the currency of the quotation cannot be changed while it has a
+  pro-forma invoice that is not revoked, or an advance invoice that is not credited;
+- a quotation with a pro-forma invoice cannot be deleted until that is revoked;
+- another :ref:`version <sales/order-versions>` of the quotation cannot be confirmed while one of them
+  has an advance invoice.
+
+When an order is cancelled, its unpaid pro-forma invoices are revoked. If it has an advance invoice,
+the salesperson gets an activity to credit it and to return the money.
+
 Manually
 --------
 
@@ -143,8 +174,8 @@ invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payme
 :guilabel:`Paid` or :guilabel:`Reversed`. It follows the payments and the credit notes of its advance
 invoices.
 
-A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with
-:guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to
+A draft or confirmed pro-forma invoice without advance invoice, or whose advance invoices were all
+credited in full, can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to
 draft.
 
 .. screenshot:: finance-fl-hungary-proforma-form
@@ -207,6 +238,50 @@ invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field o
    :data: Pro-forma invoice "D/2026/00003", 127,000 HUF; bank journal "Bank"; invoice journal "Customer Invoices".
    :module: account_proforma
    :notes: English UI, light theme, 1440px width, crop to the dialog.
+
+.. _localizations/hungary/proforma-bank:
+
+Pay a pro-forma invoice from the bank transaction
+-------------------------------------------------
+
+If the bank transactions are imported or synchronized, the payment does not have to be registered
+separately. In the :ref:`bank reconciliation view <accounting/reconciliation/access>`, select the
+incoming transaction. When its text contains the number of a pro-forma invoice or of its sales order,
+the pro-forma invoice is listed above the resulting entry with its open amount. If it cannot be paid,
+the reason is displayed next to it.
+
+#. Click :guilabel:`Pay Pro Forma`. The pro-forma invoices found are already in the list. Add others
+   by number, customer or amount: one transfer can pay several of them.
+#. Check the :guilabel:`Amount` of each pro-forma invoice. It can be less than the open amount.
+#. If more money arrived, choose under :guilabel:`Remaining Money`:
+
+   - :guilabel:`Keep it as an open credit of the customer`: the rest stays on the customer's account
+     and can be used for a later invoice;
+   - :guilabel:`Match the rest by hand`: the transaction stays open. Add what the rest pays, then click
+     :guilabel:`Validate`. In this case the invoices are not e-mailed.
+
+#. Click :guilabel:`Create Invoice and Book`.
+
+eYssen creates and confirms an advance invoice for the amount received, dated on the day of the bank
+credit, and matches it with the transaction. No separate payment is created. If an
+:guilabel:`Email Template` is selected and :guilabel:`Send Invoice` is on, the customer receives the
+paid invoice.
+
+.. screenshot:: finance-fl-hungary-proforma-bank
+   :menu: Accounting ‣ Dashboard ‣ (bank journal) ‣ (an incoming transaction) ‣ Pay Pro Forma
+   :shows: The "Pay Pro Forma" window with the bank line, its date and the amount received, the invoice journal and the e-mail template, the list with the recognized pro-forma invoice, its customer, order, total, open amount and amount, and the "Create Invoice and Book" button.
+   :highlight: The line of the pro-forma invoice and the "Create Invoice and Book" button (red frames).
+   :data: Incoming transfer with the number of the pro-forma invoice in its text, for exactly its amount.
+   :module: account_proforma
+   :notes: English UI, light theme, 1440px width, crop to the dialog.
+
+.. note::
+   - If a part of the order was already invoiced in another way, at most the amount that is left to
+     invoice can be paid. The list names the invoices that limit it. :guilabel:`Register Payment` on
+     the pro-forma invoice does not have this limit.
+   - A pro-forma invoice in another currency than the transaction has to be paid with
+     :guilabel:`Register Payment`.
+   - The button needs the access rights of an accountant.
 
 Final invoice
 =============

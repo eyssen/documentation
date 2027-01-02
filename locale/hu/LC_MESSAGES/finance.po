@@ -1834,7 +1834,7 @@ msgstr "Banknapló (B bank)"
 msgid "Bank B account"
 msgstr "B bank számlája"
 
-#: ../../content/applications/finance/accounting/bank/internal_transfers.rst:71 ../../content/applications/finance/accounting/bank/reconciliation.rst:202
+#: ../../content/applications/finance/accounting/bank/internal_transfers.rst:71 ../../content/applications/finance/accounting/bank/reconciliation.rst:215
 msgid ":doc:`reconciliation_models`"
 msgstr ":doc:`reconciliation_models`"
 
@@ -1954,63 +1954,63 @@ msgstr "A :guilabel:`Párosítás` fül azokat a nyitott könyvelési tételsoro
 msgid "The search bar of the tab allows you to look for specific journal items, for example by invoice number when the bank label does not contain it."
 msgstr "A fül keresősávjában konkrét könyvelési tételsorokra kereshet, például számlaszám alapján, ha a banki megjegyzés nem tartalmazza azt."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:144
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:157
 msgid "Manual operations"
 msgstr "Manuális műveletek"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:146
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:159
 msgid "If there is no existing entry to match the selected transaction, reconcile the transaction manually in the :guilabel:`Manual operation` tab by choosing the :guilabel:`Account` and the :guilabel:`Amount`, and completing the optional :guilabel:`Partner`, :guilabel:`Name` and :guilabel:`Analytic Distribution` fields. This is also how you write off a small remaining difference after matching an invoice."
 msgstr "Ha nincs olyan meglévő tétel, amely a kiválasztott tranzakcióhoz illeszkedne, egyeztesse a tranzakciót kézzel a :guilabel:`Kézi művelet` fülön: válassza ki az :guilabel:`Főkönyvi számla` és az :guilabel:`Összeg` értékét, és töltse ki az opcionális :guilabel:`Partner`, :guilabel:`Név` és :guilabel:`Analitikus felosztás` mezőket. Így írhat le egy számla párosítása után fennmaradó kis különbözetet is."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:153
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:166
 msgid "When the selected counterpart is an invoice or a bill that is only partially covered by the payment, the tab explains how much of it will be reduced and offers a :guilabel:`fully paid` button. Clicking it reconciles the invoice entirely and books the difference as a new line in the resulting entry, which you can then re-assign to another account."
 msgstr "Ha a kiválasztott ellenoldal olyan kimenő vagy bejövő számla, amelyet a fizetés csak részben fedez, a fül megmutatja, mekkora résszel csökken, és felkínál egy :guilabel:`teljesen kifizetettnek` gombot. Erre kattintva a számla teljes egészében egyeztetésre kerül, a különbözet pedig új sorként kerül a keletkező tételbe, amelyet utána másik számlára is átsorolhat."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:161
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:174
 msgid "Reconciliation model buttons"
 msgstr "Egyeztetési modell gombok"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:163
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:176
 msgid "Use a :doc:`reconciliation model <reconciliation_models>` button for manual operations that are frequently used, such as bank fees or rounding differences. These buttons are displayed above the tabs and generate the counterpart line in one click; they can also be combined with existing entries."
 msgstr "A gyakran használt kézi műveletekhez – például banki költségekhez vagy kerekítési különbözetekhez – használjon :doc:`egyeztetési modell <reconciliation_models>` gombot. Ezek a gombok a fülek felett jelennek meg, és egy kattintással létrehozzák az ellenoldali sort; meglévő tételekkel is kombinálhatók."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:171
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:184
 msgid "Reconciliation filters"
 msgstr "Egyeztetési szűrők"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:173
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:186
 msgid "Recurring searches can be saved as **reconciliation filters** and reused in both panes of the reconciliation screen. Go to :menuselection:`Accounting --> Configuration --> Reconciliation Filters` and click :guilabel:`New`:"
 msgstr "Az ismétlődő kereséseket **egyeztetési szűrőként** mentheti el, és az egyeztetési képernyő mindkét paneljén újrahasználhatja. Lépjen a :menuselection:`Könyvelés --> Konfiguráció --> Párosítási szűrők` menüpontba, és kattintson az :guilabel:`Új` gombra:"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:177
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:190
 msgid ":guilabel:`Name`: the label shown in the reconciliation screen."
 msgstr ":guilabel:`Név`: az egyeztetési képernyőn megjelenő megnevezés."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:178
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:191
 msgid ":guilabel:`Applies to`: :guilabel:`Bank/cash lines` for the transaction list on the left, or :guilabel:`Counterpart candidates` for the list of entries to match."
 msgstr ":guilabel:`Érvényes`: :guilabel:`Bank/pénztár sorok` a bal oldali tranzakciólistához, vagy :guilabel:`Ellentétel-jelöltek` a párosítható tételek listájához."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:180
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:193
 msgid ":guilabel:`Domain`: the condition to apply, e.g. ``[('amount', '>', 100000)]``."
 msgstr ":guilabel:`Tartomány`: az alkalmazandó feltétel, például ``[('amount', '>', 100000)]``."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:181
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:194
 msgid ":guilabel:`Bank/cash journals`: restrict the filter to specific journals. Leave empty to apply it everywhere."
 msgstr ":guilabel:`Bank-/pénztárnaplók`: a szűrő adott naplókra korlátozása. Hagyja üresen, ha mindenhol érvényes legyen."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:183
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:196
 msgid ":guilabel:`User`: leave empty to share the filter with everyone, or set a user to make it private."
 msgstr ":guilabel:`Felhasználó`: hagyja üresen, ha a szűrőt mindenkivel megosztaná, vagy állítson be egy felhasználót, hogy privát legyen."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:184
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:197
 msgid ":guilabel:`Sequence`: the display order of the filters."
 msgstr ":guilabel:`Sorszám`: a szűrők megjelenítési sorrendje."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:189
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:202
 msgid "Automatic reconciliation"
 msgstr "Automatikus egyeztetés"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:191
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:204
 msgid "When a reconciliation model has :guilabel:`Auto-validate` enabled and its conditions are perfectly met, eYssen reconciles the transaction on its own, without waiting for you. Lines reconciled this way carry the :guilabel:`Automatic` provenance and name the rule that matched them, so an automatic match can always be traced back."
 msgstr "Ha egy egyeztetési modellnél be van kapcsolva az :guilabel:`Automatikus jóváhagyás`, és a feltételei tökéletesen teljesülnek, az eYssen magától, Önre való várakozás nélkül egyezteti a tranzakciót. Az így egyeztetett sorok :guilabel:`Automatikus` eredetjelölést kapnak, és megnevezik a párosítást végző szabályt, így egy automatikus párosítás mindig visszakövethető."
 
@@ -2830,23 +2830,23 @@ msgstr ":guilabel:`Napló`: Automatikusan beállítva, szükség esetén módos�
 msgid ":doc:`Currency <get_started/multi_currency>`. If the invoice's currency differs from the company's currency, the currency exchange rate is automatically displayed."
 msgstr ":doc:`Pénznem <get_started/multi_currency>`. Ha a számla pénzneme eltér a vállalat pénznemétől, az árfolyam automatikusan megjelenik."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:51 ../../content/applications/finance/accounting/vendor_bills.rst:119
+#: ../../content/applications/finance/accounting/customer_invoices.rst:51 ../../content/applications/finance/accounting/vendor_bills.rst:122
 msgid "In the :guilabel:`Invoice Lines` tab:"
 msgstr "Az :guilabel:`Számlasorok` fülön:"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:53 ../../content/applications/finance/accounting/vendor_bills.rst:121
+#: ../../content/applications/finance/accounting/customer_invoices.rst:53 ../../content/applications/finance/accounting/vendor_bills.rst:124
 msgid ":guilabel:`Product`: Click :guilabel:`Add a line`, then search for and select the product."
 msgstr ":guilabel:`Termék`: Kattintson az :guilabel:`Új sor` gombra, majd keresse meg és válassza ki a terméket."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:54 ../../content/applications/finance/accounting/vendor_bills.rst:122
+#: ../../content/applications/finance/accounting/customer_invoices.rst:54 ../../content/applications/finance/accounting/vendor_bills.rst:125
 msgid ":guilabel:`Quantity`"
 msgstr ":guilabel:`Mennyiség`"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:55 ../../content/applications/finance/accounting/vendor_bills.rst:123
+#: ../../content/applications/finance/accounting/customer_invoices.rst:55 ../../content/applications/finance/accounting/vendor_bills.rst:126
 msgid ":guilabel:`Price`"
 msgstr ":guilabel:`Ár`"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:56 ../../content/applications/finance/accounting/vendor_bills.rst:124
+#: ../../content/applications/finance/accounting/customer_invoices.rst:56 ../../content/applications/finance/accounting/vendor_bills.rst:127
 msgid ":doc:`Taxes <taxes>` (if applicable)"
 msgstr ":doc:`Adók <taxes>` (ha alkalmazandó)"
 
@@ -3046,7 +3046,7 @@ msgstr "A kiválasztott számlákhoz szalag kerül, jelezve, hogy egy folyamatba
 msgid "To check all invoices that have not yet been sent, go to :menuselection:`Accounting --> Customers --> Invoices`. In the :guilabel:`Invoices` list view, click into the search bar and filter on :guilabel:`Not Sent`."
 msgstr "A még el nem küldött összes számla ellenőrzéséhez lépjen a :menuselection:`Könyvelés --> Vevők --> Számlák` menübe. A :guilabel:`Számlák` listanézetben kattintson a keresősávba, és szűrjön a :guilabel:`Nem küldve` feltételre."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:449 ../../content/applications/finance/accounting/vendor_bills.rst:164
+#: ../../content/applications/finance/accounting/customer_invoices.rst:449 ../../content/applications/finance/accounting/vendor_bills.rst:167
 msgid "Payment and reconciliation"
 msgstr "Kifizetés és egyeztetés"
 
@@ -3054,11 +3054,11 @@ msgstr "Kifizetés és egyeztetés"
 msgid "In eYssen, an invoice is considered :guilabel:`Paid` when the associated accounting entry has been reconciled with a corresponding bank transaction."
 msgstr "Az eYssenben egy számla :guilabel:`Kifizetve` állapotúnak minősül, ha a kapcsolódó könyvelési bejegyzést egyeztették egy megfelelő banki tranzakcióval."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:455 ../../content/applications/finance/accounting/vendor_bills.rst:183
+#: ../../content/applications/finance/accounting/customer_invoices.rst:455 ../../content/applications/finance/accounting/vendor_bills.rst:186
 msgid ":doc:`payments`"
 msgstr ":doc:`payments`"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:456 ../../content/applications/finance/accounting/payments.rst:19 ../../content/applications/finance/accounting/vendor_bills.rst:184
+#: ../../content/applications/finance/accounting/customer_invoices.rst:456 ../../content/applications/finance/accounting/payments.rst:19 ../../content/applications/finance/accounting/vendor_bills.rst:187
 msgid ":doc:`bank/reconciliation`"
 msgstr ":doc:`bank/reconciliation`"
 
@@ -12690,7 +12690,7 @@ msgstr ":doc:`../accounting/customer_invoices/credit_notes`"
 msgid "Bill creation"
 msgstr "Számla létrehozása"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:23 ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:122
+#: ../../content/applications/finance/accounting/vendor_bills.rst:23 ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:153
 msgid "Manually"
 msgstr "Manuálisan"
 
@@ -12726,139 +12726,139 @@ msgstr "A számla feltöltése után a PDF-dokumentum a képernyő jobb oldalán
 msgid "If the uploaded file is a structured electronic invoice (e.g., UBL, Factur-X, or a PDF with an embedded XML), the bill is completed automatically from its content. Bills received via :ref:`Peppol <accounting/e-invoicing/receive-vendor-bills>` are also created automatically."
 msgstr "Ha a feltöltött fájl strukturált elektronikus számla (pl. UBL, Factur-X vagy beágyazott XML-t tartalmazó PDF), a szállítói számla a tartalma alapján automatikusan kitöltődik. A :ref:`Peppolon <accounting/e-invoicing/receive-vendor-bills>` keresztül érkezett számlák szintén automatikusan létrejönnek."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:51
+#: ../../content/applications/finance/accounting/vendor_bills.rst:54
 msgid "To automatically post bills from selected vendors, go to :menuselection:`Accounting --> Vendors --> Vendors` and select the relevant vendor. In the :guilabel:`Accounting` tab, under the :guilabel:`Automation` section, update the :guilabel:`Auto-post bills` field  with one of the following options:"
 msgstr "A kiválasztott szállítóktól érkező számlák automatikus könyveléséhez lépjen a :menuselection:`Könyvelés --> Beszállítók --> Beszállítók` menüpontra, és válassza ki a megfelelő szállítót. A :guilabel:`Könyvelés` fülön, az :guilabel:`Automatizálás` szakaszban frissítse az :guilabel:`Automatikus számlák közzététele` mezőt az alábbi lehetőségek egyikével:"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:56
+#: ../../content/applications/finance/accounting/vendor_bills.rst:59
 msgid ":guilabel:`Always`"
 msgstr ":guilabel:`Mindig`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:57
+#: ../../content/applications/finance/accounting/vendor_bills.rst:60
 msgid ":guilabel:`Ask after 3 validations without edits`"
 msgstr ":guilabel:`Kérdezd meg 3 érvényesítés után, szerkesztések nélkül`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:58
+#: ../../content/applications/finance/accounting/vendor_bills.rst:61
 msgid ":guilabel:`Never`"
 msgstr ":guilabel:`Soha`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:73
+#: ../../content/applications/finance/accounting/vendor_bills.rst:76
 msgid "Bill completion"
 msgstr "Számla kitöltése"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:75
+#: ../../content/applications/finance/accounting/vendor_bills.rst:78
 msgid "Whether the bill is created manually or automatically, make sure the following fields are appropriately completed:"
 msgstr "Függetlenül attól, hogy a számla manuálisan vagy automatikusan jön létre, gondoskodjon arról, hogy az alábbi mezők megfelelően ki legyenek töltve:"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:78
+#: ../../content/applications/finance/accounting/vendor_bills.rst:81
 msgid ":guilabel:`Vendor`: eYssen automatically fills in some information based on the information on the vendor's contact record as well as previous purchase orders and bills."
 msgstr ":guilabel:`Szállító`: Az eYssen automatikusan kitölt bizonyos adatokat a szállító kapcsolati rekordján, valamint a korábbi beszerzési rendeléseken és számlákon szereplő információk alapján."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:80
+#: ../../content/applications/finance/accounting/vendor_bills.rst:83
 msgid ":guilabel:`Bill Reference`: Add the invoice number of the vendor, or the sales order reference provided by the vendor. This field is used to :ref:`match <accounting/payments/payments-matching>` the products when they are received."
 msgstr ":guilabel:`Számla hivatkozás`: Adja meg a beszállító számlaszámát vagy a beszállító által megadott értékesítési rendelés hivatkozását. Ez a mező az áru beérkezésekor a termékek :ref:`egyeztetéséhez <accounting/payments/payments-matching>` szolgál."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:83
+#: ../../content/applications/finance/accounting/vendor_bills.rst:86
 msgid ":guilabel:`Auto-Complete`: Select a past bill/purchase order to complete the document automatically. The :guilabel:`Vendor` field should be completed before completing this field. See the :ref:`note below <accounting/vendor_bills/auto-complete-references>` for its effect on the references."
 msgstr ":guilabel:`Automatikus kitöltés`: Válasszon ki egy korábbi számlát/beszerzési rendelést a dokumentum automatikus kitöltéséhez. A :guilabel:`Beszállító` mezőt e mező kitöltése előtt kell megadni. A hivatkozásokra gyakorolt hatást lásd az :ref:`alábbi megjegyzésben <accounting/vendor_bills/auto-complete-references>`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:87
+#: ../../content/applications/finance/accounting/vendor_bills.rst:90
 msgid ":guilabel:`Bill Date`: Select the document's issuance date."
 msgstr ":guilabel:`Számla kelte`: Válassza ki a dokumentum kiállítási dátumát."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:88
+#: ../../content/applications/finance/accounting/vendor_bills.rst:91
 msgid ":guilabel:`Accounting Date`: Update the document's accounting registration date if needed."
 msgstr ":guilabel:`Könyvelési dátum`: Szükség esetén frissítse a dokumentum könyvelési regisztrációs dátumát."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:89
+#: ../../content/applications/finance/accounting/vendor_bills.rst:92
 msgid ":guilabel:`Payment Reference`: The :guilabel:`Memo` field automatically includes the payment reference once the payment is registered."
 msgstr ":guilabel:`Fizetési hivatkozás`: Az :guilabel:`Emlékeztető` mező a fizetés rögzítése után automatikusan tartalmazza a fizetési hivatkozást."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:91
+#: ../../content/applications/finance/accounting/vendor_bills.rst:94
 msgid ":guilabel:`Recipient Bank`: Indicates the vendor's account number to which the payment will be made. The account must be :doc:`trusted <payments/trusted_accounts>` to be used for outgoing payments."
 msgstr ":guilabel:`Címzett bank`: a szállító bankszámlaszáma, amelyre a kifizetés történik. Kimenő kifizetésekhez a számlának :doc:`megbízhatónak <payments/trusted_accounts>` kell lennie."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:94
+#: ../../content/applications/finance/accounting/vendor_bills.rst:97
 msgid ":guilabel:`Due Date` or :guilabel:`Payment Terms` must be specified for the bill payment."
 msgstr ":guilabel:`Fizetési határidő` vagy :guilabel:`Fizetési feltételek` megadása kötelező a számla kifizetéséhez."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:95
+#: ../../content/applications/finance/accounting/vendor_bills.rst:98
 msgid ":guilabel:`Journal`: Select which journal should record the bill and in which :doc:`currency <get_started/multi_currency>`."
 msgstr ":guilabel:`Napló`: Válassza ki, melyik napló rögzítse a számlát és milyen :doc:`pénznemben <get_started/multi_currency>`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:109
+#: ../../content/applications/finance/accounting/vendor_bills.rst:112
 msgid "When a purchase order is selected in :guilabel:`Auto-Complete`:"
 msgstr "Ha az :guilabel:`Automatikus kitöltés` mezőben beszerzési rendelést választ ki:"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:111
+#: ../../content/applications/finance/accounting/vendor_bills.rst:114
 msgid "a :guilabel:`Bill Reference` that is already filled in, such as the vendor's invoice number, is kept as it is;"
 msgstr "a már kitöltött :guilabel:`Számla hivatkozás`, például a beszállító számlaszáma, változatlan marad;"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:113
+#: ../../content/applications/finance/accounting/vendor_bills.rst:116
 msgid "an empty :guilabel:`Bill Reference` takes the :guilabel:`Vendor Reference` of the purchase order. If more purchase orders are added, their vendor references are appended, as long as the field contains nothing else;"
 msgstr "az üres :guilabel:`Számla hivatkozás` a beszerzési rendelés :guilabel:`Beszállítói hivatkozás` értékét veszi át. Ha további beszerzési rendeléseket ad hozzá, azok beszállítói hivatkozásai hozzáfűződnek, amíg a mező semmi mást nem tartalmaz;"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:116
+#: ../../content/applications/finance/accounting/vendor_bills.rst:119
 msgid "an empty :guilabel:`Payment Reference` takes the :guilabel:`Bill Reference`. A filled one is kept."
 msgstr "az üres :guilabel:`Fizetési hivatkozás` a :guilabel:`Számla hivatkozás` értékét veszi át. A kitöltött érték megmarad."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:127
+#: ../../content/applications/finance/accounting/vendor_bills.rst:130
 msgid "If the bill line does not correspond to an existing product in the database, click the :icon:`oi-view-list` :guilabel:`(bars)` icon to enter a description for the bill line without linking it to a product."
 msgstr "Ha a számlasor nem felel meg az adatbázisban szereplő meglévő terméknek, kattintson a :icon:`oi-view-list` :guilabel:`(sorok)` ikonra, és adjon meg egy leírást a számlasorhoz anélkül, hogy termékhez kötné."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:131
+#: ../../content/applications/finance/accounting/vendor_bills.rst:134
 msgid "To access the product catalog and view all items in an organized display, click :doc:`Catalog </applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/product_catalog>`. When the products and quantities are selected, click :guilabel:`Back to Bill` to return to the vendor bill; the selected catalog items will appear in the vendor bill lines."
 msgstr "A termékkatalógus eléréséhez és az összes elem rendezett megjelenítéséhez kattintson a :doc:`Katalógus </applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/product_catalog>` lehetőségre. Miután kiválasztotta a termékeket és mennyiségeket, kattintson a :guilabel:`Vissza a számlához` gombra a szállítói számlára való visszatéréshez; a kiválasztott katalóguselemek megjelennek a szállítói számla soraiban."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:136
+#: ../../content/applications/finance/accounting/vendor_bills.rst:139
 msgid "The :ref:`invoice line tools <accounting/invoice/line-tools>` (e.g., adding products from receipts, bulk adding products, copying line values) are also available on vendor bills. To record the purchase of a fixed asset or a prepaid expense, select an :guilabel:`Asset Category` on the bill line (see :doc:`vendor_bills/assets` and :doc:`vendor_bills/deferred_expenses`)."
 msgstr "A :ref:`számlasor-eszközök <accounting/invoice/line-tools>` (pl. termékek hozzáadása beérkezésekből, tömeges termékfelvitel, sorértékek másolása) a szállítói számlákon is elérhetők. Tárgyi eszköz vagy aktív időbeli elhatárolás (előre fizetett költség) beszerzésének rögzítéséhez válasszon :guilabel:`Eszközkategóriát` a számlasoron (lásd: :doc:`vendor_bills/assets` és :doc:`vendor_bills/deferred_expenses`)."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:142
+#: ../../content/applications/finance/accounting/vendor_bills.rst:145
 msgid "Multiple bills for the same purchase order may be issued if the vendor is on back-order and sends invoices as products are shipped or if the vendor sends partial bills or requests a deposit. In this case, multiple bills may have the same :guilabel:`Bill Reference`."
 msgstr "Ugyanahhoz a megrendeléshez több számla is kiállítható, ha a szállító visszarendelésre vár, és a termékek kiszállítása során küld számlákat, vagy ha a szállító részleges számlákat küld, illetve előleget kér. Ebben az esetben több számlának is azonos lehet a :guilabel:`Számla hivatkozása`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:149
+#: ../../content/applications/finance/accounting/vendor_bills.rst:152
 msgid "Bill confirmation"
 msgstr "Számla megerősítése"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:151
+#: ../../content/applications/finance/accounting/vendor_bills.rst:154
 msgid "Click :guilabel:`Confirm` when the document is completed. The status changes to :guilabel:`Posted`, and a journal entry is generated based on the vendor bill information. On confirmation, eYssen assigns each vendor bill a unique number from a defined :doc:`sequence <vendor_bills/sequence>`."
 msgstr "Kattintson a :guilabel:`Megerősítés` gombra, ha a dokumentum elkészült. Az állapot :guilabel:`Könyvelt` értékre változik, és egy naplóbejegyzés jön létre a szállítói számla adatai alapján. Megerősítéskor az eYssen egyedi sorszámot rendel minden szállítói számlához egy meghatározott :doc:`sorozatból <vendor_bills/sequence>`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:156
+#: ../../content/applications/finance/accounting/vendor_bills.rst:159
 msgid "Once confirmed, a vendor bill can no longer be updated. Click :guilabel:`Reset to draft` if changes are required."
 msgstr "A megerősítést követően a szállítói számla már nem módosítható. Kattintson a :guilabel:`Visszaállítás piszkozatra` gombra, ha módosítások szükségesek."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:158
+#: ../../content/applications/finance/accounting/vendor_bills.rst:161
 msgid "If an :doc:`approval rule <customer_invoices/invoice_approval>` applies to the bill, it must be approved before it can be confirmed."
 msgstr "Ha a szállítói számlára :doc:`jóváhagyási szabály <customer_invoices/invoice_approval>` vonatkozik, a számlát a megerősítés előtt jóvá kell hagyni."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:166
+#: ../../content/applications/finance/accounting/vendor_bills.rst:169
 msgid "To register a payment, click on :guilabel:`Pay`. In the :guilabel:`Pay` window, select the :guilabel:`Journal`, the :guilabel:`Payment Method`, the :guilabel:`Amount`, and the :guilabel:`Currency`."
 msgstr "Fizetés rögzítéséhez kattintson a :guilabel:`Fizetés` gombra. A :guilabel:`Fizetés` ablakban válassza ki a :guilabel:`Naplót`, a :guilabel:`Fizetési módot`, az :guilabel:`Összeget` és a :guilabel:`Pénznemet`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:170
+#: ../../content/applications/finance/accounting/vendor_bills.rst:173
 msgid "When the :guilabel:`Amount` paid is less than the total remaining amount on the vendor bill, the payment is :ref:`partial <accounting/payments/partial-payment>`, and the :guilabel:`Payment Difference` field displays the outstanding balance."
 msgstr "Ha a kifizetett :guilabel:`Összeg` kevesebb, mint a szállítói számlán fennmaradó teljes összeg, a fizetés :ref:`részleges <accounting/payments/partial-payment>`, és a :guilabel:`Fizetési különbözet` mező mutatja a fennálló egyenleget."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:174
+#: ../../content/applications/finance/accounting/vendor_bills.rst:177
 msgid "The :guilabel:`Memo` field is filled automatically if the :guilabel:`Payment Reference` has been set correctly on the vendor bill. If the field is empty, select the vendor invoice number as a reference."
 msgstr "Az :guilabel:`Emlékeztető` mező automatikusan kitöltődik, ha a :guilabel:`Fizetési hivatkozás` helyesen van beállítva a szállítói számlán. Ha a mező üres, válassza ki a szállítói számla számát hivatkozásként."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:178
+#: ../../content/applications/finance/accounting/vendor_bills.rst:181
 msgid "Then click :guilabel:`Create payment`. An :guilabel:`In Payment`/:guilabel:`Partial` banner appears on the bill until it is :doc:`reconciled <bank/reconciliation>` and its status updates to :guilabel:`Paid`."
 msgstr "Ezután kattintson a :guilabel:`Fizetés létrehozása` gombra. Egy :guilabel:`Kiegyenlítés alatt`/:guilabel:`Részleges` szalagcím jelenik meg a számlán, amíg az :doc:`egyeztetés <bank/reconciliation>` meg nem történik, és az állapota :guilabel:`Kifizetve` értékre nem frissül."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:189
+#: ../../content/applications/finance/accounting/vendor_bills.rst:192
 msgid "Aged payable report"
 msgstr "Lejárt kötelezettségek jelentés"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:191
+#: ../../content/applications/finance/accounting/vendor_bills.rst:194
 msgid "To get an overview of the open vendor bills and their due dates, go to :menuselection:`Accounting --> Reporting --> Dynamic Reports --> Aged Payable`. The report lists the vendors with their outstanding amounts by due period; expand a vendor to view the details of their outstanding bills."
 msgstr "A nyitott szállítói számlák és esedékességük áttekintéséhez lépjen a :menuselection:`Könyvelés --> Kimutatás --> Dinamikus jelentések --> Korosított fizetendő` menüpontra. A jelentés esedékességi időszakonként mutatja a szállítók nyitott összegeit; egy szállítót kibontva megtekintheti nyitott számláinak részleteit."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:196
+#: ../../content/applications/finance/accounting/vendor_bills.rst:199
 msgid "A printable version is available in :menuselection:`Accounting --> Reporting --> Partner Reports --> Aged Partner Balance` (select the :guilabel:`Payable Accounts`)."
 msgstr "Nyomtatható változat a :menuselection:`Könyvelés --> Kimutatás --> Partner jelentések --> Lejárt partneregyenleg` menüpontban érhető el (válassza a :guilabel:`Fizetendő számlák` lehetőséget)."
 
@@ -21298,151 +21298,143 @@ msgstr "Díjbekérők és előlegszámlák"
 msgid "A pro-forma invoice (*díjbekérő*) is a request for payment. It is not an accounting document: it has no journal entry, it is not reported to NAV and no VAT becomes due on it. When the customer pays, an **advance invoice** (*előlegszámla*) is issued for the received amount; the advance is then deducted on the final invoice of the sales order."
 msgstr "A díjbekérő fizetési felszólítás. Nem számviteli bizonylat: nem tartozik hozzá könyvelési tétel, nem kerül beküldésre a NAV-nak, és áfafizetési kötelezettség sem keletkezik róla. Amikor a vevő fizet, a befolyt összegről **előlegszámla** készül; az előleg ezután az értékesítési rendelés végszámláján kerül levonásra."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:39
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:41
 msgid ":guilabel:`Prefill down payment invoice email` (enabled by default): the payment dialog is opened with the invoice e-mail template pre-selected, so the paid advance invoice is e-mailed to the customer automatically. Disable it to decide case by case."
 msgstr ":guilabel:`Előlegszámla-fizetés e-mail előtöltése` (alapértelmezetten bekapcsolva): a fizetési párbeszédablak előre kiválasztott számla e-mail sablonnal nyílik meg, így a kifizetett előlegszámla automatikusan elküldésre kerül a vevőnek e-mailben. Kapcsolja ki, ha esetenként szeretne dönteni."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:42
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:44
 msgid ":guilabel:`Copy quotation note`: copy the terms and conditions of the sales order to the pro-forma invoice."
 msgstr ":guilabel:`Ajánlat megjegyzésének átvétele`: az értékesítési rendelés általános feltételeit átmásolja a díjbekérőre."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:44
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:46
 msgid ":guilabel:`List order lines on the pro forma`: default value of the :guilabel:`Add Lines` option when a pro-forma invoice is created."
 msgstr ":guilabel:`Rendelés tételeinek felsorolása a díjbekérőn`: a :guilabel:`Tételek hozzáadása` opció alapértelmezett értéke díjbekérő létrehozásakor."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:48
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:50
 msgid "The :guilabel:`Proforma prefix` setting has no effect; the prefix of the numbers is always `D`."
 msgstr "A :guilabel:`Díjbekérő előtag` beállításnak nincs hatása; a sorszámok előtagja mindig `D`."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:53
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:55
 msgid "Account of the advance"
 msgstr "Az előleg főkönyvi számlája"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:61
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:63
 msgid "Only the goods and services of the order are taken into account. A delivery line does not change the account."
 msgstr "Csak a rendelés termékei és szolgáltatásai kerülnek figyelembevételre. A szállítási sor nem változtatja meg a főkönyvi számlát."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:67
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:69
 msgid "If no category has a :guilabel:`Downpayment Account`, the income account of the products is used."
 msgstr "Ha egyetlen kategóriában sincs megadva :guilabel:`Előleg főkönyvi számla`, a termékek árbevételi számlája kerül felhasználásra."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:68
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:70
 msgid "The account mapping of the fiscal position of the order is applied to the selected account."
 msgstr "A kiválasztott számlára a rendszer alkalmazza a rendelés adózási pozíciójának számla-megfeleltetését."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:71
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:73
 msgid "Create a pro-forma invoice"
 msgstr "Díjbekérő létrehozása"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:74
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:76
 msgid "From a sales order"
 msgstr "Értékesítési rendelésből"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:81
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:84
 msgid ":guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed amount, the default);"
 msgstr ":guilabel:`Összeg típusa`: :guilabel:`Százalék` (a rendelés végösszegének százaléka) vagy :guilabel:`Összeg` (fix összeg, ez az alapértelmezés);"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:83
-msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total;"
-msgstr ":guilabel:`Érték`: alapértelmezés szerint a rendelés bruttó végösszegének az a része, amelyet a rendelés más díjbekérői még nem fednek le (összegként vagy a rendelés végösszegének százalékaként); a rendelés díjbekérői együtt nem haladhatják meg a rendelés végösszegét;"
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:86
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:90
 msgid ":guilabel:`Due Date (days)` (2 by default): the due date is today plus this number of days;"
 msgstr ":guilabel:`Fizetési határidő (nap)` (alapértelmezés: 2): a fizetési határidő a mai nap plusz ennyi nap;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:87
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:91
 msgid ":guilabel:`Add Lines`: lists the products of the order as notes under the advance line; the notes are copied to the advance invoice as well."
 msgstr ":guilabel:`Tételek hozzáadása`: a rendelés termékeit megjegyzésként felsorolja az előlegsor alatt; a megjegyzések az előlegszámlára is átkerülnek."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:97
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:101
 msgid "The :guilabel:`Delivery Address` of the pro-forma invoice is the customer's default delivery address. The printed pro-forma invoice shows the customer address only."
 msgstr "A díjbekérő :guilabel:`Szállítási cím` mezője a vevő alapértelmezett szállítási címe. A nyomtatott díjbekérő a vevő címét mutatja."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:109
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:113
 msgid "An order can have several pro-forma invoices, but together they cannot exceed the gross total of the order, rounded with the :ref:`cash rounding <localizations/hungary/cash-rounded-collection>` of its payment term. Every pro-forma invoice that is not cancelled counts with its original gross amount, also after it has been paid; a cancelled pro-forma invoice frees its amount. When the order total is already reached, :guilabel:`Create Proforma` is refused with the message *Proformas on ... already reach the order total (...)*: increase the order or revoke a pro-forma invoice first. A pro-forma invoice of the order that would exceed the order total (also when its lines are changed later) is refused with the remaining amount. The check is made only when a change can alter the amount (lines, currency, cash rounding, date, order or status), and the pro-forma invoices of a cancelled sales order are not checked. The :guilabel:`Pro Formas` smart button of the sales order opens the related pro-forma invoices."
 msgstr "Egy rendeléshez több díjbekérő is tartozhat, de együtt nem haladhatják meg a rendelés fizetési feltételének :ref:`készpénzkerekítésével <localizations/hungary/cash-rounded-collection>` kerekített bruttó végösszegét. Minden nem visszavont díjbekérő az eredeti bruttó összegével számít, a kifizetése után is; a visszavont díjbekérő felszabadítja az összegét. Ha a rendelés végösszege már elérve, a :guilabel:`Díjbekérő kiállítása` gombot a rendszer a *Proformas on ... already reach the order total (...)* üzenettel elutasítja: előbb növelje a rendelést, vagy vonjon vissza egy díjbekérőt. A rendelés olyan díjbekérőjét, amely túllépné a rendelés végösszegét (a sorai későbbi módosításakor is), a rendszer a fennmaradó összeg megadásával elutasítja. Az ellenőrzés csak olyan módosításnál fut le, amely az összeget megváltoztathatja (sorok, pénznem, készpénzkerekítés, dátum, rendelés vagy állapot), és a törölt értékesítési rendelések díjbekérőit nem ellenőrzi. Az értékesítési rendelés :guilabel:`Díjbekérők` okosgombja megnyitja a kapcsolódó díjbekérőket."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:124
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:155
 msgid "Go to :menuselection:`Accounting --> Customers --> Pro Forma Invoices` and click :guilabel:`New` to create a pro-forma invoice that is not linked to a sales order. Fill in the customer, the payment terms or due date, the :guilabel:`Bank Account` (of the company, mandatory) and the :guilabel:`Pro Forma Lines`."
 msgstr "Értékesítési rendeléshez nem kapcsolódó díjbekérő létrehozásához lépjen a :menuselection:`Könyvelés --> Vevők --> Díjbekérők` menüpontra, és kattintson az :guilabel:`Új` gombra. Töltse ki a vevőt, a fizetési feltételt vagy a fizetési határidőt, a :guilabel:`Bankszámla` mezőt (a vállalat bankszámlája, kötelező) és a :guilabel:`Díjbekérő tételek` részt."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:130
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:161
 msgid "Confirm and send"
 msgstr "Megerősítés és küldés"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:132
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:163
 msgid "Click :guilabel:`Confirm`. The pro-forma invoice gets its number and the status *Posted*; no journal entry is created."
 msgstr "Kattintson a :guilabel:`Megerősítés` gombra. A díjbekérő sorszámot és *Könyvelve* állapotot kap; könyvelési tétel nem jön létre."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:134
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:165
 msgid "Click :guilabel:`Send & Print` to e-mail the PDF to the customer with the *Send Pro Forma* template, or to download it. :guilabel:`Preview` shows the document as the customer sees it in the portal."
 msgstr "A :guilabel:`Küldés és nyomtatás` gombbal a PDF a *Send Pro Forma* sablonnal e-mailben elküldhető a vevőnek, vagy letölthető. Az :guilabel:`Előnézet` úgy mutatja a bizonylatot, ahogyan a vevő a portálon látja."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:138
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:169
 msgid ":guilabel:`Send & Print` stays available after the first sending, for example to e-mail the pro-forma invoice again or to another recipient. The PDF created at the first sending is reused."
 msgstr "A :guilabel:`Küldés és nyomtatás` az első küldés után is elérhető, például a díjbekérő ismételt elküldéséhez vagy egy másik címzettnek való küldéséhez. Az első küldéskor készült PDF kerül újra felhasználásra."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:146
-msgid "A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
-msgstr "Az előlegszámla nélküli piszkozat vagy megerősített díjbekérő a :guilabel:`Visszavonás` gombbal vonható vissza; ekkor piros :guilabel:`Visszavonva` szalag jelöli. Piszkozatba nem állítható vissza."
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:159
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:190
 msgid "Register the payment and issue the advance invoice"
 msgstr "Fizetés rögzítése és az előlegszámla kiállítása"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:161
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:192
 msgid "When the money arrives, open the pro-forma invoice and click :guilabel:`Register Payment`. In the dialog:"
 msgstr "Amikor a pénz megérkezik, nyissa meg a díjbekérőt, és kattintson a :guilabel:`Fizetés regisztrálása` gombra. A párbeszédablakban:"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:169
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:200
 msgid "select the :guilabel:`Bank Journal` (bank or cash journal of the payment) and the :guilabel:`Invoice Journal` (sales journal of the advance invoice);"
 msgstr "válassza ki a :guilabel:`Bank napló` (a fizetés bank- vagy pénztárnaplója) és a :guilabel:`Számla napló` (az előlegszámla értékesítési naplója) értékét;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:171
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:202
 msgid "set the :guilabel:`Fulfillment Date`: the day the payment was received;"
 msgstr "adja meg a :guilabel:`Teljesítés időpontja` értékét: azt a napot, amelyen a fizetés beérkezett;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:172
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:203
 msgid "check the :guilabel:`Payment Terms` of the advance invoice and the :guilabel:`Payment Method` of the payment;"
 msgstr "ellenőrizze az előlegszámla :guilabel:`Fizetési feltételek` és a fizetés :guilabel:`Fizetési mód` értékét;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:177
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:208
 msgid "Click :guilabel:`Register Payment`. In a single step, eYssen"
 msgstr "Kattintson a :guilabel:`Fizetés regisztrálása` gombra. Az eYssen egyetlen lépésben"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:185
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:216
 msgid "links the advance to the sales order, so that it is deducted on the final invoice;"
 msgstr "az előleget az értékesítési rendeléshez kapcsolja, hogy a végszámlán levonásra kerüljön;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:186
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:217
 msgid "confirms the invoice, which is :doc:`reported to NAV <nav_online_invoice>`;"
 msgstr "megerősíti a számlát, amely :doc:`beküldésre kerül a NAV-nak <nav_online_invoice>`;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:187
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:218
 msgid "registers the payment and reconciles it with the invoice;"
 msgstr "rögzíti a fizetést, és egyezteti a számlával;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:192
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:223
 msgid "When the pro-forma invoice comes from a sales order, the advance invoice takes the :guilabel:`Delivery Address` selected on that order. A delivery address changed later on the pro-forma invoice stays on the pro-forma invoice. The fiscal position of the advance invoice remains the fiscal position of the pro-forma invoice. A pro-forma invoice created without a sales order uses the customer's default delivery address on the advance invoice as well."
 msgstr "Ha a díjbekérő értékesítési rendelésből készült, az előlegszámla az azon a rendelésen kiválasztott :guilabel:`Szállítási cím` értékét kapja. A díjbekérőn később módosított szállítási cím a díjbekérőn marad. Az előlegszámla áfapozíciója a díjbekérő áfapozíciója marad. Értékesítési rendelés nélkül létrehozott díjbekérőnél az előlegszámla is a vevő alapértelmezett szállítási címét használja."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:199
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:230
 msgid "The advance invoices are listed in the :guilabel:`Down Payment Invoices` tab of the pro-forma invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field of the :guilabel:`Related Invoices` tab of the advance invoice."
 msgstr "Az előlegszámlák a díjbekérő :guilabel:`Előlegszámlák` fülén jelennek meg, a díjbekérő pedig az előlegszámla :guilabel:`Kapcsolódó számlák` fülének :guilabel:`Díjbekérő` mezőjében látható."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:212
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:287
 msgid "Final invoice"
 msgstr "Végszámla"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:219
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:294
 msgid "The final invoice takes the :guilabel:`Delivery Address` of the sales order. When the payment term has a :ref:`cash rounding <localizations/hungary/cash-rounded-collection>`, the rounding line of the final invoice is set so that an order paid in full in advance closes at zero."
 msgstr "A végszámla az értékesítési rendelés :guilabel:`Szállítási cím` értékét kapja. Ha a fizetési feltételhez :ref:`készpénzkerekítés <localizations/hungary/cash-rounded-collection>` tartozik, a végszámla kerekítési sora úgy áll be, hogy a teljes egészében előre kifizetett rendelés nullára záruljon."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:224
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:299
 msgid "Reports and customer portal"
 msgstr "Kimutatások és vevői portál"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:233
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:308
 msgid "Customers receive a secure link to the pro-forma invoice in the e-mail and can view it, print it and download it as a PDF in the portal. Online payment of pro-forma invoices is not available."
 msgstr "A vevők az e-mailben biztonságos hivatkozást kapnak a díjbekérőhöz, amelyet a portálon megtekinthetnek, kinyomtathatnak és PDF-ként letölthetnek. A díjbekérők online fizetése nem érhető el."
 
@@ -32910,7 +32902,7 @@ msgstr "Ha a tranzakció 7 napon belül nem kerül rögzítésre, az ügyfél jo
 msgid "You can :ref:`manually capture <payment_providers/manual_capture>` and :ref:`refund <payment_providers/refunds>` payments directly from your Adyen Customer Area."
 msgstr "A fizetéseket közvetlenül az Adyen Customer Area felületéről :ref:`manuálisan rögzítheti <payment_providers/manual_capture>` és :ref:`visszatérítheti <payment_providers/refunds>`."
 
-#: ../../content/applications/finance/payment_providers/adyen.rst:89 ../../content/applications/finance/payment_providers/asiapay.rst:50 ../../content/applications/finance/payment_providers/authorize.rst:51 ../../content/applications/finance/payment_providers/buckaroo.rst:37 ../../content/applications/finance/payment_providers/flutterwave.rst:44 ../../content/applications/finance/payment_providers/mercado_pago.rst:39 ../../content/applications/finance/payment_providers/mollie.rst:33 ../../content/applications/finance/payment_providers/nuvei.rst:87 ../../content/applications/finance/payment_providers/paypal.rst:80 ../../content/applications/finance/payment_providers/razorpay.rst:86 ../../content/applications/finance/payment_providers/redsys.rst:266 ../../content/applications/finance/payment_providers/stripe.rst:11 ../../content/applications/finance/payment_providers/wire_transfer.rst:91 ../../content/applications/finance/payment_providers/worldline.rst:71 ../../content/applications/finance/payment_providers/xendit.rst:64
+#: ../../content/applications/finance/payment_providers/adyen.rst:89 ../../content/applications/finance/payment_providers/asiapay.rst:50 ../../content/applications/finance/payment_providers/authorize.rst:51 ../../content/applications/finance/payment_providers/buckaroo.rst:37 ../../content/applications/finance/payment_providers/flutterwave.rst:44 ../../content/applications/finance/payment_providers/mercado_pago.rst:39 ../../content/applications/finance/payment_providers/mollie.rst:33 ../../content/applications/finance/payment_providers/nuvei.rst:87 ../../content/applications/finance/payment_providers/paypal.rst:80 ../../content/applications/finance/payment_providers/razorpay.rst:86 ../../content/applications/finance/payment_providers/redsys.rst:266 ../../content/applications/finance/payment_providers/stripe.rst:11 ../../content/applications/finance/payment_providers/wire_transfer.rst:106 ../../content/applications/finance/payment_providers/worldline.rst:71 ../../content/applications/finance/payment_providers/xendit.rst:64
 msgid ":doc:`../payment_providers`"
 msgstr ":doc:`../payment_providers`"
 
@@ -34298,11 +34290,11 @@ msgstr "Adja meg a fizetési utasításokat az :guilabel:`Üzenetek` lapon. Ha m
 msgid "You can also test wire transfers using the :ref:`payment_providers/test-mode`."
 msgstr "A banki átutalásokat a :ref:`payment_providers/test-mode` segítségével is tesztelheti."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:67
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:82
 msgid "Payment status page"
 msgstr "Fizetési állapot oldal"
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:69
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:84
 msgid "After the customer confirms a wire transfer payment, the transaction stays in the :guilabel:`Pending` state until you receive the money. eYssen normally shows a short *payment status* page (`/payment/status`) that forwards the customer to the order confirmation (or the portal document) once the transaction has been processed."
 msgstr "Miután a vevő megerősíti az átutalásos fizetést, a tranzakció :guilabel:`Függőben` állapotban marad, amíg a pénz meg nem érkezik. Az eYssen általában egy rövid *fizetési állapot* oldalt (`/payment/status`) jelenít meg, amely a tranzakció feldolgozása után a rendelés visszaigazolására (vagy a portál dokumentumára) irányítja tovább a vevőt."
 
@@ -34562,7 +34554,7 @@ msgstr "A lezárt pénztárjelentés-lap hézagmentes ``STAT`` sorszámot kap. V
 msgid "To use the provider, go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Online Bank Synchronization` in the :guilabel:`Accounting` section, :guilabel:`Save`, and then enable :guilabel:`Bank Synchronization by Enable Banking`. Enable Banking is a third-party service: you need an account and a registered application with them."
 msgstr "A szolgáltató használatához lépjen a :menuselection:`Könyvelés --> Konfiguráció --> Beállítások` menüpontba, engedélyezze a :guilabel:`Könyvelés` szakaszban az :guilabel:`Online bankszinkronizálás` lehetőséget, kattintson a :guilabel:`Mentés` gombra, majd engedélyezze a :guilabel:`Bankszinkronizálás az Enable Bankinggel` lehetőséget. Az Enable Banking külső szolgáltatás: fiókra és náluk regisztrált alkalmazásra van szükség."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:196
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:209
 msgid "Transactions that could not be matched at import time are retried once a day by the *Bookkeeping: retry automatic statement line reconciliation* scheduled action, which picks up the backlog in rotation. This means a transaction may become reconciled after the fact, for instance once the corresponding invoice is finally posted."
 msgstr "Az importáláskor párosítatlanul maradt tranzakciókat a *Könyvelés: automatikus kivonatsor-párosítás újrapróbálása* ütemezett művelet naponta egyszer újra megpróbálja, a hátralékot sorban haladva. Ezért egy tranzakció utólag is egyeztetetté válhat, például amikor a hozzá tartozó számlát végül lekönyvelik."
 
@@ -37986,15 +37978,15 @@ msgstr "Spanyol vállalatoknál lépjen a :menuselection:`Könyvelés --> Konfig
 msgid "When Redsys is installed, the :guilabel:`Card`, :guilabel:`Bizum`, :guilabel:`Visa` and :guilabel:`Mastercard` payment methods are activated for the provider. To change this, click :guilabel:`Enable Payment Methods` in the :guilabel:`Configuration` tab of the provider. See :ref:`payment_providers/payment_methods` for more information."
 msgstr "A Redsys telepítésekor a :guilabel:`Kártya`, :guilabel:`Bizum`, :guilabel:`Visa` és :guilabel:`Mastercard` fizetési módok aktiválódnak a szolgáltatónál. Ennek módosításához kattintson a szolgáltató :guilabel:`Konfiguráció` fülén az :guilabel:`Enable Payment Methods` gombra. További információkért lásd :ref:`payment_providers/payment_methods`."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:74
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:89
 msgid "With the *Payment Custom — Skip Status Page* module installed, the customer is redirected **directly** to the confirmation page after choosing :guilabel:`Wire Transfer` (or any other manual payment method based on it), without passing through the status page. The redirection happens on the server, so it works even when the website's JavaScript is blocked or outdated. The pending transaction is then post-processed automatically by the scheduled action :guilabel:`Payment: Post-process transactions` within a few minutes, exactly as when a customer clicks the :guilabel:`Skip` link of the status page. Online payment providers and cancelled or failed payments are not affected."
 msgstr "Ha a *Payment Custom — Skip Status Page* modul telepítve van, a vevő a :guilabel:`Banki átutalás` (vagy bármely más, erre épülő kézi fizetési mód) kiválasztása után az állapotoldal kihagyásával **közvetlenül** a visszaigazoló oldalra kerül. Az átirányítás a kiszolgálón történik, így akkor is működik, ha a weboldal JavaScriptje blokkolt vagy elavult. A függőben lévő tranzakciót ezután a :guilabel:`Fizetés: tranzakciók utófeldolgozása` ütemezett művelet néhány percen belül automatikusan feldolgozza, pontosan úgy, mintha a vevő az állapotoldal :guilabel:`Kihagyás` hivatkozására kattintott volna. Az online fizetési szolgáltatókat, valamint a megszakított vagy sikertelen fizetéseket ez nem érinti."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:84
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:99
 msgid "This behavior requires the *Payment Custom — Skip Status Page* module, which you can :ref:`install <general/install>` from the :guilabel:`Apps` menu; it has no settings."
 msgstr "Ehhez a működéshez a *Payment Custom — Skip Status Page* modul szükséges, amelyet az :guilabel:`Alkalmazások` menüből :ref:`telepíthet <general/install>`; beállításai nincsenek."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:87
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:102
 msgid "For a payment on delivery, the status page only thanks the customer for the order: no transfer data and no payment reference are displayed."
 msgstr "Utánvétes fizetésnél az állapotoldal csak megköszöni a vevő rendelését: nem jelennek meg sem átutalási adatok, sem fizetési közlemény."
 
@@ -38194,15 +38186,15 @@ msgstr "Miután a bevallani kívánt időszak összes adót érintő tranzakció
 msgid "With this feature, the :guilabel:`Fiscal Position Type` of a contact (:guilabel:`End customer (B2C)` or :guilabel:`Company (B2B)`) is also taken into account: if it is set, only the fiscal positions with the same :guilabel:`Type` are detected automatically for the contact. The fiscal positions created for the OSS are of the :guilabel:`End customer (B2C)` type. The default for new contacts is set in the :guilabel:`Default Partner Fiscal Position Type` field of the company."
 msgstr "Ezzel a funkcióval a kapcsolat :guilabel:`Pénzügyi pozíció típusa` (:guilabel:`Végfelhasználó (B2C)` vagy :guilabel:`Cég (B2B)`) is figyelembe vételre kerül: ha meg van adva, a kapcsolathoz csak az azonos :guilabel:`Típus` értékű pénzügyi pozíciók ismerhetők fel automatikusan. Az OSS-hez létrehozott pénzügyi pozíciók :guilabel:`Végfelhasználó (B2C)` típusúak. Az új kapcsolatok alapértelmezése a vállalat :guilabel:`Partner alapértelmezett pénzügyi pozíció típusa` mezőjében állítható be."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:60
+#: ../../content/applications/finance/accounting/vendor_bills.rst:63
 msgid "The option only works if :guilabel:`Auto-validate bills` is enabled in the :guilabel:`Vendor Bills` section of :menuselection:`Accounting --> Configuration --> Settings`, which is the default."
 msgstr "Az opció csak akkor működik, ha az :guilabel:`Automatikus számlák érvényesítése` beállítás be van kapcsolva a :menuselection:`Könyvelés --> Konfiguráció --> Beállítások` menü :guilabel:`Beszállítói számlák` szakaszában, ami az alapértelmezés."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:64
+#: ../../content/applications/finance/accounting/vendor_bills.rst:67
 msgid ":doc:`/applications/productivity/ai/vendor_bills`"
 msgstr ":doc:`/applications/productivity/ai/vendor_bills`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:66
+#: ../../content/applications/finance/accounting/vendor_bills.rst:69
 msgid "To record purchases that are documented with a receipt instead of an invoice, enable :guilabel:`Purchase Receipt` in the same section. This adds the :menuselection:`Accounting --> Vendors --> Receipts` menu."
 msgstr "Ha a számla helyett nyugtával dokumentált beszerzéseket szeretne rögzíteni, kapcsolja be a :guilabel:`Beszerzési nyugta` beállítást ugyanabban a szakaszban. Ez hozzáadja a :menuselection:`Könyvelés --> Beszállítók --> Beszállítások` menüt."
 
@@ -38382,7 +38374,7 @@ msgstr "A konfigurációs menükhöz :guilabel:`Tanácsadó` könyvelési jogosu
 msgid "Both files are validated against the official XSD schema before they can be downloaded. The exports can be created by users with the :guilabel:`Advisor` accounting access right; accountants can view and download them."
 msgstr "A letöltés előtt a rendszer mindkét fájlt a hivatalos XSD-séma alapján ellenőrzi. Az exportokat a :guilabel:`Tanácsadó` könyvelési jogosultsággal rendelkező felhasználók hozhatják létre; a könyvelők megtekinthetik és letölthetik őket."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:226
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:301
 msgid "Two PDF reports are available in the :guilabel:`Print` menu: :guilabel:`Proformas` and :guilabel:`Proformas without Payment`. The document is titled *Pro Forma Invoice* (*Draft* or *Cancelled Pro Forma Invoice*) and shows the Hungarian tax number, the group tax number, the EU VAT number and the company registry number of the customer, the dates, the payment method, the bank account and payment reference, the lines with net, VAT and gross amounts, and the exchange rate for foreign-currency documents."
 msgstr "A :guilabel:`Nyomtatás` menüben két PDF-riport érhető el: :guilabel:`Díjbekérők` és :guilabel:`Díjbekérők fizetés nélkül`. A bizonylat címe *Díjbekérő* (*Díjbekérő tervezet*, illetve *Visszavont díjbekérő*), és tartalmazza a vevő magyar adószámát, csoportos adószámát, közösségi adószámát és cégjegyzékszámát, a dátumokat, a fizetési módot, a bankszámlát és a fizetési hivatkozást, a sorokat nettó, áfa- és bruttó összeggel, devizás bizonylatnál pedig az árfolyamot."
 
@@ -38610,57 +38602,202 @@ msgstr "Válassza ki az :guilabel:`Összeg típusa` mezőt (a rendelés végöss
 msgid "Click :guilabel:`Confirm`, then :guilabel:`Send & Print` to email the document to the customer. When the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the :guilabel:`Amount Received`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`, and confirm. A down payment invoice is created, posted, and paid in one step, and it is deducted from the final invoice of the sales order. A pro forma invoice can be paid in several installments; one without a down payment invoice can be withdrawn with :guilabel:`Cancel`."
 msgstr "Kattintson a :guilabel:`Megerősítés`, majd a :guilabel:`Küldés és nyomtatás` gombra a dokumentum e-mailben való elküldéséhez. Amikor a pénz megérkezik, kattintson a díjbekérőn a :guilabel:`Fizetés regisztrálása` gombra, adja meg a :guilabel:`Beérkezett összeg` értékét, válassza ki a :guilabel:`Bank napló` és a :guilabel:`Számla napló` mezőt, majd erősítse meg. Egy lépésben létrejön, könyvelésre és kifizetésre kerül az előlegszámla, amely az értékesítési rendelés végszámlájából levonásra kerül. A díjbekérő több részletben is kifizethető; az előlegszámla nélküli díjbekérő a :guilabel:`Visszavonás` gombbal vonható vissza."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:55
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:57
 msgid "The lines of the advance have no product, so their account is taken from the products of the sales order. To book advances on a separate account, open the product category in :menuselection:`Accounting --> Configuration --> Product Categories` and set the :guilabel:`Downpayment Account`. A category without this account uses the account of its parent category."
 msgstr "Az előleg soraihoz nem tartozik termék, ezért a főkönyvi számlájuk az értékesítési rendelés termékeiből származik. Ha az előlegeket külön főkönyvi számlára szeretné könyvelni, nyissa meg a termékkategóriát a :menuselection:`Könyvelés --> Konfiguráció --> Termék kategóriák` menüben, és állítsa be az :guilabel:`Előleg főkönyvi számla` mezőt. Az ilyen számla nélküli kategória a szülőkategóriája számláját használja."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:63
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:65
 msgid "Each line of the advance uses the account of the products that have the same taxes. If these have no account, all products of the order are taken into account."
 msgstr "Az előleg minden sora az azonos adójú termékek főkönyvi számláját használja. Ha ezekhez nincs számla megadva, a rendelés összes terméke számításba kerül."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:65
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:67
 msgid "If the products lead to different down payment accounts, the account with the largest untaxed amount is used."
 msgstr "Ha a termékek eltérő előleg főkönyvi számlákhoz vezetnek, a legnagyobb nettó összegű számla kerül felhasználásra."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:76
-msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
-msgstr "A :guilabel:`Díjbekérő kiállítása` gomb akkor jelenik meg a megerősített értékesítési rendelésen, ha a :guilabel:`Díjbekérő rendelésből` engedélyezve van, a fizetési feltételen be van jelölve a :guilabel:`Díjbekérő engedélyezése`, és a rendelésen van még számlázandó mennyiség. Csak a számlázási jogosultsággal rendelkező felhasználók látják. Kattintson rá, és töltse ki a párbeszédablakot:"
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:90
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:94
 msgid "Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment terms, customer reference and bank account of the order. The requested gross amount is divided among *Down payment* lines (translated to the language of the customer), one for each combination of taxes on the order, so an order with 27% and 5% VAT gets two lines. Fixed taxes, which are charged by quantity, are not added to an advance. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if :guilabel:`Automatic Cash Rounding` is enabled in the settings."
 msgstr "Kattintson a :guilabel:`Kiállítás` gombra. Tervezet díjbekérő nyílik meg a rendelés vevőjével, pénznemével, fizetési feltételével, vevői hivatkozásával és bankszámlájával. A kért bruttó összeg *Előleg* sorokra oszlik (a vevő nyelvére fordítva), a rendelésen szereplő minden adókombinációhoz egy sorral, így a 27%-os és 5%-os áfát tartalmazó rendelés két sort kap. A mennyiség alapján felszámított, fix összegű adók nem kerülnek az előlegre. Ha a beállításokban az :guilabel:`Automatikus készpénzkerekítés` engedélyezve van, a :ref:`készpénzkerekítés <localizations/hungary/payment-terms>` automatikusan alkalmazásra kerül."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:141
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:172
 msgid "The list opens with the :guilabel:`Not Paid` filter. The :guilabel:`Payment Status` of a pro-forma invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment`, :guilabel:`Paid` or :guilabel:`Reversed`. It follows the payments and the credit notes of its advance invoices."
 msgstr "A lista a :guilabel:`Nincs fizetve` szűrővel nyílik meg. A díjbekérő :guilabel:`Fizetés állapota` :guilabel:`Nincs fizetve`, :guilabel:`Részben fizetve`, :guilabel:`Fizetés folyamatban`, :guilabel:`Fizetve` vagy :guilabel:`Visszafordított`. Az állapot az előlegszámlák fizetéseit és jóváíró számláit követi."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:164
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:195
 msgid "enter the :guilabel:`Amount Received`. It is pre-filled with the amount that is still open. If the customer paid only a part of it, enter that part: the pro-forma invoice stays open for the rest and can be paid in several installments;"
 msgstr "adja meg a :guilabel:`Beérkezett összeg` értékét. A mezőt a program a még nyitott összeggel tölti ki. Ha a vevő ennek csak egy részét fizette ki, azt a részt írja be: a díjbekérő a maradékra nyitva marad, és több részletben is kifizethető;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:167
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:198
 msgid "check how the amount is divided among the lines. You can change the :guilabel:`Gross Amount` of a line; :guilabel:`Amount Received` then follows the sum of the lines;"
 msgstr "ellenőrizze, hogyan oszlik meg az összeg a sorok között. Egy sor :guilabel:`Bruttó összeg` értéke módosítható; ekkor a :guilabel:`Beérkezett összeg` a sorok összegét követi;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:174
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:205
 msgid "choose the :guilabel:`Email Template`, and leave :guilabel:`Send Invoice` on to send the advance invoice to the customer."
 msgstr "válassza ki az :guilabel:`E-mail sablon` értékét, és hagyja bekapcsolva a :guilabel:`Számla küldése` lehetőséget, ha el szeretné küldeni az előlegszámlát a vevőnek."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:179
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:210
 msgid "creates the advance invoice with today's invoice date and the given fulfillment and accounting date, with lines named after the pro-forma lines and the pro-forma number. Its total is exactly the received amount. The :guilabel:`Customer Reference` of the pro-forma invoice (taken from the sales order) becomes the reference printed on the advance invoice; if it is empty, the :guilabel:`Reference` of the pro-forma invoice is used;"
 msgstr "létrehozza az előlegszámlát a mai nappal mint a számla keltével, a megadott teljesítési időponttal és könyvelési dátummal, a díjbekérő sorai és sorszáma alapján elnevezett sorokkal. Végösszege pontosan a beérkezett összeg. A díjbekérő :guilabel:`Ügyfél hivatkozása` mezője (az értékesítési rendelésből) lesz az előlegszámlán megjelenő hivatkozás; ha üres, a díjbekérő :guilabel:`Hivatkozás` mezője kerül rá;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:188
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:219
 msgid "e-mails the paid advance invoice to the customer, if :guilabel:`Send Invoice` was on."
 msgstr "e-mailben elküldi a kifizetett előlegszámlát a vevőnek, ha a :guilabel:`Számla küldése` be volt kapcsolva."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:190
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:221
 msgid "A payment cannot be registered when the sales order is cancelled."
 msgstr "Törölt értékesítési rendeléshez nem rögzíthető fizetés."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:214
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:289
 msgid "Invoice the sales order as usual with :guilabel:`Create Invoice` once the goods are delivered or the service is performed. The advance invoices are deducted automatically, with the same lines and taxes that were invoiced in advance; see :ref:`advance and final invoices <localizations/hungary/corrective>` for the option limiting the deduction."
 msgstr "Az áru kiszállítása vagy a szolgáltatás teljesítése után számlázza ki az értékesítési rendelést a szokásos módon, a :guilabel:`Számla létrehozása` gombbal. Az előlegszámlák automatikusan levonásra kerülnek, ugyanazokkal a sorokkal és adókkal, amelyekkel az előleg számlázása történt; a levonást korlátozó opcióról lásd: :ref:`előleg- és végszámlák <localizations/hungary/corrective>`."
+
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:144
+msgid "Pay a pro forma invoice"
+msgstr "Díjbekérő fizetése"
+
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:146
+msgid "When the :guilabel:`Pro Forma Invoices` feature is enabled, the :guilabel:`Pay Pro Forma` button books incoming money directly on a pro forma invoice: the advance invoice is created and matched with the bank transaction in one step. If the text of the transaction names a pro forma invoice or its sales order, it is listed above the resulting entry. See :ref:`localizations/hungary/proforma-bank`."
+msgstr "Ha a :guilabel:`Díjbekérők` funkció engedélyezve van, a :guilabel:`Díjbekérő fizetése` gomb a beérkező pénzt közvetlenül egy díjbekérőre könyveli: az előlegszámla egy lépésben elkészül, és párosításra kerül a banki tranzakcióval. Ha a tranzakció szövege megnevez egy díjbekérőt vagy annak értékesítési rendelését, az a létrejövő tétel fölött látható. Lásd :ref:`localizations/hungary/proforma-bank`."
+
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:151
+msgid "Reconciliation models do not validate such a transaction on their own, unless they find exactly the invoice or the payment that waits for the money."
+msgstr "Az egyeztetési modellek nem hagynak jóvá önállóan ilyen tranzakciót, kivéve, ha pontosan azt a számlát vagy fizetést találják meg, amely a pénzre vár."
+
+#: ../../content/applications/finance/accounting/vendor_bills.rst:50
+msgid "A bill can also be :ref:`created from a file in the Documents app <documents/vendor-bill>`, where bills that arrive by e-mail or from a scanner can wait in an :ref:`inbox <documents/inbox>`."
+msgstr "Szállítói számla a :ref:`Dokumentumok alkalmazásban lévő fájlból is készíthető <documents/vendor-bill>`, ahol az e-mailben vagy szkennerről érkező számlák egy :ref:`beérkező mappában <documents/inbox>` várakozhatnak."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:39
+msgid ":guilabel:`Pro Formas from Quotations` (disabled by default): pro-forma invoices can also be created :ref:`before the order is confirmed <localizations/hungary/proforma-quotation>`."
+msgstr ":guilabel:`Díjbekérő ajánlatból` (alapértelmezetten kikapcsolva): díjbekérő már :ref:`a rendelés megerősítése előtt <localizations/hungary/proforma-quotation>` is készíthető."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:78
+msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order, or also on a quotation if :guilabel:`Pro Formas from Quotations` is enabled, when :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
+msgstr "A :guilabel:`Díjbekérő kiállítása` gomb a megerősített értékesítési rendelésen jelenik meg, illetve ha a :guilabel:`Díjbekérő ajánlatból` engedélyezve van, az árajánlaton is, amennyiben a :guilabel:`Díjbekérő rendelésből` engedélyezve van, a fizetési feltételen be van jelölve a :guilabel:`Díjbekérő engedélyezése`, és a rendelésen van még számlázandó mennyiség. Csak a számlázási jogosultsággal rendelkező felhasználók látják. Kattintson rá, és töltse ki a párbeszédablakot:"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:86
+msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total. Online payments and other invoices of the order are taken off;"
+msgstr ":guilabel:`Érték`: alapértelmezés szerint a rendelés bruttó végösszegének az a része, amelyet a rendelés más díjbekérői még nem fednek le (összegként vagy a rendelés végösszegének százalékaként); a rendelés díjbekérői együtt nem haladhatják meg a rendelés végösszegét. Az online fizetések és a rendelés más számlái levonásra kerülnek;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:125
+msgid "If the order total later becomes smaller than its pro-forma invoices, a warning on the order and in the payment dialog asks you to revoke the unpaid pro-forma invoice and to create a new one."
+msgstr "Ha a rendelés végösszege később kisebb lesz a díjbekérőinél, a rendelésen és a fizetési ablakban figyelmeztetés kéri, hogy vonja vissza a kifizetetlen díjbekérőt, és készítsen újat."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:131
+msgid "From a quotation"
+msgstr "Árajánlatból"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:133
+msgid "If customers pay before they get an order confirmation, enable :guilabel:`Pro Formas from Quotations` in the settings. :guilabel:`Create Proforma` is then displayed on quotations too. The cart of a web shop customer is an exception: send the quotation first."
+msgstr "Ha a vevők a rendelés visszaigazolása előtt fizetnek, engedélyezze a beállításokban a :guilabel:`Díjbekérő ajánlatból` lehetőséget. A :guilabel:`Díjbekérő kiállítása` gomb ekkor az árajánlatokon is megjelenik. Kivétel a webshop vevőjének kosara: előbb küldje el az árajánlatot."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:137
+msgid "Paying the pro-forma invoice creates the advance invoice, but **does not confirm the order**. Confirm it yourself, or let the customer sign the quotation in the portal: the order is confirmed when it is signed and the required amount has arrived, whether online or by bank transfer."
+msgstr "A díjbekérő kifizetésekor elkészül az előlegszámla, de **a rendelés nem erősítődik meg**. Erősítse meg Ön, vagy írassa alá a vevővel az árajánlatot a portálon: a rendelés akkor válik megerősítetté, ha alá van írva, és a szükséges összeg beérkezett, akár online, akár banki átutalással."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:141
+msgid "Until then the money received is protected:"
+msgstr "Addig a beérkezett pénz védett:"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:143
+msgid "the customer, the company and the currency of the quotation cannot be changed while it has a pro-forma invoice that is not revoked, or an advance invoice that is not credited;"
+msgstr "az árajánlat vevője, vállalata és pénzneme nem módosítható, amíg van vissza nem vont díjbekérője vagy nem jóváírt előlegszámlája;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:145
+msgid "a quotation with a pro-forma invoice cannot be deleted until that is revoked;"
+msgstr "a díjbekérővel rendelkező árajánlat nem törölhető, amíg a díjbekérőt vissza nem vonják;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:146
+msgid "another :ref:`version <sales/order-versions>` of the quotation cannot be confirmed while one of them has an advance invoice."
+msgstr "az árajánlat másik :ref:`verziója <sales/order-versions>` nem erősíthető meg, amíg valamelyikhez előlegszámla tartozik."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:149
+msgid "When an order is cancelled, its unpaid pro-forma invoices are revoked. If it has an advance invoice, the salesperson gets an activity to credit it and to return the money."
+msgstr "Ha egy rendelést visszavonnak, a kifizetetlen díjbekérői is visszavonásra kerülnek. Ha van előlegszámlája, az értékesítő tevékenységet kap a jóváírásáról és a pénz visszautalásáról."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:177
+msgid "A draft or confirmed pro-forma invoice without advance invoice, or whose advance invoices were all credited in full, can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
+msgstr "Az a piszkozat vagy megerősített díjbekérő, amelynek nincs előlegszámlája, vagy amelynek minden előlegszámláját teljes egészében jóváírták, a :guilabel:`Visszavonás` gombbal vonható vissza; ekkor piros :guilabel:`Visszavonva` szalag jelöli. Piszkozatba nem állítható vissza."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:245
+msgid "Pay a pro-forma invoice from the bank transaction"
+msgstr "Díjbekérő fizetése a banki tranzakcióból"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:247
+msgid "If the bank transactions are imported or synchronized, the payment does not have to be registered separately. In the :ref:`bank reconciliation view <accounting/reconciliation/access>`, select the incoming transaction. When its text contains the number of a pro-forma invoice or of its sales order, the pro-forma invoice is listed above the resulting entry with its open amount. If it cannot be paid, the reason is displayed next to it."
+msgstr "Ha a banki tranzakciókat importálja vagy szinkronizálja, a fizetést nem kell külön rögzíteni. A :ref:`banki egyeztetési nézetben <accounting/reconciliation/access>` válassza ki a beérkező tranzakciót. Ha a szövegében szerepel egy díjbekérő vagy az értékesítési rendelése száma, a díjbekérő a nyitott összegével a létrejövő tétel fölött látható. Ha nem fizethető ki, mellette olvasható az oka."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:253
+msgid "Click :guilabel:`Pay Pro Forma`. The pro-forma invoices found are already in the list. Add others by number, customer or amount: one transfer can pay several of them."
+msgstr "Kattintson a :guilabel:`Díjbekérő fizetése` gombra. A megtalált díjbekérők már szerepelnek a listában. Továbbiakat szám, ügyfél vagy összeg alapján adhat hozzá: egy átutalás több díjbekérőt is kifizethet."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:255
+msgid "Check the :guilabel:`Amount` of each pro-forma invoice. It can be less than the open amount."
+msgstr "Ellenőrizze az :guilabel:`Összeg` értékét minden díjbekérőnél. Lehet kevesebb a nyitott összegnél."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:256
+msgid "If more money arrived, choose under :guilabel:`Remaining Money`:"
+msgstr "Ha több pénz érkezett, a :guilabel:`Fennmaradó pénz` alatt válasszon:"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:258
+msgid ":guilabel:`Keep it as an open credit of the customer`: the rest stays on the customer's account and can be used for a later invoice;"
+msgstr ":guilabel:`Maradjon az ügyfél nyitott túlfizetéseként`: a maradék az ügyfél számláján marad, és egy későbbi számlához felhasználható;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:260
+msgid ":guilabel:`Match the rest by hand`: the transaction stays open. Add what the rest pays, then click :guilabel:`Validate`. In this case the invoices are not e-mailed."
+msgstr ":guilabel:`A maradék kézi párosítása`: a tranzakció nyitva marad. Adja hozzá, amit a maradék kifizet, majd kattintson a :guilabel:`Jóváhagyás` gombra. Ebben az esetben a számlákat a program nem küldi el e-mailben."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:263
+msgid "Click :guilabel:`Create Invoice and Book`."
+msgstr "Kattintson a :guilabel:`Számla létrehozása és könyvelése` gombra."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:265
+msgid "eYssen creates and confirms an advance invoice for the amount received, dated on the day of the bank credit, and matches it with the transaction. No separate payment is created. If an :guilabel:`Email Template` is selected and :guilabel:`Send Invoice` is on, the customer receives the paid invoice."
+msgstr "Az eYssen a beérkezett összegről előlegszámlát készít és erősít meg a banki jóváírás napjával, és párosítja a tranzakcióval. Külön fizetés nem jön létre. Ha van kiválasztott :guilabel:`E-mail sablon`, és a :guilabel:`Számla küldése` be van kapcsolva, a vevő megkapja a kifizetett számlát."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:279
+msgid "If a part of the order was already invoiced in another way, at most the amount that is left to invoice can be paid. The list names the invoices that limit it. :guilabel:`Register Payment` on the pro-forma invoice does not have this limit."
+msgstr "Ha a rendelés egy részét már más módon kiszámlázták, legfeljebb a még számlázandó összeg fizethető ki. A lista megnevezi a korlátot okozó számlákat. A díjbekérőn lévő :guilabel:`Fizetés regisztrálása` gombra ez a korlát nem vonatkozik."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:282
+msgid "A pro-forma invoice in another currency than the transaction has to be paid with :guilabel:`Register Payment`."
+msgstr "A tranzakciótól eltérő pénznemű díjbekérőt a :guilabel:`Fizetés regisztrálása` gombbal kell kifizetni."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:284
+msgid "The button needs the access rights of an accountant."
+msgstr "A gomb használatához könyvelői jogosultság szükséges."
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:67
+msgid "Amount of an open transaction"
+msgstr "Nyitott tranzakció összege"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:69
+msgid "Until you confirm it, the transaction follows what is left to pay, so the same money is not booked twice:"
+msgstr "Amíg meg nem erősíti, a tranzakció a még fizetendő összeget követi, így ugyanaz a pénz nem kerül kétszer könyvelésre:"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:72
+msgid "when a part of the order is paid in another way, for example with a down payment from the bank, the open transaction asks only for the rest. A note on the order shows the old and the new amount. It never asks for more than at first;"
+msgstr "ha a rendelés egy részét más módon fizetik ki, például banki előleggel, a nyitott tranzakció csak a maradékot kéri. A rendelésen megjegyzés mutatja a régi és az új összeget. Az eredetinél többet soha nem kér;"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:75
+msgid "when the whole amount has arrived in another way, the transaction is closed without a payment;"
+msgstr "ha a teljes összeg más módon megérkezett, a tranzakció fizetés nélkül lezárul;"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:76
+msgid "when the order is cancelled, its open transactions are cancelled too, unless a posted invoice is still to be paid."
+msgstr "ha a rendelést visszavonják, a nyitott tranzakciói is visszavonásra kerülnek, kivéve, ha van még kifizetendő könyvelt számla."
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:79
+msgid "This also applies to other payment methods that are confirmed manually, such as payment in the store."
+msgstr "Ez a többi kézzel megerősített fizetési módra is vonatkozik, például az üzletben történő fizetésre."
+
+#~ msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total;"
+#~ msgstr ":guilabel:`Érték`: alapértelmezés szerint a rendelés bruttó végösszegének az a része, amelyet a rendelés más díjbekérői még nem fednek le (összegként vagy a rendelés végösszegének százalékaként); a rendelés díjbekérői együtt nem haladhatják meg a rendelés végösszegét;"
+
+#~ msgid "A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
+#~ msgstr "Az előlegszámla nélküli piszkozat vagy megerősített díjbekérő a :guilabel:`Visszavonás` gombbal vonható vissza; ekkor piros :guilabel:`Visszavonva` szalag jelöli. Piszkozatba nem állítható vissza."
+
+#~ msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
+#~ msgstr "A :guilabel:`Díjbekérő kiállítása` gomb akkor jelenik meg a megerősített értékesítési rendelésen, ha a :guilabel:`Díjbekérő rendelésből` engedélyezve van, a fizetési feltételen be van jelölve a :guilabel:`Díjbekérő engedélyezése`, és a rendelésen van még számlázandó mennyiség. Csak a számlázási jogosultsággal rendelkező felhasználók látják. Kattintson rá, és töltse ki a párbeszédablakot:"
 
 #~ msgid "The advance is a single line without a product, so its account is taken from the products of the sales order. To book advances on a separate account, open the product category in :menuselection:`Accounting --> Configuration --> Product Categories` and set the :guilabel:`Downpayment Account`. A category without this account uses the account of its parent category."
 #~ msgstr "Az előleg egyetlen, termék nélküli sor, ezért a főkönyvi számlája az értékesítési rendelés termékeiből származik. Ha az előlegeket külön főkönyvi számlára szeretné könyvelni, nyissa meg a termékkategóriát a :menuselection:`Könyvelés --> Konfiguráció --> Termék kategóriák` menüben, és állítsa be az :guilabel:`Előleg főkönyvi számla` mezőt. Az ilyen számla nélküli kategória a szülőkategóriája számláját használja."

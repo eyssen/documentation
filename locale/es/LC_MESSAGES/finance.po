@@ -1867,7 +1867,7 @@ msgstr "Diario bancario (Banco B)"
 msgid "Bank B account"
 msgstr "Cuenta del Banco B"
 
-#: ../../content/applications/finance/accounting/bank/internal_transfers.rst:71 ../../content/applications/finance/accounting/bank/reconciliation.rst:202
+#: ../../content/applications/finance/accounting/bank/internal_transfers.rst:71 ../../content/applications/finance/accounting/bank/reconciliation.rst:215
 msgid ":doc:`reconciliation_models`"
 msgstr ":doc:`reconciliation_models`"
 
@@ -1987,63 +1987,63 @@ msgstr "La pestaña :guilabel:`Conciliar` lista los apuntes contables abiertos q
 msgid "The search bar of the tab allows you to look for specific journal items, for example by invoice number when the bank label does not contain it."
 msgstr "La barra de búsqueda de la pestaña permite buscar apuntes contables concretos, por ejemplo por número de factura cuando la etiqueta bancaria no lo contiene."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:144
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:157
 msgid "Manual operations"
 msgstr "Operaciones manuales"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:146
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:159
 msgid "If there is no existing entry to match the selected transaction, reconcile the transaction manually in the :guilabel:`Manual operation` tab by choosing the :guilabel:`Account` and the :guilabel:`Amount`, and completing the optional :guilabel:`Partner`, :guilabel:`Name` and :guilabel:`Analytic Distribution` fields. This is also how you write off a small remaining difference after matching an invoice."
 msgstr "Si no hay ningún apunte existente que coincida con la transacción seleccionada, concilie la transacción manualmente en la pestaña :guilabel:`Operación manual` eligiendo la :guilabel:`Cuenta` y el :guilabel:`Importe`, y completando los campos opcionales :guilabel:`Contacto`, :guilabel:`Nombre` y :guilabel:`Distribución analítica`. Así es también como se salda una pequeña diferencia restante tras emparejar una factura."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:153
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:166
 msgid "When the selected counterpart is an invoice or a bill that is only partially covered by the payment, the tab explains how much of it will be reduced and offers a :guilabel:`fully paid` button. Clicking it reconciles the invoice entirely and books the difference as a new line in the resulting entry, which you can then re-assign to another account."
 msgstr "Cuando la contrapartida seleccionada es una factura de cliente o de proveedor solo parcialmente cubierta por el pago, la pestaña explica en cuánto se reducirá y ofrece un botón :guilabel:`totalmente pagado`. Al pulsarlo, concilia la factura por completo y contabiliza la diferencia como una nueva línea en el asiento resultante, que después puede reasignar a otra cuenta."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:161
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:174
 msgid "Reconciliation model buttons"
 msgstr "Botones del modelo de conciliación"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:163
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:176
 msgid "Use a :doc:`reconciliation model <reconciliation_models>` button for manual operations that are frequently used, such as bank fees or rounding differences. These buttons are displayed above the tabs and generate the counterpart line in one click; they can also be combined with existing entries."
 msgstr "Utilice un botón de :doc:`modelo de conciliación <reconciliation_models>` para las operaciones manuales que se usan con frecuencia, como las comisiones bancarias o las diferencias de redondeo. Estos botones se muestran encima de las pestañas y generan la línea de contrapartida con un solo clic; también se pueden combinar con apuntes existentes."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:171
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:184
 msgid "Reconciliation filters"
 msgstr "Filtros de conciliación"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:173
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:186
 msgid "Recurring searches can be saved as **reconciliation filters** and reused in both panes of the reconciliation screen. Go to :menuselection:`Accounting --> Configuration --> Reconciliation Filters` and click :guilabel:`New`:"
 msgstr "Las búsquedas recurrentes se pueden guardar como **filtros de conciliación** y reutilizar en ambos paneles de la pantalla de conciliación. Vaya a :menuselection:`Contabilidad --> Configuración --> Filtros de conciliación` y haga clic en :guilabel:`Nuevo`:"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:177
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:190
 msgid ":guilabel:`Name`: the label shown in the reconciliation screen."
 msgstr ":guilabel:`Nombre`: la etiqueta que se muestra en la pantalla de conciliación."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:178
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:191
 msgid ":guilabel:`Applies to`: :guilabel:`Bank/cash lines` for the transaction list on the left, or :guilabel:`Counterpart candidates` for the list of entries to match."
 msgstr ":guilabel:`Aplica a`: :guilabel:`Líneas de banco/efectivo` para la lista de transacciones de la izquierda, o :guilabel:`Candidatos de contrapartida` para la lista de apuntes a emparejar."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:180
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:193
 msgid ":guilabel:`Domain`: the condition to apply, e.g. ``[('amount', '>', 100000)]``."
 msgstr ":guilabel:`Dominio`: la condición a aplicar, p. ej. ``[('amount', '>', 100000)]``."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:181
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:194
 msgid ":guilabel:`Bank/cash journals`: restrict the filter to specific journals. Leave empty to apply it everywhere."
 msgstr ":guilabel:`Diarios de banco/efectivo`: restringe el filtro a diarios concretos. Déjelo vacío para aplicarlo en todos."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:183
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:196
 msgid ":guilabel:`User`: leave empty to share the filter with everyone, or set a user to make it private."
 msgstr ":guilabel:`Usuario`: déjelo vacío para compartir el filtro con todos, o indique un usuario para hacerlo privado."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:184
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:197
 msgid ":guilabel:`Sequence`: the display order of the filters."
 msgstr ":guilabel:`Secuencia`: el orden de visualización de los filtros."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:189
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:202
 msgid "Automatic reconciliation"
 msgstr "Conciliación automática"
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:191
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:204
 msgid "When a reconciliation model has :guilabel:`Auto-validate` enabled and its conditions are perfectly met, eYssen reconciles the transaction on its own, without waiting for you. Lines reconciled this way carry the :guilabel:`Automatic` provenance and name the rule that matched them, so an automatic match can always be traced back."
 msgstr "Cuando un modelo de conciliación tiene activada la opción :guilabel:`Autovalidar` y sus condiciones se cumplen exactamente, eYssen concilia la transacción por sí solo, sin esperar a que usted actúe. Las líneas conciliadas de este modo llevan la procedencia :guilabel:`Automático` e indican el nombre de la regla que las emparejó, de forma que un emparejamiento automático siempre se puede rastrear."
 
@@ -2863,23 +2863,23 @@ msgstr ":guilabel:`Diario`: Está configurado automáticamente y puede cambiarlo
 msgid ":doc:`Currency <get_started/multi_currency>`. If the invoice's currency differs from the company's currency, the currency exchange rate is automatically displayed."
 msgstr ":doc:`Moneda <get_started/multi_currency>`: si la moneda de la factura difiere de la moneda de la compañía, el tipo de cambio se muestra automáticamente."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:51 ../../content/applications/finance/accounting/vendor_bills.rst:119
+#: ../../content/applications/finance/accounting/customer_invoices.rst:51 ../../content/applications/finance/accounting/vendor_bills.rst:122
 msgid "In the :guilabel:`Invoice Lines` tab:"
 msgstr "En la pestaña :guilabel:`Líneas de factura`:"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:53 ../../content/applications/finance/accounting/vendor_bills.rst:121
+#: ../../content/applications/finance/accounting/customer_invoices.rst:53 ../../content/applications/finance/accounting/vendor_bills.rst:124
 msgid ":guilabel:`Product`: Click :guilabel:`Add a line`, then search for and select the product."
 msgstr ":guilabel:`Producto`: Haga clic en :guilabel:`Añadir una línea`, busque el producto y selecciónelo."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:54 ../../content/applications/finance/accounting/vendor_bills.rst:122
+#: ../../content/applications/finance/accounting/customer_invoices.rst:54 ../../content/applications/finance/accounting/vendor_bills.rst:125
 msgid ":guilabel:`Quantity`"
 msgstr ":guilabel:`Cantidad`"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:55 ../../content/applications/finance/accounting/vendor_bills.rst:123
+#: ../../content/applications/finance/accounting/customer_invoices.rst:55 ../../content/applications/finance/accounting/vendor_bills.rst:126
 msgid ":guilabel:`Price`"
 msgstr ":guilabel:`Precio`"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:56 ../../content/applications/finance/accounting/vendor_bills.rst:124
+#: ../../content/applications/finance/accounting/customer_invoices.rst:56 ../../content/applications/finance/accounting/vendor_bills.rst:127
 msgid ":doc:`Taxes <taxes>` (if applicable)"
 msgstr ":doc:`Impuestos <taxes>` (si aplican)"
 
@@ -3079,7 +3079,7 @@ msgstr "Se añade un aviso a las facturas seleccionadas para indicar que forman 
 msgid "To check all invoices that have not yet been sent, go to :menuselection:`Accounting --> Customers --> Invoices`. In the :guilabel:`Invoices` list view, click into the search bar and filter on :guilabel:`Not Sent`."
 msgstr "Para consultar todas las facturas que aún no se han enviado, vaya a :menuselection:`Contabilidad --> Clientes --> Facturas`. En la vista de lista :guilabel:`Facturas`, haga clic en la barra de búsqueda y filtre por :guilabel:`No enviado`."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:449 ../../content/applications/finance/accounting/vendor_bills.rst:164
+#: ../../content/applications/finance/accounting/customer_invoices.rst:449 ../../content/applications/finance/accounting/vendor_bills.rst:167
 msgid "Payment and reconciliation"
 msgstr "Pagos y conciliación"
 
@@ -3087,11 +3087,11 @@ msgstr "Pagos y conciliación"
 msgid "In eYssen, an invoice is considered :guilabel:`Paid` when the associated accounting entry has been reconciled with a corresponding bank transaction."
 msgstr "En eYssen, una factura se considera :guilabel:`Pagado` cuando el asiento contable asociado se ha conciliado con la transacción bancaria correspondiente."
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:455 ../../content/applications/finance/accounting/vendor_bills.rst:183
+#: ../../content/applications/finance/accounting/customer_invoices.rst:455 ../../content/applications/finance/accounting/vendor_bills.rst:186
 msgid ":doc:`payments`"
 msgstr ":doc:`payments`"
 
-#: ../../content/applications/finance/accounting/customer_invoices.rst:456 ../../content/applications/finance/accounting/payments.rst:19 ../../content/applications/finance/accounting/vendor_bills.rst:184
+#: ../../content/applications/finance/accounting/customer_invoices.rst:456 ../../content/applications/finance/accounting/payments.rst:19 ../../content/applications/finance/accounting/vendor_bills.rst:187
 msgid ":doc:`bank/reconciliation`"
 msgstr ":doc:`bank/reconciliation`"
 
@@ -12723,7 +12723,7 @@ msgstr ":doc:`../accounting/customer_invoices/credit_notes`"
 msgid "Bill creation"
 msgstr "Creación de factura"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:23 ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:122
+#: ../../content/applications/finance/accounting/vendor_bills.rst:23 ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:153
 msgid "Manually"
 msgstr "Manualmente"
 
@@ -12759,139 +12759,139 @@ msgstr "Una vez que se sube la factura, el documento PDF aparece en el lado dere
 msgid "If the uploaded file is a structured electronic invoice (e.g., UBL, Factur-X, or a PDF with an embedded XML), the bill is completed automatically from its content. Bills received via :ref:`Peppol <accounting/e-invoicing/receive-vendor-bills>` are also created automatically."
 msgstr "Si el archivo subido es una factura electrónica estructurada (por ejemplo, UBL, Factur-X o un PDF con un XML incorporado), la factura se completa automáticamente a partir de su contenido. Las facturas recibidas a través de :ref:`Peppol <accounting/e-invoicing/receive-vendor-bills>` también se crean de forma automática."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:51
+#: ../../content/applications/finance/accounting/vendor_bills.rst:54
 msgid "To automatically post bills from selected vendors, go to :menuselection:`Accounting --> Vendors --> Vendors` and select the relevant vendor. In the :guilabel:`Accounting` tab, under the :guilabel:`Automation` section, update the :guilabel:`Auto-post bills` field  with one of the following options:"
 msgstr "Para confirmar automáticamente las facturas de proveedores seleccionados, vaya a :menuselection:`Contabilidad --> Proveedores --> Proveedores` y seleccione el proveedor correspondiente. En la pestaña :guilabel:`Contabilidad`, en la sección :guilabel:`Automatización`, actualice el campo :guilabel:`Registrar facturas automáticamente`  con una de las siguientes opciones:"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:56
+#: ../../content/applications/finance/accounting/vendor_bills.rst:59
 msgid ":guilabel:`Always`"
 msgstr ":guilabel:`Siempre`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:57
+#: ../../content/applications/finance/accounting/vendor_bills.rst:60
 msgid ":guilabel:`Ask after 3 validations without edits`"
 msgstr ":guilabel:`Preguntar después de 3 validaciones sin editar`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:58
+#: ../../content/applications/finance/accounting/vendor_bills.rst:61
 msgid ":guilabel:`Never`"
 msgstr ":guilabel:`Nunca`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:73
+#: ../../content/applications/finance/accounting/vendor_bills.rst:76
 msgid "Bill completion"
 msgstr "Finalización de la factura"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:75
+#: ../../content/applications/finance/accounting/vendor_bills.rst:78
 msgid "Whether the bill is created manually or automatically, make sure the following fields are appropriately completed:"
 msgstr "Aunque la factura se cree de forma manual o automática, debe asegurarse de que los siguientes campos se hayan completado correctamente:"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:78
+#: ../../content/applications/finance/accounting/vendor_bills.rst:81
 msgid ":guilabel:`Vendor`: eYssen automatically fills in some information based on the information on the vendor's contact record as well as previous purchase orders and bills."
 msgstr ":guilabel:`Proveedor`: eYssen completa automáticamente cierta información según los datos del contacto del proveedor, así como los pedidos de compra y facturas anteriores."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:80
+#: ../../content/applications/finance/accounting/vendor_bills.rst:83
 msgid ":guilabel:`Bill Reference`: Add the invoice number of the vendor, or the sales order reference provided by the vendor. This field is used to :ref:`match <accounting/payments/payments-matching>` the products when they are received."
 msgstr ":guilabel:`Referencia de factura`: Añada el número de factura del proveedor o la referencia del pedido de venta proporcionada por el proveedor. Este campo se utiliza para :ref:`conciliar <accounting/payments/payments-matching>` los productos cuando se reciben."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:83
+#: ../../content/applications/finance/accounting/vendor_bills.rst:86
 msgid ":guilabel:`Auto-Complete`: Select a past bill/purchase order to complete the document automatically. The :guilabel:`Vendor` field should be completed before completing this field. See the :ref:`note below <accounting/vendor_bills/auto-complete-references>` for its effect on the references."
 msgstr ":guilabel:`Autocompletar`: Seleccione una factura/pedido de compra anterior para completar el documento automáticamente. El campo :guilabel:`Proveedor` se debe completar antes de completar este campo. Consulte la :ref:`nota de más abajo <accounting/vendor_bills/auto-complete-references>` para saber cómo afecta a las referencias."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:87
+#: ../../content/applications/finance/accounting/vendor_bills.rst:90
 msgid ":guilabel:`Bill Date`: Select the document's issuance date."
 msgstr ":guilabel:`Fecha de la factura`: Seleccione la fecha de emisión del documento."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:88
+#: ../../content/applications/finance/accounting/vendor_bills.rst:91
 msgid ":guilabel:`Accounting Date`: Update the document's accounting registration date if needed."
 msgstr ":guilabel:`Fecha contable`: Actualice la fecha de registro contable del documento si es necesario."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:89
+#: ../../content/applications/finance/accounting/vendor_bills.rst:92
 msgid ":guilabel:`Payment Reference`: The :guilabel:`Memo` field automatically includes the payment reference once the payment is registered."
 msgstr ":guilabel:`Referencia de pago`: El campo :guilabel:`Memo` incluye automáticamente la referencia de pago una vez que se registra el pago."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:91
+#: ../../content/applications/finance/accounting/vendor_bills.rst:94
 msgid ":guilabel:`Recipient Bank`: Indicates the vendor's account number to which the payment will be made. The account must be :doc:`trusted <payments/trusted_accounts>` to be used for outgoing payments."
 msgstr ":guilabel:`Banco destinatario`: indica el número de cuenta del proveedor al que se realizará el pago. La cuenta debe ser :doc:`de confianza <payments/trusted_accounts>` para poder utilizarse en pagos salientes."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:94
+#: ../../content/applications/finance/accounting/vendor_bills.rst:97
 msgid ":guilabel:`Due Date` or :guilabel:`Payment Terms` must be specified for the bill payment."
 msgstr "Se debe especificar la :guilabel:`Fecha de vencimiento` o las :guilabel:`Condiciones de pago` para el pago de la factura."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:95
+#: ../../content/applications/finance/accounting/vendor_bills.rst:98
 msgid ":guilabel:`Journal`: Select which journal should record the bill and in which :doc:`currency <get_started/multi_currency>`."
 msgstr ":guilabel:`Diario`: Seleccione el diario en el que se debe registrar la factura y en qué :doc:`divisa <get_started/multi_currency>`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:109
+#: ../../content/applications/finance/accounting/vendor_bills.rst:112
 msgid "When a purchase order is selected in :guilabel:`Auto-Complete`:"
 msgstr "Cuando se selecciona un pedido de compra en :guilabel:`Autocompletar`:"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:111
+#: ../../content/applications/finance/accounting/vendor_bills.rst:114
 msgid "a :guilabel:`Bill Reference` that is already filled in, such as the vendor's invoice number, is kept as it is;"
 msgstr "una :guilabel:`Referencia de factura` que ya esté rellenada, como el número de factura del proveedor, se conserva tal cual;"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:113
+#: ../../content/applications/finance/accounting/vendor_bills.rst:116
 msgid "an empty :guilabel:`Bill Reference` takes the :guilabel:`Vendor Reference` of the purchase order. If more purchase orders are added, their vendor references are appended, as long as the field contains nothing else;"
 msgstr "una :guilabel:`Referencia de factura` vacía toma la :guilabel:`Referencia de proveedor` del pedido de compra. Si se añaden más pedidos de compra, sus referencias de proveedor se agregan a continuación, siempre que el campo no contenga nada más;"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:116
+#: ../../content/applications/finance/accounting/vendor_bills.rst:119
 msgid "an empty :guilabel:`Payment Reference` takes the :guilabel:`Bill Reference`. A filled one is kept."
 msgstr "una :guilabel:`Referencia de pago` vacía toma la :guilabel:`Referencia de factura`. Si ya está rellenada, se conserva."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:127
+#: ../../content/applications/finance/accounting/vendor_bills.rst:130
 msgid "If the bill line does not correspond to an existing product in the database, click the :icon:`oi-view-list` :guilabel:`(bars)` icon to enter a description for the bill line without linking it to a product."
 msgstr "Si la línea de la factura no corresponde a un producto existente en la base de datos, haga clic en el icono :icon:`oi-view-list` :guilabel:`(barras)` para introducir una descripción de la línea de la factura sin vincularla a un producto."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:131
+#: ../../content/applications/finance/accounting/vendor_bills.rst:134
 msgid "To access the product catalog and view all items in an organized display, click :doc:`Catalog </applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/product_catalog>`. When the products and quantities are selected, click :guilabel:`Back to Bill` to return to the vendor bill; the selected catalog items will appear in the vendor bill lines."
 msgstr "Para acceder al catálogo de productos y ver todos los artículos en una vista organizada, haga clic en :doc:`Catálogo </applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/product_catalog>`. Una vez seleccionados los productos y las cantidades, haga clic en :guilabel:`Volver a la factura` para regresar a la factura de proveedor; los artículos del catálogo seleccionados aparecerán en las líneas de la factura de proveedor."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:136
+#: ../../content/applications/finance/accounting/vendor_bills.rst:139
 msgid "The :ref:`invoice line tools <accounting/invoice/line-tools>` (e.g., adding products from receipts, bulk adding products, copying line values) are also available on vendor bills. To record the purchase of a fixed asset or a prepaid expense, select an :guilabel:`Asset Category` on the bill line (see :doc:`vendor_bills/assets` and :doc:`vendor_bills/deferred_expenses`)."
 msgstr "Las :ref:`herramientas de línea de factura <accounting/invoice/line-tools>` (por ejemplo, añadir productos desde recibos, añadir productos en lote, copiar valores de línea) también están disponibles en las facturas de proveedor. Para registrar la compra de un activo fijo o de un gasto prepagado, seleccione una :guilabel:`Categoría de activo` en la línea de la factura (consulte :doc:`vendor_bills/assets` y :doc:`vendor_bills/deferred_expenses`)."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:142
+#: ../../content/applications/finance/accounting/vendor_bills.rst:145
 msgid "Multiple bills for the same purchase order may be issued if the vendor is on back-order and sends invoices as products are shipped or if the vendor sends partial bills or requests a deposit. In this case, multiple bills may have the same :guilabel:`Bill Reference`."
 msgstr "Es posible que se emitan varias facturas para el mismo pedido de compra si el proveedor tiene un pedido pendiente y envía facturas a medida que se envían los productos, o si el proveedor envía facturas parciales o solicita un depósito. En este caso, varias facturas pueden tener la misma :guilabel:`Referencia de factura`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:149
+#: ../../content/applications/finance/accounting/vendor_bills.rst:152
 msgid "Bill confirmation"
 msgstr "Confirmación de la factura"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:151
+#: ../../content/applications/finance/accounting/vendor_bills.rst:154
 msgid "Click :guilabel:`Confirm` when the document is completed. The status changes to :guilabel:`Posted`, and a journal entry is generated based on the vendor bill information. On confirmation, eYssen assigns each vendor bill a unique number from a defined :doc:`sequence <vendor_bills/sequence>`."
 msgstr "Haga clic en :guilabel:`Confirmar` cuando el documento esté completo. El estado cambia a :guilabel:`Contabilizado` y se genera un asiento contable según la información de la factura de proveedor. Al confirmar, eYssen asigna a cada factura de proveedor un número único de una :doc:`secuencia <vendor_bills/sequence>` definida."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:156
+#: ../../content/applications/finance/accounting/vendor_bills.rst:159
 msgid "Once confirmed, a vendor bill can no longer be updated. Click :guilabel:`Reset to draft` if changes are required."
 msgstr "Una vez confirmada, una factura de proveedor ya no se puede actualizar. Haga clic en :guilabel:`Restablecer a borrador` si se necesitan cambios."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:158
+#: ../../content/applications/finance/accounting/vendor_bills.rst:161
 msgid "If an :doc:`approval rule <customer_invoices/invoice_approval>` applies to the bill, it must be approved before it can be confirmed."
 msgstr "Si a la factura se le aplica una :doc:`regla de aprobación <customer_invoices/invoice_approval>`, esta se debe aprobar antes de poder confirmarla."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:166
+#: ../../content/applications/finance/accounting/vendor_bills.rst:169
 msgid "To register a payment, click on :guilabel:`Pay`. In the :guilabel:`Pay` window, select the :guilabel:`Journal`, the :guilabel:`Payment Method`, the :guilabel:`Amount`, and the :guilabel:`Currency`."
 msgstr "Para registrar un pago, haga clic en :guilabel:`Pagar`. En la ventana :guilabel:`Pagar`, seleccione el :guilabel:`Diario`, el :guilabel:`Método de pago`, el :guilabel:`Importe` y la :guilabel:`Moneda`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:170
+#: ../../content/applications/finance/accounting/vendor_bills.rst:173
 msgid "When the :guilabel:`Amount` paid is less than the total remaining amount on the vendor bill, the payment is :ref:`partial <accounting/payments/partial-payment>`, and the :guilabel:`Payment Difference` field displays the outstanding balance."
 msgstr "Cuando el :guilabel:`Importe` pagado es menor que el importe total pendiente de la factura de proveedor, el pago es :ref:`parcial <accounting/payments/partial-payment>`, y el campo :guilabel:`Diferencia de pago` muestra el saldo pendiente."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:174
+#: ../../content/applications/finance/accounting/vendor_bills.rst:177
 msgid "The :guilabel:`Memo` field is filled automatically if the :guilabel:`Payment Reference` has been set correctly on the vendor bill. If the field is empty, select the vendor invoice number as a reference."
 msgstr "El campo :guilabel:`Memo` se completa automáticamente si la :guilabel:`Referencia de pago` se ha establecido correctamente en la factura de proveedor. Si el campo está vacío, seleccione el número de la factura del proveedor como referencia."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:178
+#: ../../content/applications/finance/accounting/vendor_bills.rst:181
 msgid "Then click :guilabel:`Create payment`. An :guilabel:`In Payment`/:guilabel:`Partial` banner appears on the bill until it is :doc:`reconciled <bank/reconciliation>` and its status updates to :guilabel:`Paid`."
 msgstr "Después haga clic en :guilabel:`Crear pago`. Aparece un aviso de :guilabel:`En proceso de pago`/:guilabel:`Parcial` en la factura hasta que se :doc:`concilia <bank/reconciliation>` y su estado se actualiza a :guilabel:`Pagado`."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:189
+#: ../../content/applications/finance/accounting/vendor_bills.rst:192
 msgid "Aged payable report"
 msgstr "Informe de cuentas antiguas por pagar"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:191
+#: ../../content/applications/finance/accounting/vendor_bills.rst:194
 msgid "To get an overview of the open vendor bills and their due dates, go to :menuselection:`Accounting --> Reporting --> Dynamic Reports --> Aged Payable`. The report lists the vendors with their outstanding amounts by due period; expand a vendor to view the details of their outstanding bills."
 msgstr "Para obtener una visión general de las facturas de proveedor pendientes y sus fechas de vencimiento, vaya a :menuselection:`Contabilidad --> Informes --> Informes dinámicos --> Cuenta antigua por pagar`. El informe muestra los proveedores con sus importes pendientes por periodo de vencimiento; expanda un proveedor para ver los detalles de sus facturas pendientes."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:196
+#: ../../content/applications/finance/accounting/vendor_bills.rst:199
 msgid "A printable version is available in :menuselection:`Accounting --> Reporting --> Partner Reports --> Aged Partner Balance` (select the :guilabel:`Payable Accounts`)."
 msgstr "Hay una versión imprimible disponible en :menuselection:`Contabilidad --> Informes --> Informes de contactos --> Saldos vencidos de empresa` (seleccione las :guilabel:`Cuentas a pagar`)."
 
@@ -21331,151 +21331,143 @@ msgstr "Facturas proforma y facturas de anticipo"
 msgid "A pro-forma invoice (*díjbekérő*) is a request for payment. It is not an accounting document: it has no journal entry, it is not reported to NAV and no VAT becomes due on it. When the customer pays, an **advance invoice** (*előlegszámla*) is issued for the received amount; the advance is then deducted on the final invoice of the sales order."
 msgstr "Una factura proforma (*díjbekérő*) es una solicitud de pago. No es un documento contable: no genera ningún asiento contable, no se comunica a la NAV y no genera ningún IVA devengado. Cuando el cliente paga, se emite una **factura de anticipo** (*előlegszámla*) por el importe recibido; el anticipo se descuenta después en la factura final de la orden de venta."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:39
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:41
 msgid ":guilabel:`Prefill down payment invoice email` (enabled by default): the payment dialog is opened with the invoice e-mail template pre-selected, so the paid advance invoice is e-mailed to the customer automatically. Disable it to decide case by case."
 msgstr ":guilabel:`Precargar el correo de la factura de anticipo` (habilitada de forma predeterminada): el cuadro de diálogo de pago se abre con la plantilla de correo de la factura preseleccionada, de modo que la factura de anticipo pagada se envía por correo al cliente de forma automática. Desactívela para decidir caso por caso."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:42
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:44
 msgid ":guilabel:`Copy quotation note`: copy the terms and conditions of the sales order to the pro-forma invoice."
 msgstr ":guilabel:`Copiar nota del presupuesto`: copia los términos y condiciones de la orden de venta a la factura proforma."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:44
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:46
 msgid ":guilabel:`List order lines on the pro forma`: default value of the :guilabel:`Add Lines` option when a pro-forma invoice is created."
 msgstr ":guilabel:`Mostrar las líneas del pedido en la proforma`: valor predeterminado de la opción :guilabel:`Añadir líneas` al crear una factura proforma."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:48
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:50
 msgid "The :guilabel:`Proforma prefix` setting has no effect; the prefix of the numbers is always `D`."
 msgstr "El ajuste :guilabel:`Prefijo de proforma` no tiene efecto; el prefijo de los números siempre es `D`."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:53
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:55
 msgid "Account of the advance"
 msgstr "Cuenta del anticipo"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:61
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:63
 msgid "Only the goods and services of the order are taken into account. A delivery line does not change the account."
 msgstr "Solo se tienen en cuenta los bienes y servicios del pedido. Una línea de envío no cambia la cuenta."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:67
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:69
 msgid "If no category has a :guilabel:`Downpayment Account`, the income account of the products is used."
 msgstr "Si ninguna categoría tiene una :guilabel:`Cuenta de anticipos`, se utiliza la cuenta de ingresos de los productos."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:68
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:70
 msgid "The account mapping of the fiscal position of the order is applied to the selected account."
 msgstr "A la cuenta seleccionada se le aplica la correspondencia de cuentas de la posición fiscal del pedido."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:71
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:73
 msgid "Create a pro-forma invoice"
 msgstr "Crear una factura proforma"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:74
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:76
 msgid "From a sales order"
 msgstr "Desde una orden de venta"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:81
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:84
 msgid ":guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed amount, the default);"
 msgstr ":guilabel:`Tipo de importe`: :guilabel:`Porcentaje` (del total del pedido) o :guilabel:`Importe` (importe fijo, la opción predeterminada);"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:83
-msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total;"
-msgstr ":guilabel:`Valor`: de forma predeterminada, la parte del total bruto del pedido que aún no cubren otras facturas proforma del pedido (como importe o como porcentaje del total del pedido); las facturas proforma del pedido juntas no pueden superar el total del pedido;"
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:86
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:90
 msgid ":guilabel:`Due Date (days)` (2 by default): the due date is today plus this number of days;"
 msgstr ":guilabel:`Fecha de vencimiento (días)` (2 de forma predeterminada): la fecha de vencimiento es la de hoy más este número de días;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:87
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:91
 msgid ":guilabel:`Add Lines`: lists the products of the order as notes under the advance line; the notes are copied to the advance invoice as well."
 msgstr ":guilabel:`Añadir líneas`: enumera los productos del pedido como notas debajo de la línea de anticipo; las notas también se copian a la factura de anticipo."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:97
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:101
 msgid "The :guilabel:`Delivery Address` of the pro-forma invoice is the customer's default delivery address. The printed pro-forma invoice shows the customer address only."
 msgstr "La :guilabel:`Dirección de entrega` de la factura proforma es la dirección de entrega predeterminada del cliente. La factura proforma impresa muestra la dirección del cliente."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:109
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:113
 msgid "An order can have several pro-forma invoices, but together they cannot exceed the gross total of the order, rounded with the :ref:`cash rounding <localizations/hungary/cash-rounded-collection>` of its payment term. Every pro-forma invoice that is not cancelled counts with its original gross amount, also after it has been paid; a cancelled pro-forma invoice frees its amount. When the order total is already reached, :guilabel:`Create Proforma` is refused with the message *Proformas on ... already reach the order total (...)*: increase the order or revoke a pro-forma invoice first. A pro-forma invoice of the order that would exceed the order total (also when its lines are changed later) is refused with the remaining amount. The check is made only when a change can alter the amount (lines, currency, cash rounding, date, order or status), and the pro-forma invoices of a cancelled sales order are not checked. The :guilabel:`Pro Formas` smart button of the sales order opens the related pro-forma invoices."
 msgstr "Un pedido puede tener varias facturas proforma, pero juntas no pueden superar el total bruto del pedido, redondeado con el :ref:`redondeo de efectivo <localizations/hungary/cash-rounded-collection>` de su plazo de pago. Cada factura proforma que no esté cancelada cuenta con su importe bruto original, también después de pagarse; una factura proforma cancelada libera su importe. Cuando ya se ha alcanzado el total del pedido, :guilabel:`Crear proforma` se rechaza con el mensaje *Las proformas de ... ya alcanzan el total del pedido (...)*: aumente primero el pedido o revoque una factura proforma. Una factura proforma del pedido que superaría el total del pedido (también cuando sus líneas se modifican más tarde) se rechaza indicando el importe restante. La comprobación solo se realiza cuando un cambio puede alterar el importe (líneas, moneda, redondeo de efectivo, fecha, pedido o estado), y las facturas proforma de un pedido de venta cancelado no se comprueban. El botón inteligente :guilabel:`Proformas` del pedido de venta abre las facturas proforma relacionadas."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:124
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:155
 msgid "Go to :menuselection:`Accounting --> Customers --> Pro Forma Invoices` and click :guilabel:`New` to create a pro-forma invoice that is not linked to a sales order. Fill in the customer, the payment terms or due date, the :guilabel:`Bank Account` (of the company, mandatory) and the :guilabel:`Pro Forma Lines`."
 msgstr "Vaya a :menuselection:`Contabilidad --> Clientes --> Facturas proforma` y haga clic en :guilabel:`Nuevo` para crear una factura proforma que no esté vinculada a ninguna orden de venta. Complete el cliente, los términos de pago o la fecha de vencimiento, la :guilabel:`Cuenta bancaria` (de la empresa, obligatoria) y las :guilabel:`Líneas de la proforma`."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:130
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:161
 msgid "Confirm and send"
 msgstr "Confirmar y enviar"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:132
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:163
 msgid "Click :guilabel:`Confirm`. The pro-forma invoice gets its number and the status *Posted*; no journal entry is created."
 msgstr "Haga clic en :guilabel:`Confirmar`. La factura proforma obtiene su número y el estado *Posted*; no se crea ningún asiento contable."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:134
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:165
 msgid "Click :guilabel:`Send & Print` to e-mail the PDF to the customer with the *Send Pro Forma* template, or to download it. :guilabel:`Preview` shows the document as the customer sees it in the portal."
 msgstr "Haga clic en :guilabel:`Enviar e imprimir` para enviar el PDF por correo al cliente con la plantilla *Send Pro Forma*, o para descargarlo. :guilabel:`Vista previa` muestra el documento tal como lo ve el cliente en el portal."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:138
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:169
 msgid ":guilabel:`Send & Print` stays available after the first sending, for example to e-mail the pro-forma invoice again or to another recipient. The PDF created at the first sending is reused."
 msgstr ":guilabel:`Enviar e imprimir` sigue disponible después del primer envío, por ejemplo para volver a enviar la factura proforma por correo o enviarla a otro destinatario. Se reutiliza el PDF creado en el primer envío."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:146
-msgid "A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
-msgstr "Una factura proforma en borrador o confirmada sin factura de anticipo se puede retirar con :guilabel:`Cancelar`; a continuación se marca con una cinta roja de :guilabel:`Revocado`. No se puede restablecer a borrador."
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:159
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:190
 msgid "Register the payment and issue the advance invoice"
 msgstr "Registrar el pago y emitir la factura de anticipo"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:161
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:192
 msgid "When the money arrives, open the pro-forma invoice and click :guilabel:`Register Payment`. In the dialog:"
 msgstr "Cuando llega el dinero, abra la factura proforma y haga clic en :guilabel:`Registrar pago`. En el cuadro de diálogo:"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:169
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:200
 msgid "select the :guilabel:`Bank Journal` (bank or cash journal of the payment) and the :guilabel:`Invoice Journal` (sales journal of the advance invoice);"
 msgstr "seleccione el :guilabel:`Diario bancario` (diario bancario o de efectivo del pago) y el :guilabel:`Diario de factura` (diario de ventas de la factura de anticipo);"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:171
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:202
 msgid "set the :guilabel:`Fulfillment Date`: the day the payment was received;"
 msgstr "establezca la :guilabel:`Fecha de cumplimiento`: el día en que se recibió el pago;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:172
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:203
 msgid "check the :guilabel:`Payment Terms` of the advance invoice and the :guilabel:`Payment Method` of the payment;"
 msgstr "compruebe las :guilabel:`Condiciones de pago` de la factura de anticipo y el :guilabel:`Método de pago` del pago;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:177
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:208
 msgid "Click :guilabel:`Register Payment`. In a single step, eYssen"
 msgstr "Haga clic en :guilabel:`Registrar pago`. En un solo paso, eYssen"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:185
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:216
 msgid "links the advance to the sales order, so that it is deducted on the final invoice;"
 msgstr "vincula el anticipo a la orden de venta, de modo que se descuenta en la factura final;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:186
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:217
 msgid "confirms the invoice, which is :doc:`reported to NAV <nav_online_invoice>`;"
 msgstr "confirma la factura, que se :doc:`comunica a la NAV <nav_online_invoice>`;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:187
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:218
 msgid "registers the payment and reconciles it with the invoice;"
 msgstr "registra el pago y lo concilia con la factura;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:192
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:223
 msgid "When the pro-forma invoice comes from a sales order, the advance invoice takes the :guilabel:`Delivery Address` selected on that order. A delivery address changed later on the pro-forma invoice stays on the pro-forma invoice. The fiscal position of the advance invoice remains the fiscal position of the pro-forma invoice. A pro-forma invoice created without a sales order uses the customer's default delivery address on the advance invoice as well."
 msgstr "Cuando la factura proforma proviene de una orden de venta, la factura de anticipo toma la :guilabel:`Dirección de entrega` seleccionada en esa orden. Una dirección de entrega modificada más tarde en la factura proforma permanece en la factura proforma. La posición fiscal de la factura de anticipo sigue siendo la posición fiscal de la factura proforma. Una factura proforma creada sin orden de venta usa también en la factura de anticipo la dirección de entrega predeterminada del cliente."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:199
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:230
 msgid "The advance invoices are listed in the :guilabel:`Down Payment Invoices` tab of the pro-forma invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field of the :guilabel:`Related Invoices` tab of the advance invoice."
 msgstr "Las facturas de anticipo aparecen en la pestaña :guilabel:`Facturas de anticipo` de la factura proforma, y la factura proforma se muestra en el campo :guilabel:`Proforma` de la pestaña :guilabel:`Facturas relacionadas` de la factura de anticipo."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:212
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:287
 msgid "Final invoice"
 msgstr "Factura final"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:219
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:294
 msgid "The final invoice takes the :guilabel:`Delivery Address` of the sales order. When the payment term has a :ref:`cash rounding <localizations/hungary/cash-rounded-collection>`, the rounding line of the final invoice is set so that an order paid in full in advance closes at zero."
 msgstr "La factura final toma la :guilabel:`Dirección de entrega` de la orden de venta. Cuando el plazo de pago tiene un :ref:`redondeo de efectivo <localizations/hungary/cash-rounded-collection>`, la línea de redondeo de la factura final se ajusta para que un pedido pagado íntegramente por adelantado se cierre en cero."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:224
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:299
 msgid "Reports and customer portal"
 msgstr "Informes y portal del cliente"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:233
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:308
 msgid "Customers receive a secure link to the pro-forma invoice in the e-mail and can view it, print it and download it as a PDF in the portal. Online payment of pro-forma invoices is not available."
 msgstr "Los clientes reciben un enlace seguro a la factura proforma en el correo y pueden verla, imprimirla y descargarla en PDF en el portal. El pago en línea de las facturas proforma no está disponible."
 
@@ -32943,7 +32935,7 @@ msgstr "Si la transacción no se captura en un plazo de 7 días, el cliente tien
 msgid "You can :ref:`manually capture <payment_providers/manual_capture>` and :ref:`refund <payment_providers/refunds>` payments directly from your Adyen Customer Area."
 msgstr "Puede :ref:`capturar manualmente <payment_providers/manual_capture>` y :ref:`reembolsar <payment_providers/refunds>` pagos directamente desde su Adyen Customer Area."
 
-#: ../../content/applications/finance/payment_providers/adyen.rst:89 ../../content/applications/finance/payment_providers/asiapay.rst:50 ../../content/applications/finance/payment_providers/authorize.rst:51 ../../content/applications/finance/payment_providers/buckaroo.rst:37 ../../content/applications/finance/payment_providers/flutterwave.rst:44 ../../content/applications/finance/payment_providers/mercado_pago.rst:39 ../../content/applications/finance/payment_providers/mollie.rst:33 ../../content/applications/finance/payment_providers/nuvei.rst:87 ../../content/applications/finance/payment_providers/paypal.rst:80 ../../content/applications/finance/payment_providers/razorpay.rst:86 ../../content/applications/finance/payment_providers/redsys.rst:266 ../../content/applications/finance/payment_providers/stripe.rst:11 ../../content/applications/finance/payment_providers/wire_transfer.rst:91 ../../content/applications/finance/payment_providers/worldline.rst:71 ../../content/applications/finance/payment_providers/xendit.rst:64
+#: ../../content/applications/finance/payment_providers/adyen.rst:89 ../../content/applications/finance/payment_providers/asiapay.rst:50 ../../content/applications/finance/payment_providers/authorize.rst:51 ../../content/applications/finance/payment_providers/buckaroo.rst:37 ../../content/applications/finance/payment_providers/flutterwave.rst:44 ../../content/applications/finance/payment_providers/mercado_pago.rst:39 ../../content/applications/finance/payment_providers/mollie.rst:33 ../../content/applications/finance/payment_providers/nuvei.rst:87 ../../content/applications/finance/payment_providers/paypal.rst:80 ../../content/applications/finance/payment_providers/razorpay.rst:86 ../../content/applications/finance/payment_providers/redsys.rst:266 ../../content/applications/finance/payment_providers/stripe.rst:11 ../../content/applications/finance/payment_providers/wire_transfer.rst:106 ../../content/applications/finance/payment_providers/worldline.rst:71 ../../content/applications/finance/payment_providers/xendit.rst:64
 msgid ":doc:`../payment_providers`"
 msgstr ":doc:`../payment_providers`"
 
@@ -34333,11 +34325,11 @@ msgstr "Defina las instrucciones de pago en la pestaña :guilabel:`Mensajes`. Si
 msgid "You can also test wire transfers using the :ref:`payment_providers/test-mode`."
 msgstr "También puede probar las transferencias bancarias con el :ref:`payment_providers/test-mode`."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:67
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:82
 msgid "Payment status page"
 msgstr "Página de estado del pago"
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:69
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:84
 msgid "After the customer confirms a wire transfer payment, the transaction stays in the :guilabel:`Pending` state until you receive the money. eYssen normally shows a short *payment status* page (`/payment/status`) that forwards the customer to the order confirmation (or the portal document) once the transaction has been processed."
 msgstr "Después de que el cliente confirme un pago por transferencia bancaria, la transacción permanece en el estado :guilabel:`Pendiente` hasta que reciba el dinero. Normalmente, eYssen muestra una breve página de *estado del pago* (`/payment/status`) que redirige al cliente a la confirmación del pedido (o al documento del portal) una vez procesada la transacción."
 
@@ -34597,7 +34589,7 @@ msgstr "Una hoja de caja cerrada recibe un número ``STAT`` sin huecos. Seleccio
 msgid "To use the provider, go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Online Bank Synchronization` in the :guilabel:`Accounting` section, :guilabel:`Save`, and then enable :guilabel:`Bank Synchronization by Enable Banking`. Enable Banking is a third-party service: you need an account and a registered application with them."
 msgstr "Para utilizar el proveedor, vaya a :menuselection:`Contabilidad --> Configuración --> Ajustes`, habilite :guilabel:`Sincronización bancaria en línea` en la sección :guilabel:`Contabilidad`, haga clic en :guilabel:`Guardar` y después habilite :guilabel:`Sincronización bancaria con Enable Banking`. Enable Banking es un servicio de terceros: necesita una cuenta y una aplicación registrada en él."
 
-#: ../../content/applications/finance/accounting/bank/reconciliation.rst:196
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:209
 msgid "Transactions that could not be matched at import time are retried once a day by the *Bookkeeping: retry automatic statement line reconciliation* scheduled action, which picks up the backlog in rotation. This means a transaction may become reconciled after the fact, for instance once the corresponding invoice is finally posted."
 msgstr "Las transacciones que no se pudieron casar al importarlas se vuelven a intentar una vez al día mediante la acción planificada *eYssen Contabilidad: reintentar la conciliación automática de líneas de extracto*, que va procesando las pendientes por turnos. Esto significa que una transacción puede quedar conciliada más tarde, por ejemplo cuando por fin se contabiliza la factura correspondiente."
 
@@ -38021,15 +38013,15 @@ msgstr "En las empresas españolas, vaya a :menuselection:`Contabilidad --> Conf
 msgid "When Redsys is installed, the :guilabel:`Card`, :guilabel:`Bizum`, :guilabel:`Visa` and :guilabel:`Mastercard` payment methods are activated for the provider. To change this, click :guilabel:`Enable Payment Methods` in the :guilabel:`Configuration` tab of the provider. See :ref:`payment_providers/payment_methods` for more information."
 msgstr "Cuando se instala Redsys, se activan para el proveedor los métodos de pago :guilabel:`Tarjeta`, :guilabel:`Bizum`, :guilabel:`Visa` y :guilabel:`Mastercard`. Para cambiarlo, haga clic en :guilabel:`Enable Payment Methods` en la pestaña :guilabel:`Configuración` del proveedor. Consulte :ref:`payment_providers/payment_methods` para obtener más información."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:74
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:89
 msgid "With the *Payment Custom — Skip Status Page* module installed, the customer is redirected **directly** to the confirmation page after choosing :guilabel:`Wire Transfer` (or any other manual payment method based on it), without passing through the status page. The redirection happens on the server, so it works even when the website's JavaScript is blocked or outdated. The pending transaction is then post-processed automatically by the scheduled action :guilabel:`Payment: Post-process transactions` within a few minutes, exactly as when a customer clicks the :guilabel:`Skip` link of the status page. Online payment providers and cancelled or failed payments are not affected."
 msgstr "Con el módulo *Payment Custom — Skip Status Page* instalado, el cliente es redirigido **directamente** a la página de confirmación tras elegir :guilabel:`Transferencia bancaria` (o cualquier otro método de pago manual basado en él), sin pasar por la página de estado. La redirección se realiza en el servidor, por lo que funciona incluso cuando el JavaScript del sitio web está bloqueado o desactualizado. La acción planificada :guilabel:`Pago: transacciones posprocesadas` procesa después automáticamente la transacción pendiente en pocos minutos, exactamente igual que cuando un cliente hace clic en el enlace :guilabel:`Omitir` de la página de estado. Los proveedores de pago en línea y los pagos cancelados o fallidos no se ven afectados."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:84
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:99
 msgid "This behavior requires the *Payment Custom — Skip Status Page* module, which you can :ref:`install <general/install>` from the :guilabel:`Apps` menu; it has no settings."
 msgstr "Este comportamiento requiere el módulo *Payment Custom — Skip Status Page*, que puede :ref:`instalar <general/install>` desde el menú :guilabel:`Aplicaciones`; no tiene ajustes."
 
-#: ../../content/applications/finance/payment_providers/wire_transfer.rst:87
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:102
 msgid "For a payment on delivery, the status page only thanks the customer for the order: no transfer data and no payment reference are displayed."
 msgstr "En un pago contra entrega, la página de estado solo agradece al cliente el pedido: no se muestran datos de transferencia ni referencia de pago."
 
@@ -38229,15 +38221,15 @@ msgstr "Una vez contabilizadas todas las transacciones con impuestos del periodo
 msgid "With this feature, the :guilabel:`Fiscal Position Type` of a contact (:guilabel:`End customer (B2C)` or :guilabel:`Company (B2B)`) is also taken into account: if it is set, only the fiscal positions with the same :guilabel:`Type` are detected automatically for the contact. The fiscal positions created for the OSS are of the :guilabel:`End customer (B2C)` type. The default for new contacts is set in the :guilabel:`Default Partner Fiscal Position Type` field of the company."
 msgstr "Con esta función también se tiene en cuenta el :guilabel:`Tipo posición fiscal` de un contacto (:guilabel:`Consumidor final (B2C)` o :guilabel:`Compañía (B2B)`): si está indicado, para ese contacto solo se detectan automáticamente las posiciones fiscales con el mismo :guilabel:`Tipo`. Las posiciones fiscales creadas para el OSS son del tipo :guilabel:`Consumidor final (B2C)`. El valor predeterminado para los contactos nuevos se configura en el campo :guilabel:`Tipo posición fiscal cliente por defecto` de la empresa."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:60
+#: ../../content/applications/finance/accounting/vendor_bills.rst:63
 msgid "The option only works if :guilabel:`Auto-validate bills` is enabled in the :guilabel:`Vendor Bills` section of :menuselection:`Accounting --> Configuration --> Settings`, which is the default."
 msgstr "La opción solo funciona si :guilabel:`Validar facturas automáticamente` está activada en la sección :guilabel:`Facturas de proveedores` de :menuselection:`Contabilidad --> Configuración --> Ajustes`, que es la configuración predeterminada."
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:64
+#: ../../content/applications/finance/accounting/vendor_bills.rst:67
 msgid ":doc:`/applications/productivity/ai/vendor_bills`"
 msgstr ":doc:`/applications/productivity/ai/vendor_bills`"
 
-#: ../../content/applications/finance/accounting/vendor_bills.rst:66
+#: ../../content/applications/finance/accounting/vendor_bills.rst:69
 msgid "To record purchases that are documented with a receipt instead of an invoice, enable :guilabel:`Purchase Receipt` in the same section. This adds the :menuselection:`Accounting --> Vendors --> Receipts` menu."
 msgstr "Para registrar las compras que se documentan con un recibo en lugar de una factura, active :guilabel:`Recibo de compra` en la misma sección. Esto añade el menú :menuselection:`Contabilidad --> Proveedores --> Recibos`."
 
@@ -38417,7 +38409,7 @@ msgstr "Los menús de configuración requieren el permiso de acceso de contabili
 msgid "Both files are validated against the official XSD schema before they can be downloaded. The exports can be created by users with the :guilabel:`Advisor` accounting access right; accountants can view and download them."
 msgstr "Ambos archivos se validan contra el esquema XSD oficial antes de poder descargarse. Las exportaciones las pueden crear los usuarios con el derecho de acceso de contabilidad :guilabel:`Asesor`; los contables pueden verlas y descargarlas."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:226
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:301
 msgid "Two PDF reports are available in the :guilabel:`Print` menu: :guilabel:`Proformas` and :guilabel:`Proformas without Payment`. The document is titled *Pro Forma Invoice* (*Draft* or *Cancelled Pro Forma Invoice*) and shows the Hungarian tax number, the group tax number, the EU VAT number and the company registry number of the customer, the dates, the payment method, the bank account and payment reference, the lines with net, VAT and gross amounts, and the exchange rate for foreign-currency documents."
 msgstr "En el menú :guilabel:`Imprimir` hay dos informes en PDF: :guilabel:`Proformas` y :guilabel:`Proformas sin pago`. El documento se titula *Factura proforma* (*Borrador* o *Factura proforma cancelada*) y muestra el número de identificación fiscal húngaro, el número fiscal de grupo, el número de IVA de la UE y el número de registro mercantil del cliente, las fechas, el método de pago, la cuenta bancaria y la referencia de pago, las líneas con los importes neto, de IVA y bruto, y el tipo de cambio en los documentos en moneda extranjera."
 
@@ -38645,57 +38637,202 @@ msgstr "Seleccione el :guilabel:`Tipo de importe` (:guilabel:`Porcentaje` del to
 msgid "Click :guilabel:`Confirm`, then :guilabel:`Send & Print` to email the document to the customer. When the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the :guilabel:`Amount Received`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`, and confirm. A down payment invoice is created, posted, and paid in one step, and it is deducted from the final invoice of the sales order. A pro forma invoice can be paid in several installments; one without a down payment invoice can be withdrawn with :guilabel:`Cancel`."
 msgstr "Haga clic en :guilabel:`Confirmar` y después en :guilabel:`Enviar e imprimir` para enviar el documento al cliente por correo electrónico. Cuando llegue el dinero, haga clic en :guilabel:`Registrar pago` en la factura proforma, introduzca el :guilabel:`Importe recibido`, seleccione el :guilabel:`Diario bancario` y el :guilabel:`Diario de factura` y confirme. Se crea, contabiliza y paga en un solo paso una factura de anticipo, que se deduce de la factura final del pedido de venta. Una factura proforma se puede pagar en varios plazos; una sin factura de anticipo se puede retirar con :guilabel:`Cancelar`."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:55
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:57
 msgid "The lines of the advance have no product, so their account is taken from the products of the sales order. To book advances on a separate account, open the product category in :menuselection:`Accounting --> Configuration --> Product Categories` and set the :guilabel:`Downpayment Account`. A category without this account uses the account of its parent category."
 msgstr "Las líneas del anticipo no tienen producto, por lo que su cuenta se toma de los productos del pedido de venta. Para contabilizar los anticipos en una cuenta aparte, abra la categoría de producto en :menuselection:`Contabilidad --> Configuración --> Categorías de productos` y establezca la :guilabel:`Cuenta de anticipos`. Una categoría sin esta cuenta utiliza la cuenta de su categoría principal."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:63
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:65
 msgid "Each line of the advance uses the account of the products that have the same taxes. If these have no account, all products of the order are taken into account."
 msgstr "Cada línea del anticipo utiliza la cuenta de los productos que tienen los mismos impuestos. Si estos no tienen ninguna cuenta, se tienen en cuenta todos los productos del pedido."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:65
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:67
 msgid "If the products lead to different down payment accounts, the account with the largest untaxed amount is used."
 msgstr "Si los productos llevan a cuentas de anticipo distintas, se utiliza la cuenta con la mayor base imponible."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:76
-msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
-msgstr "El botón :guilabel:`Crear proforma` se muestra en un pedido de venta confirmado si :guilabel:`Proformas desde pedidos` está activado, los términos de pago tienen marcada la opción :guilabel:`Habilitar proforma` y el pedido todavía tiene cantidades por facturar. Solo lo ven los usuarios con permisos de facturación. Haga clic en él y rellene el cuadro de diálogo:"
-
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:90
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:94
 msgid "Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment terms, customer reference and bank account of the order. The requested gross amount is divided among *Down payment* lines (translated to the language of the customer), one for each combination of taxes on the order, so an order with 27% and 5% VAT gets two lines. Fixed taxes, which are charged by quantity, are not added to an advance. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if :guilabel:`Automatic Cash Rounding` is enabled in the settings."
 msgstr "Haga clic en :guilabel:`Crear`. Se abre una factura proforma en borrador con el cliente, la moneda, los términos de pago, la referencia del cliente y la cuenta bancaria del pedido. El importe bruto solicitado se reparte en líneas *Anticipo* (traducidas al idioma del cliente), una por cada combinación de impuestos del pedido, de modo que un pedido con un IVA del 27% y del 5% recibe dos líneas. Los impuestos fijos, que se cobran por cantidad, no se añaden a un anticipo. El :ref:`redondeo de efectivo <localizations/hungary/payment-terms>` se aplica automáticamente si :guilabel:`Redondeo de efectivo automático` está habilitado en los ajustes."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:141
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:172
 msgid "The list opens with the :guilabel:`Not Paid` filter. The :guilabel:`Payment Status` of a pro-forma invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment`, :guilabel:`Paid` or :guilabel:`Reversed`. It follows the payments and the credit notes of its advance invoices."
 msgstr "La lista se abre con el filtro :guilabel:`No pagado`. El :guilabel:`Estado de pago` de una factura proforma es :guilabel:`No pagado`, :guilabel:`Pagado parcialmente`, :guilabel:`En proceso de pago`, :guilabel:`Pagado` o :guilabel:`Revertido`. Sigue los pagos y las facturas rectificativas de sus facturas de anticipo."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:164
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:195
 msgid "enter the :guilabel:`Amount Received`. It is pre-filled with the amount that is still open. If the customer paid only a part of it, enter that part: the pro-forma invoice stays open for the rest and can be paid in several installments;"
 msgstr "introduzca el :guilabel:`Importe recibido`. Viene rellenado con el importe todavía pendiente. Si el cliente pagó solo una parte, introduzca esa parte: la factura proforma queda abierta por el resto y se puede pagar en varios plazos;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:167
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:198
 msgid "check how the amount is divided among the lines. You can change the :guilabel:`Gross Amount` of a line; :guilabel:`Amount Received` then follows the sum of the lines;"
 msgstr "compruebe cómo se reparte el importe entre las líneas. Puede cambiar el :guilabel:`Importe bruto` de una línea; el :guilabel:`Importe recibido` sigue entonces la suma de las líneas;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:174
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:205
 msgid "choose the :guilabel:`Email Template`, and leave :guilabel:`Send Invoice` on to send the advance invoice to the customer."
 msgstr "elija la :guilabel:`Plantilla de correo electrónico` y deje activado :guilabel:`Enviar factura` para enviar la factura de anticipo al cliente."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:179
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:210
 msgid "creates the advance invoice with today's invoice date and the given fulfillment and accounting date, with lines named after the pro-forma lines and the pro-forma number. Its total is exactly the received amount. The :guilabel:`Customer Reference` of the pro-forma invoice (taken from the sales order) becomes the reference printed on the advance invoice; if it is empty, the :guilabel:`Reference` of the pro-forma invoice is used;"
 msgstr "crea la factura de anticipo con la fecha de hoy como fecha de factura y la fecha de cumplimiento y contable indicadas, con líneas nombradas según las líneas y el número de la proforma. Su total es exactamente el importe recibido. La :guilabel:`Referencia del cliente` de la factura proforma (tomada del pedido de venta) pasa a ser la referencia impresa en la factura de anticipo; si está vacía, se utiliza la :guilabel:`Referencia` de la factura proforma;"
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:188
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:219
 msgid "e-mails the paid advance invoice to the customer, if :guilabel:`Send Invoice` was on."
 msgstr "envía por correo la factura de anticipo pagada al cliente, si :guilabel:`Enviar factura` estaba activado."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:190
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:221
 msgid "A payment cannot be registered when the sales order is cancelled."
 msgstr "No se puede registrar un pago cuando el pedido de venta está cancelado."
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:214
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:289
 msgid "Invoice the sales order as usual with :guilabel:`Create Invoice` once the goods are delivered or the service is performed. The advance invoices are deducted automatically, with the same lines and taxes that were invoiced in advance; see :ref:`advance and final invoices <localizations/hungary/corrective>` for the option limiting the deduction."
 msgstr "Facture la orden de venta como de costumbre con :guilabel:`Crear factura` una vez que se entreguen los bienes o se preste el servicio. Las facturas de anticipo se descuentan de forma automática, con las mismas líneas e impuestos que se facturaron por anticipado; consulte :ref:`facturas de anticipo y finales <localizations/hungary/corrective>` para conocer la opción que limita el descuento."
+
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:144
+msgid "Pay a pro forma invoice"
+msgstr "Pagar una factura proforma"
+
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:146
+msgid "When the :guilabel:`Pro Forma Invoices` feature is enabled, the :guilabel:`Pay Pro Forma` button books incoming money directly on a pro forma invoice: the advance invoice is created and matched with the bank transaction in one step. If the text of the transaction names a pro forma invoice or its sales order, it is listed above the resulting entry. See :ref:`localizations/hungary/proforma-bank`."
+msgstr "Cuando la función :guilabel:`Facturas proforma` está activada, el botón :guilabel:`Pagar proforma` contabiliza el dinero recibido directamente en una factura proforma: la factura de anticipo se crea y se concilia con la transacción bancaria en un solo paso. Si el texto de la transacción menciona una factura proforma o su pedido de venta, aparece encima del asiento resultante. Consulte :ref:`localizations/hungary/proforma-bank`."
+
+#: ../../content/applications/finance/accounting/bank/reconciliation.rst:151
+msgid "Reconciliation models do not validate such a transaction on their own, unless they find exactly the invoice or the payment that waits for the money."
+msgstr "Los modelos de conciliación no validan por sí solos una transacción así, salvo que encuentren exactamente la factura o el pago que espera el dinero."
+
+#: ../../content/applications/finance/accounting/vendor_bills.rst:50
+msgid "A bill can also be :ref:`created from a file in the Documents app <documents/vendor-bill>`, where bills that arrive by e-mail or from a scanner can wait in an :ref:`inbox <documents/inbox>`."
+msgstr "Una factura también se puede :ref:`crear a partir de un archivo en la aplicación Documentos <documents/vendor-bill>`, donde las facturas que llegan por correo o desde un escáner pueden esperar en una :ref:`bandeja de entrada <documents/inbox>`."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:39
+msgid ":guilabel:`Pro Formas from Quotations` (disabled by default): pro-forma invoices can also be created :ref:`before the order is confirmed <localizations/hungary/proforma-quotation>`."
+msgstr ":guilabel:`Proformas desde presupuestos` (desactivada de forma predeterminada): las facturas proforma también se pueden crear :ref:`antes de confirmar el pedido <localizations/hungary/proforma-quotation>`."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:78
+msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order, or also on a quotation if :guilabel:`Pro Formas from Quotations` is enabled, when :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
+msgstr "El botón :guilabel:`Crear proforma` se muestra en un pedido de venta confirmado, o también en un presupuesto si :guilabel:`Proformas desde presupuestos` está activado, cuando :guilabel:`Proformas desde pedidos` está activado, los términos de pago tienen marcada la opción :guilabel:`Habilitar proforma` y el pedido todavía tiene cantidades por facturar. Solo lo ven los usuarios con permisos de facturación. Haga clic en él y rellene el cuadro de diálogo:"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:86
+msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total. Online payments and other invoices of the order are taken off;"
+msgstr ":guilabel:`Valor`: de forma predeterminada, la parte del total bruto del pedido que aún no cubren otras facturas proforma del pedido (como importe o como porcentaje del total del pedido); las facturas proforma del pedido juntas no pueden superar el total del pedido. Los pagos en línea y las demás facturas del pedido se descuentan;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:125
+msgid "If the order total later becomes smaller than its pro-forma invoices, a warning on the order and in the payment dialog asks you to revoke the unpaid pro-forma invoice and to create a new one."
+msgstr "Si más adelante el total del pedido es menor que sus facturas proforma, un aviso en el pedido y en el cuadro de diálogo de pago le pide que revoque la factura proforma sin pagar y cree una nueva."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:131
+msgid "From a quotation"
+msgstr "Desde un presupuesto"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:133
+msgid "If customers pay before they get an order confirmation, enable :guilabel:`Pro Formas from Quotations` in the settings. :guilabel:`Create Proforma` is then displayed on quotations too. The cart of a web shop customer is an exception: send the quotation first."
+msgstr "Si los clientes pagan antes de recibir la confirmación del pedido, active :guilabel:`Proformas desde presupuestos` en los ajustes. :guilabel:`Crear proforma` se muestra entonces también en los presupuestos. El carrito de un cliente de la tienda en línea es una excepción: envíe primero el presupuesto."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:137
+msgid "Paying the pro-forma invoice creates the advance invoice, but **does not confirm the order**. Confirm it yourself, or let the customer sign the quotation in the portal: the order is confirmed when it is signed and the required amount has arrived, whether online or by bank transfer."
+msgstr "El pago de la factura proforma crea la factura de anticipo, pero **no confirma el pedido**. Confírmelo usted mismo o deje que el cliente firme el presupuesto en el portal: el pedido se confirma cuando está firmado y ha llegado el importe requerido, ya sea en línea o por transferencia bancaria."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:141
+msgid "Until then the money received is protected:"
+msgstr "Hasta entonces, el dinero recibido está protegido:"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:143
+msgid "the customer, the company and the currency of the quotation cannot be changed while it has a pro-forma invoice that is not revoked, or an advance invoice that is not credited;"
+msgstr "el cliente, la empresa y la moneda del presupuesto no se pueden cambiar mientras tenga una factura proforma sin revocar o una factura de anticipo sin rectificar;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:145
+msgid "a quotation with a pro-forma invoice cannot be deleted until that is revoked;"
+msgstr "un presupuesto con una factura proforma no se puede eliminar hasta que esta se revoque;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:146
+msgid "another :ref:`version <sales/order-versions>` of the quotation cannot be confirmed while one of them has an advance invoice."
+msgstr "no se puede confirmar otra :ref:`versión <sales/order-versions>` del presupuesto mientras una de ellas tenga una factura de anticipo."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:149
+msgid "When an order is cancelled, its unpaid pro-forma invoices are revoked. If it has an advance invoice, the salesperson gets an activity to credit it and to return the money."
+msgstr "Cuando se cancela un pedido, sus facturas proforma sin pagar se revocan. Si tiene una factura de anticipo, el vendedor recibe una actividad para rectificarla y devolver el dinero."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:177
+msgid "A draft or confirmed pro-forma invoice without advance invoice, or whose advance invoices were all credited in full, can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
+msgstr "Una factura proforma en borrador o confirmada sin factura de anticipo, o cuyas facturas de anticipo se han rectificado por completo, se puede retirar con :guilabel:`Cancelar`; a continuación se marca con una cinta roja de :guilabel:`Revocado`. No se puede restablecer a borrador."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:245
+msgid "Pay a pro-forma invoice from the bank transaction"
+msgstr "Pagar una factura proforma desde la transacción bancaria"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:247
+msgid "If the bank transactions are imported or synchronized, the payment does not have to be registered separately. In the :ref:`bank reconciliation view <accounting/reconciliation/access>`, select the incoming transaction. When its text contains the number of a pro-forma invoice or of its sales order, the pro-forma invoice is listed above the resulting entry with its open amount. If it cannot be paid, the reason is displayed next to it."
+msgstr "Si las transacciones bancarias se importan o sincronizan, no hace falta registrar el pago por separado. En la :ref:`vista de conciliación bancaria <accounting/reconciliation/access>`, seleccione la transacción entrante. Cuando su texto contiene el número de una factura proforma o de su pedido de venta, la factura proforma aparece encima del asiento resultante con su importe pendiente. Si no se puede pagar, el motivo se muestra al lado."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:253
+msgid "Click :guilabel:`Pay Pro Forma`. The pro-forma invoices found are already in the list. Add others by number, customer or amount: one transfer can pay several of them."
+msgstr "Haga clic en :guilabel:`Pagar proforma`. Las facturas proforma encontradas ya están en la lista. Añada otras por número, cliente o importe: una transferencia puede pagar varias."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:255
+msgid "Check the :guilabel:`Amount` of each pro-forma invoice. It can be less than the open amount."
+msgstr "Compruebe el :guilabel:`Importe` de cada factura proforma. Puede ser inferior al importe pendiente."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:256
+msgid "If more money arrived, choose under :guilabel:`Remaining Money`:"
+msgstr "Si ha llegado más dinero, elija en :guilabel:`Dinero restante`:"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:258
+msgid ":guilabel:`Keep it as an open credit of the customer`: the rest stays on the customer's account and can be used for a later invoice;"
+msgstr ":guilabel:`Dejarlo como saldo a favor pendiente del cliente`: el resto se queda en la cuenta del cliente y se puede usar para una factura posterior;"
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:260
+msgid ":guilabel:`Match the rest by hand`: the transaction stays open. Add what the rest pays, then click :guilabel:`Validate`. In this case the invoices are not e-mailed."
+msgstr ":guilabel:`Conciliar el resto a mano`: la transacción queda abierta. Añada lo que paga el resto y haga clic en :guilabel:`Validar`. En este caso, las facturas no se envían por correo."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:263
+msgid "Click :guilabel:`Create Invoice and Book`."
+msgstr "Haga clic en :guilabel:`Crear factura y contabilizar`."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:265
+msgid "eYssen creates and confirms an advance invoice for the amount received, dated on the day of the bank credit, and matches it with the transaction. No separate payment is created. If an :guilabel:`Email Template` is selected and :guilabel:`Send Invoice` is on, the customer receives the paid invoice."
+msgstr "eYssen crea y confirma una factura de anticipo por el importe recibido, con la fecha del abono bancario, y la concilia con la transacción. No se crea ningún pago aparte. Si hay una :guilabel:`Plantilla de correo electrónico` seleccionada y :guilabel:`Enviar factura` está activado, el cliente recibe la factura pagada."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:279
+msgid "If a part of the order was already invoiced in another way, at most the amount that is left to invoice can be paid. The list names the invoices that limit it. :guilabel:`Register Payment` on the pro-forma invoice does not have this limit."
+msgstr "Si una parte del pedido ya se ha facturado de otra manera, se puede pagar como máximo el importe que queda por facturar. La lista indica las facturas que lo limitan. :guilabel:`Registrar pago` en la factura proforma no tiene este límite."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:282
+msgid "A pro-forma invoice in another currency than the transaction has to be paid with :guilabel:`Register Payment`."
+msgstr "Una factura proforma en una moneda distinta de la de la transacción se paga con :guilabel:`Registrar pago`."
+
+#: ../../content/applications/finance/fiscal_localizations/hungary/proforma.rst:284
+msgid "The button needs the access rights of an accountant."
+msgstr "El botón requiere los permisos de acceso de un contable."
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:67
+msgid "Amount of an open transaction"
+msgstr "Importe de una transacción abierta"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:69
+msgid "Until you confirm it, the transaction follows what is left to pay, so the same money is not booked twice:"
+msgstr "Hasta que la confirme, la transacción sigue lo que queda por pagar, de modo que el mismo dinero no se contabiliza dos veces:"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:72
+msgid "when a part of the order is paid in another way, for example with a down payment from the bank, the open transaction asks only for the rest. A note on the order shows the old and the new amount. It never asks for more than at first;"
+msgstr "cuando una parte del pedido se paga de otra manera, por ejemplo con un anticipo por banco, la transacción abierta solo pide el resto. Una nota en el pedido muestra el importe anterior y el nuevo. Nunca pide más que al principio;"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:75
+msgid "when the whole amount has arrived in another way, the transaction is closed without a payment;"
+msgstr "cuando todo el importe ha llegado de otra manera, la transacción se cierra sin crear un pago;"
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:76
+msgid "when the order is cancelled, its open transactions are cancelled too, unless a posted invoice is still to be paid."
+msgstr "cuando se cancela el pedido, sus transacciones abiertas también se cancelan, salvo que quede una factura contabilizada por pagar."
+
+#: ../../content/applications/finance/payment_providers/wire_transfer.rst:79
+msgid "This also applies to other payment methods that are confirmed manually, such as payment in the store."
+msgstr "Esto también se aplica a otros métodos de pago que se confirman manualmente, como el pago en la tienda."
+
+#~ msgid ":guilabel:`Value`: defaults to the part of the gross order total not yet covered by other pro-forma invoices of the order (as an amount, or as a percentage of the order total); the pro-forma invoices of the order together cannot exceed the order total;"
+#~ msgstr ":guilabel:`Valor`: de forma predeterminada, la parte del total bruto del pedido que aún no cubren otras facturas proforma del pedido (como importe o como porcentaje del total del pedido); las facturas proforma del pedido juntas no pueden superar el total del pedido;"
+
+#~ msgid "A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to draft."
+#~ msgstr "Una factura proforma en borrador o confirmada sin factura de anticipo se puede retirar con :guilabel:`Cancelar`; a continuación se marca con una cinta roja de :guilabel:`Revocado`. No se puede restablecer a borrador."
+
+#~ msgid "The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if :guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Only users with invoicing rights see it. Click it and fill in the dialog:"
+#~ msgstr "El botón :guilabel:`Crear proforma` se muestra en un pedido de venta confirmado si :guilabel:`Proformas desde pedidos` está activado, los términos de pago tienen marcada la opción :guilabel:`Habilitar proforma` y el pedido todavía tiene cantidades por facturar. Solo lo ven los usuarios con permisos de facturación. Haga clic en él y rellene el cuadro de diálogo:"
 
 #~ msgid "The advance is a single line without a product, so its account is taken from the products of the sales order. To book advances on a separate account, open the product category in :menuselection:`Accounting --> Configuration --> Product Categories` and set the :guilabel:`Downpayment Account`. A category without this account uses the account of its parent category."
 #~ msgstr "El anticipo es una única línea sin producto, por lo que su cuenta se toma de los productos del pedido de venta. Para contabilizar los anticipos en una cuenta aparte, abra la categoría de producto en :menuselection:`Contabilidad --> Configuración --> Categorías de productos` y establezca la :guilabel:`Cuenta de anticipos`. Una categoría sin esta cuenta utiliza la cuenta de su categoría principal."

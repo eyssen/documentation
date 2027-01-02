@@ -76,6 +76,10 @@ sent and customize the **email template** used.
    For abandoned cart emails, the customer must either have entered their contact details during the
    checkout process; or be logged-in when they added the product to their cart.
 
+An order that is set back to quotation is not a cart any more if it has a down payment invoice or an
+open pro forma invoice. Only your team can change it, the customer gets no reminder for it, and a new
+cart is started for the next purchase.
+
 .. _handling/delivery:
 
 Delivery orders

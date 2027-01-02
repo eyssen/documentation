@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 03:09+0100\n"
+"POT-Creation-Date: 2027-01-02 03:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -98,7 +98,7 @@ msgid "When :guilabel:`Multiple Assignees` is enabled in :menuselection:`Setting
 msgstr ""
 
 #: ../../content/applications/productivity/activities.rst:57
-#: ../../content/applications/productivity/documents.rst:126
+#: ../../content/applications/productivity/documents.rst:291
 msgid "Tags"
 msgstr ""
 
@@ -2446,7 +2446,7 @@ msgstr ""
 #: ../../content/applications/productivity/ai/configuration.rst:10
 #: ../../content/applications/productivity/ai/vendor_bills.rst:85
 #: ../../content/applications/productivity/ai/website/setup.rst:48
-#: ../../content/applications/productivity/documents.rst:278
+#: ../../content/applications/productivity/documents.rst:443
 #: ../../content/applications/productivity/sign.rst:843
 msgid "Settings"
 msgstr ""
@@ -12459,7 +12459,7 @@ msgid ":guilabel:`User`: opens the Documents app, has a personal folder, and use
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:26
-msgid ":guilabel:`Manager`: also creates top level folders, tags and model folders, changes the settings, and can take over a closed folder. A manager does not see closed or personal folders automatically."
+msgid ":guilabel:`Manager`: also creates top level folders, tags and model folders, gives folders an e-mail address, changes the settings, and can take over a closed folder. A manager does not see closed or personal folders automatically."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:30
@@ -12531,283 +12531,503 @@ msgid "To create a folder, open the menu of an existing folder in the tree and c
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:73
-msgid "The same menu contains :guilabel:`Rename`, :guilabel:`Move`, :guilabel:`Access`, :guilabel:`Share with a Link`, :guilabel:`Add to Favorites`, :guilabel:`Download` and :guilabel:`Move to Trash`, as far as your role allows them."
-msgstr ""
-
-#: ../../content/applications/productivity/documents.rst:80
-msgid "Add files"
+msgid "The same menu contains :guilabel:`Rename`, :guilabel:`Move`, :guilabel:`Access`, :guilabel:`Share with a Link`, :guilabel:`Add to Favorites`, :guilabel:`Download` and :guilabel:`Move to Trash`, as far as your role allows them. With :guilabel:`Mark as Inbox` the folder becomes an :ref:`inbox <documents/inbox>`, and with :guilabel:`E-mail Address` it can :ref:`receive e-mails <documents/email>`."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:82
+msgid "Add files"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:84
 msgid "Open a folder and drag files into it, or click :guilabel:`Upload`. The arrow next to the button offers :guilabel:`Upload a Folder`, which keeps the subfolders, and, on a phone, :guilabel:`Take a Photo`."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:86
+#: ../../content/applications/productivity/documents.rst:88
 msgid "If the folder already has a file with the same name, choose :guilabel:`Save as a new version`, :guilabel:`Keep both files` or :guilabel:`Do not upload`."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:90
+#: ../../content/applications/productivity/documents.rst:92
 msgid "Move, copy and download"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:92
+#: ../../content/applications/productivity/documents.rst:94
 msgid "Select one or more files and use the buttons above the list, or right-click a file:"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:94
+#: ../../content/applications/productivity/documents.rst:96
 msgid ":guilabel:`Move` puts the files into another folder. You can also drag them there;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:95
+#: ../../content/applications/productivity/documents.rst:97
 msgid ":guilabel:`Copy` makes an independent copy in another folder;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:96
+#: ../../content/applications/productivity/documents.rst:98
 msgid ":guilabel:`Add Shortcut` shows the file in a second folder too, without copying it. A shortcut gives nobody the right to open the file;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:98
+#: ../../content/applications/productivity/documents.rst:100
 msgid ":guilabel:`Download` saves the file. Several files, or a folder, come in one ZIP file."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:101
+#: ../../content/applications/productivity/documents.rst:103
 msgid "An action works on up to 500 files at a time."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:103
+#: ../../content/applications/productivity/documents.rst:105
 msgid "If more people would be able to open the files in the new folder, or if a person who uploaded a file could not open it any more, the program lists their names and asks you to confirm."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:109
-msgid "Model folders"
-msgstr ""
-
 #: ../../content/applications/productivity/documents.rst:111
-msgid "A model folder shows the files that are attached to records, with one subfolder for each record, contact or year. The files stay at their records, and everybody sees only the files of the records they may read. Depending on the installed apps there are folders for :guilabel:`Vendor Bills`, :guilabel:`Customer Invoices`, :guilabel:`Sales Orders`, :guilabel:`Purchase Orders`, :guilabel:`Projects`, :guilabel:`Contacts` and :guilabel:`Employees`."
+msgid "Attach files to a record"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:117
-msgid "A manager can add others with :menuselection:`New --> New Model Folder`: choose the :guilabel:`Kind of record`, a :guilabel:`Name`, and, under :guilabel:`Which records`, a condition."
+#: ../../content/applications/productivity/documents.rst:113
+msgid "A file can be attached to an invoice, an order, a project, a contact or another record without downloading it first."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:120
-msgid "With :guilabel:`Settings` in the menu of a model folder, or :menuselection:`New --> Settings of Model Folders`, a manager can switch it off, or show it only to the members of some groups. This only hides the folder in the Documents app: whoever may read the record can still open its files there."
+#: ../../content/applications/productivity/documents.rst:116
+msgid "Select one or more files and click :guilabel:`Attach to Record` above the list, or right-click a file."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:118
+msgid "Choose the kind of record. The most common ones are at the top of the list."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:119
+msgid "Select the record. You need the right to change it."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:121
+msgid "The files then appear among the attachments of the record. If it had no main attachment yet, the file becomes that, so it is displayed next to the form."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:124
+msgid "A file in a folder, a file of another record and a file added by somebody else stay where they are, and the record gets its own copy."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:126
+msgid "A file of your own in :guilabel:`Files without a folder` moves to the record, and its public links end."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:128
-msgid "With tags, files of different folders can be found together. To tag files, select them, click :guilabel:`Tags`, tick the tags and click :guilabel:`Apply`. The other tags of the files stay."
+msgid "A file whose content the record already has is left out, and a message tells you so."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:131
-msgid "Only managers create tags: they type a new name in the same window, or go to :menuselection:`Documents --> Tags`, where each tag also has a color and, with several companies, a company."
+#: ../../content/applications/productivity/documents.rst:130
+msgid "Either all the selected files are attached or none of them. Nothing is read from the files: to get a vendor bill, :ref:`create it from the file <documents/vendor-bill>`."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:136
-msgid "Share a document"
+msgid "Create a vendor bill from a file"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:141
-msgid "Rights of a folder"
+#: ../../content/applications/productivity/documents.rst:138
+msgid "With the *Invoicing* or *Accounting* app and the right to create vendor bills, select a PDF, a picture (JPEG, PNG or WebP) or an XML file, and click :guilabel:`Create Vendor Bill`. A draft vendor bill is made with its own copy of the file, and the original stays where it is."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:143
-msgid "You share files by giving people access to the folder. Open the menu of the folder, click :guilabel:`Access`, and add internal users or groups with a role:"
+#: ../../content/applications/productivity/documents.rst:142
+msgid "An electronic invoice, as an XML file or inside a PDF, is read, and the bill is filled in from it. For other files, enter the data on the draft."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:144
+msgid "With several files selected, one draft is made from each file. A window shows the progress and any file that was refused, and :guilabel:`Open Bills` opens the new drafts."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:146
-msgid ":guilabel:`Reader`: opens, downloads and copies files;"
+msgid "If there is already a bill of the file, of the same content, or of another file that came with the same e-mail, the program asks before it makes another one."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:147
-msgid ":guilabel:`Editor`: also adds, changes, moves and trashes files, and adds and renames folders;"
+#: ../../content/applications/productivity/documents.rst:149
+msgid "Nothing is posted: check the draft and confirm it as usual, see :doc:`../finance/accounting/vendor_bills`. The :guilabel:`Details` of the file show the bills made from it."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:148
-msgid ":guilabel:`Owner`: also sets the rights, moves and trashes the folder, and deletes files for good."
+#: ../../content/applications/productivity/documents.rst:156
+msgid "Model folders"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:150
-msgid "Set an end date to give access only until that day. At least one owner has to stay without an end date."
-msgstr ""
-
-#: ../../content/applications/productivity/documents.rst:153
-msgid "The rights of a folder also hold in its subfolders. To close a subfolder, untick :guilabel:`The rights of the folder above apply here as well` there: then only the people listed on the subfolder have access. :guilabel:`History of the Rights` shows who changed what."
+#: ../../content/applications/productivity/documents.rst:158
+msgid "A model folder shows the files that are attached to records, with one subfolder for each record, contact or year. The files stay at their records, and everybody sees only the files of the records they may read. Depending on the installed apps there are folders for :guilabel:`Vendor Bills`, :guilabel:`Customer Invoices`, :guilabel:`Sales Orders`, :guilabel:`Purchase Orders`, :guilabel:`Projects`, :guilabel:`Contacts` and :guilabel:`Employees`."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:164
-msgid "To share something from :guilabel:`My folder`, create a subfolder in it and give access to that one. The others find it under :guilabel:`Shared with me`."
+msgid "A manager can add others with :menuselection:`New --> New Model Folder`: choose the :guilabel:`Kind of record`, a :guilabel:`Name`, and, under :guilabel:`Which records`, a condition."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:167
-msgid "The roles are for internal users. To show a file or a folder to a customer, a vendor or anybody else outside, :ref:`share it with a link <documents/share-link>`."
-msgstr ""
-
-#: ../../content/applications/productivity/documents.rst:173
-msgid "Share with a link"
+msgid "With :guilabel:`Settings` in the menu of a model folder, or :menuselection:`New --> Settings of Model Folders`, a manager can switch it off, or show it only to the members of some groups. This only hides the folder in the Documents app: whoever may read the record can still open its files there."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:175
-msgid "With a link, people without a user account can open one file or one folder in their browser."
+msgid "Inbox"
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:177
-msgid "Select the file and click :guilabel:`Share with a Link` above the list, in the right-click menu or in the :guilabel:`Details`. For a folder, use the same entry in the menu of the folder. You need the right to change the file, or the :guilabel:`Owner` role of the folder."
+msgid "Scanned letters, bills and other files that somebody has to deal with can wait in a queue. An inbox is a normal folder with a mark: new files in it wait until someone processes them."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:180
-msgid "Choose in :guilabel:`Works until` the last day of the link: 30 days from now by default, one year at most."
+#: ../../content/applications/productivity/documents.rst:181
+msgid "Mark a folder as an inbox"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:182
-msgid "Enter a :guilabel:`Password (optional)` of at least 8 characters, and send it separately from the link."
+#: ../../content/applications/productivity/documents.rst:183
+msgid "The :guilabel:`Owner` of a folder opens its menu and clicks :guilabel:`Mark as Inbox`:"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:184
-msgid "Switch on :guilabel:`Allow download` if people may save the files. What they can see they can also keep, even without the download."
+#: ../../content/applications/productivity/documents.rst:185
+msgid "tick the option about the subfolders to mark also the subfolders that you own;"
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:186
-msgid "Click :guilabel:`Create Link`, then :guilabel:`Copy Link`, and send the link. Copy it right away: it cannot be shown again. If it is lost, create a new one."
+msgid "tick :guilabel:`Let these files wait too` if the files that are already in the folder have to be processed as well."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:197
-msgid "The link of a folder shows all its files, also those that are added later. It includes the subfolders of which the person who created the link is an owner, too. Visitors can open the files in the viewer, and download them if that is allowed. They cannot change anything."
+#: ../../content/applications/productivity/documents.rst:189
+msgid ":guilabel:`Remove Inbox Mark` ends it. Then nothing in the folder waits any more, and all files stay where they are."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:201
-msgid "Under :guilabel:`Active links`, the same window lists the links that still work: who created them, until when they work, and how often and when they were last opened. There you can:"
+#: ../../content/applications/productivity/documents.rst:193
+msgid "Process the files"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:204
-msgid "click :guilabel:`Set Password` or :guilabel:`Change Password`: whoever has the page open has to enter the new one;"
+#: ../../content/applications/productivity/documents.rst:195
+msgid ":menuselection:`Documents --> Inbox` shows the waiting files of every inbox that you can edit, the oldest first. With several inboxes, choose one above the queue. The open file is displayed in the middle, and the actions are next to it. On a phone, tap a file to open it."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:206
-msgid "click :guilabel:`Revoke`: nobody can open the link any more."
+#: ../../content/applications/productivity/documents.rst:207
+msgid ":guilabel:`Create Vendor Bill` makes a draft bill and goes on to the next file. :guilabel:`Create and Open` also opens the bill. See :ref:`documents/vendor-bill`."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:208
-msgid "A link also ends for good when the file or folder is moved or put into the trash, and when the person who created it loses the right to share it or is archived. Visitors then see :guilabel:`This link does not work`. After ten wrong passwords, a link with a password is locked for 15 minutes."
+#: ../../content/applications/productivity/documents.rst:209
+msgid ":guilabel:`Move` puts the file into another folder."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:210
+msgid ":guilabel:`Attach to Record` attaches it to a record, see :ref:`documents/attach`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:211
+msgid ":guilabel:`Move to Trash` deletes what nobody needs."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:212
-msgid "Editors and owners see in the :guilabel:`Details` of a shared file or folder that :guilabel:`People outside can open this through a link.` The history shows who created or revoked a link."
+msgid ":guilabel:`Done` only takes the file out of the queue. It stays in the folder. Click :guilabel:`Undo` in the message to take this back."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:214
+msgid ":guilabel:`Next` skips the file, and it goes on waiting."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:216
-msgid "Take over a folder"
+msgid "After each of these actions, except :guilabel:`Next`, the file leaves the queue for everybody. To let a file wait again, select it in the folder and click :guilabel:`Back to the Queue`: it goes to the end. If a colleague has processed a file in the meantime, the program tells you who it was and does nothing twice."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:218
-msgid "When nobody who owns a closed folder is available any more, a manager can use :menuselection:`New --> Take Over a Folder`. The present owners are told, and the step is written to the history of the rights. A personal folder can be taken over only after its user was archived."
+#: ../../content/applications/productivity/documents.rst:224
+msgid "E-mail address of a folder"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:223
-msgid "Preview"
-msgstr ""
-
-#: ../../content/applications/productivity/documents.rst:225
-msgid "Click a file to open it in the viewer. The arrows lead to the next file of the list. The viewer shows PDF files, pictures (also TIFF), audio and video, Word (DOCX) and OpenDocument texts, PowerPoint (PPTX) presentations, Excel, OpenDocument and CSV tables, e-mails (EML, MSG) with their attachments, web pages, Markdown, plain text and code, and the list of files in an archive such as ZIP."
+#: ../../content/applications/productivity/documents.rst:226
+msgid "A common folder can have its own e-mail address. The attachments of the e-mails that are sent there become files of the folder. If the folder is an :ref:`inbox <documents/inbox>`, they wait there, so vendors can for example send their bills directly to it."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:231
-msgid "Pictures and styles from other servers are not loaded in e-mails and web pages, so the sender does not see that you opened them."
+msgid "Set the address"
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:233
-msgid "Files in the old Word and PowerPoint formats (DOC, PPT) and files protected with a password cannot be shown; download them. HEIC photos are shown only by browsers that support them."
-msgstr ""
-
-#: ../../content/applications/productivity/documents.rst:235
-msgid "A document can look slightly different than in Office."
+msgid "You need the :guilabel:`Manager` right of the app and the :guilabel:`Owner` role of the folder. The database also needs an :ref:`alias domain <email-outbound-alias-domain>`; if there is none yet, the window tells you."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:237
-msgid "The same viewer opens the attachments in the chatter of the records."
+msgid "Open the menu of the folder and click :guilabel:`E-mail Address`."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:239
-msgid "Excel files can also be edited in the browser, see :doc:`spreadsheets/documents`."
+#: ../../content/applications/productivity/documents.rst:238
+msgid "Enter the first part of the :guilabel:`Address`. It can have letters without accents, digits, dots, hyphens and underscores."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:240
+msgid "Choose under :guilabel:`Who can send?` between :guilabel:`Colleagues` and :guilabel:`Colleagues and known contacts`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:242
+msgid "Under :guilabel:`These can always send too`, list other addresses, or whole domains such as `@example.com`, with a comma between them."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:244
+msgid "Click :guilabel:`Save`, and send an e-mail to the address to try it."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:254
+msgid ":guilabel:`Remove Address` in the same window takes the address away. What was received stays in the folder."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:258
+msgid "What becomes of an e-mail"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:260
+msgid "Each attachment becomes a file. Pictures that belong to the text of the e-mail, such as a logo in the signature, are left out."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:262
+msgid "An e-mail without an attachment is kept whole, as an EML file. Automatic answers and replies that belong to the conversation of a record are not."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:264
+msgid "The subject becomes the description of the files. If the sender is a known contact, it becomes their :guilabel:`Linked Contact`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:266
+msgid "The :guilabel:`Details` of a file show who sent it and what came with the same e-mail."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:268
+msgid "The files appear in the folder a moment after the e-mail has arrived. The sender gets no answer, and no access to the folder."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:272
+msgid "Received e-mails"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:274
+msgid "Editors and owners of the folder open :guilabel:`Received Mails` in its menu to see the e-mails of the last 30 days and the files made from them."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:277
+msgid "An e-mail from any other sender is :guilabel:`Held`: its attachments are not in the folder until somebody decides about it. The Inbox also shows how many e-mails wait for a decision. Choose:"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:280
+msgid ":guilabel:`Accept`: the attachments come into the folder;"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:281
+msgid ":guilabel:`Accept, and Always from This Sender`: the sender is also added to those who can always send. Only those who can set the address see this;"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:283
+msgid ":guilabel:`Discard`: the e-mail does not come into the folder. Until it disappears from the list, :guilabel:`Accept After All` brings it back."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:286
+msgid "The owners of the folder are notified of the e-mails that wait. Held e-mails are deleted after 30 days. If an e-mail could not be processed, it stays in the list with the reason, and with :guilabel:`Try Again`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:293
+msgid "With tags, files of different folders can be found together. To tag files, select them, click :guilabel:`Tags`, tick the tags and click :guilabel:`Apply`. The other tags of the files stay."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:296
+msgid "Only managers create tags: they type a new name in the same window, or go to :menuselection:`Documents --> Tags`, where each tag also has a color and, with several companies, a company."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:301
+msgid "Share a document"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:306
+msgid "Rights of a folder"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:308
+msgid "You share files by giving people access to the folder. Open the menu of the folder, click :guilabel:`Access`, and add internal users or groups with a role:"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:311
+msgid ":guilabel:`Reader`: opens, downloads and copies files;"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:312
+msgid ":guilabel:`Editor`: also adds, changes, moves and trashes files, and adds and renames folders;"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:313
+msgid ":guilabel:`Owner`: also sets the rights, moves and trashes the folder, and deletes files for good."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:315
+msgid "Set an end date to give access only until that day. At least one owner has to stay without an end date."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:318
+msgid "The rights of a folder also hold in its subfolders. To close a subfolder, untick :guilabel:`The rights of the folder above apply here as well` there: then only the people listed on the subfolder have access. :guilabel:`History of the Rights` shows who changed what."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:329
+msgid "To share something from :guilabel:`My folder`, create a subfolder in it and give access to that one. The others find it under :guilabel:`Shared with me`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:332
+msgid "The roles are for internal users. To show a file or a folder to a customer, a vendor or anybody else outside, :ref:`share it with a link <documents/share-link>`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:338
+msgid "Share with a link"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:340
+msgid "With a link, people without a user account can open one file or one folder in their browser."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:342
+msgid "Select the file and click :guilabel:`Share with a Link` above the list, in the right-click menu or in the :guilabel:`Details`. For a folder, use the same entry in the menu of the folder. You need the right to change the file, or the :guilabel:`Owner` role of the folder."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:345
+msgid "Choose in :guilabel:`Works until` the last day of the link: 30 days from now by default, one year at most."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:347
+msgid "Enter a :guilabel:`Password (optional)` of at least 8 characters, and send it separately from the link."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:349
+msgid "Switch on :guilabel:`Allow download` if people may save the files. What they can see they can also keep, even without the download."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:351
+msgid "Click :guilabel:`Create Link`, then :guilabel:`Copy Link`, and send the link. Copy it right away: it cannot be shown again. If it is lost, create a new one."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:362
+msgid "The link of a folder shows all its files, also those that are added later. It includes the subfolders of which the person who created the link is an owner, too. Visitors can open the files in the viewer, and download them if that is allowed. They cannot change anything."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:366
+msgid "Under :guilabel:`Active links`, the same window lists the links that still work: who created them, until when they work, and how often and when they were last opened. There you can:"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:369
+msgid "click :guilabel:`Set Password` or :guilabel:`Change Password`: whoever has the page open has to enter the new one;"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:371
+msgid "click :guilabel:`Revoke`: nobody can open the link any more."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:373
+msgid "A link also ends for good when the file or folder is moved or put into the trash, and when the person who created it loses the right to share it or is archived. Visitors then see :guilabel:`This link does not work`. After ten wrong passwords, a link with a password is locked for 15 minutes."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:377
+msgid "Editors and owners see in the :guilabel:`Details` of a shared file or folder that :guilabel:`People outside can open this through a link.` The history shows who created or revoked a link."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:381
+msgid "Take over a folder"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:383
+msgid "When nobody who owns a closed folder is available any more, a manager can use :menuselection:`New --> Take Over a Folder`. The present owners are told, and the step is written to the history of the rights. A personal folder can be taken over only after its user was archived."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:388
+msgid "Preview"
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:390
+msgid "Click a file to open it in the viewer. The arrows lead to the next file of the list. The viewer shows PDF files, pictures (also TIFF), audio and video, Word (DOCX) and OpenDocument texts, PowerPoint (PPTX) presentations, Excel, OpenDocument and CSV tables, e-mails (EML, MSG) with their attachments, web pages, Markdown, plain text and code, and the list of files in an archive such as ZIP."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:396
+msgid "Pictures and styles from other servers are not loaded in e-mails and web pages, so the sender does not see that you opened them."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:398
+msgid "Files in the old Word and PowerPoint formats (DOC, PPT) and files protected with a password cannot be shown; download them. HEIC photos are shown only by browsers that support them."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:400
+msgid "A document can look slightly different than in Office."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:402
+msgid "The same viewer opens the attachments in the chatter of the records."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:404
+msgid "Excel files can also be edited in the browser, see :doc:`spreadsheets/documents`."
+msgstr ""
+
+#: ../../content/applications/productivity/documents.rst:409
 #: ../../content/applications/productivity/spreadsheets/workbooks.rst:169
 msgid "Versions"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:246
+#: ../../content/applications/productivity/documents.rst:411
 msgid "When a file gets new content, the old content stays as a version. To add one, select the file and click :guilabel:`Upload New Version`. If somebody else saved the file in the meantime, the upload is refused, so nothing is overwritten."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:250
+#: ../../content/applications/productivity/documents.rst:415
 msgid "The versions are listed in the :guilabel:`Details` of the file and, in the viewer, under :guilabel:`Versions`. From the menu of a version you can open or download it, change its name, use :guilabel:`Save as New File`, or :guilabel:`Restore` it. A restored version is saved again as the newest one, so the others stay in the history."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:256
+#: ../../content/applications/productivity/documents.rst:421
 msgid "Trash"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:258
+#: ../../content/applications/productivity/documents.rst:423
 msgid ":guilabel:`Move to Trash` keeps files and folders for a number of days, 30 by default, and then they are deleted for good. To take something back, open :guilabel:`Trash`, select it and click :guilabel:`Restore`. Only an owner of the folder can use :guilabel:`Delete for Good`, which also deletes all versions of the file."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:263
+#: ../../content/applications/productivity/documents.rst:428
 msgid "Files that belong to a record have no trash: deleting them there is final."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:265
+#: ../../content/applications/productivity/documents.rst:430
 msgid "When a record is deleted, its own files are deleted too. If somebody had also put such a file into a common or personal folder with a shortcut, a copy is kept among the :guilabel:`Rescued Files`, which only administrators can open."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:270
+#: ../../content/applications/productivity/documents.rst:435
 msgid "Documents of a contact"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:272
+#: ../../content/applications/productivity/documents.rst:437
 msgid "The :guilabel:`Documents` smart button on the contact form shows the files attached to the contact and the files that have it as :guilabel:`Linked Contact`. The button is there as soon as there is such a file. To link a file, open its :guilabel:`Details` and click the pencil next to :guilabel:`Linked Contact`."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:280
+#: ../../content/applications/productivity/documents.rst:445
 msgid "Managers find the settings in :menuselection:`Documents --> Settings`:"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:282
+#: ../../content/applications/productivity/documents.rst:447
 msgid ":guilabel:`Days in the Trash`: 1 to 3650 days;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:283
+#: ../../content/applications/productivity/documents.rst:448
 msgid ":guilabel:`Versions to Keep`: when a file has more versions, the oldest ones are deleted. The first version and those with a name stay. `0`, the default, keeps all of them;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:285
+#: ../../content/applications/productivity/documents.rst:450
 msgid ":guilabel:`Largest ZIP File (MB)`: a larger download is refused. The default is 500 MB;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:286
+#: ../../content/applications/productivity/documents.rst:451
 msgid ":guilabel:`Files That Are Not Rescued`: the kinds of records for which no copy is kept when a record is deleted. The records of employees are in the list from the start, because their files are personal data."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:291
+#: ../../content/applications/productivity/documents.rst:456
 msgid "Uninstall the app"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:293
+#: ../../content/applications/productivity/documents.rst:458
 msgid "The app can be uninstalled only when no file would be lost. An administrator first goes to :menuselection:`Settings --> Apps --> Keep or Export Documents` and chooses one of these:"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:296
+#: ../../content/applications/productivity/documents.rst:461
 msgid ":guilabel:`Hand Over to a Person`: all files belong to one internal user from then on. The older versions are deleted;"
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:298
+#: ../../content/applications/productivity/documents.rst:463
 msgid ":guilabel:`Export and Delete`: download all files and versions in ZIP files, check them, and then delete them from the database."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:301
+#: ../../content/applications/productivity/documents.rst:466
 msgid "Files that are attached to records are not concerned; they stay where they are."
 msgstr ""
 
-#: ../../content/applications/productivity/documents.rst:304
+#: ../../content/applications/productivity/documents.rst:469
 msgid ":doc:`spreadsheets/documents`"
 msgstr ""
 

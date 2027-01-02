@@ -23,8 +23,8 @@ The :ref:`access rights <access-rights/users>` of a user have a :guilabel:`Docum
 
 - :guilabel:`User`: opens the Documents app, has a personal folder, and uses the folders shared with
   them.
-- :guilabel:`Manager`: also creates top level folders, tags and model folders, changes the settings,
-  and can take over a closed folder. A manager does not see closed or personal folders
+- :guilabel:`Manager`: also creates top level folders, tags and model folders, gives folders an
+  e-mail address, changes the settings, and can take over a closed folder. A manager does not see closed or personal folders
   automatically.
 
 These rights only open the app. What somebody can do in a folder depends on :ref:`the rights of that
@@ -72,7 +72,9 @@ common folder under :menuselection:`New --> New Top Level Folder`.
 
 The same menu contains :guilabel:`Rename`, :guilabel:`Move`, :guilabel:`Access`, :guilabel:`Share with
 a Link`, :guilabel:`Add to Favorites`, :guilabel:`Download` and :guilabel:`Move to Trash`, as far as
-your role allows them.
+your role allows them. With :guilabel:`Mark as Inbox` the folder becomes an :ref:`inbox
+<documents/inbox>`, and with :guilabel:`E-mail Address` it can :ref:`receive e-mails
+<documents/email>`.
 
 .. _documents/upload:
 
@@ -103,6 +105,51 @@ Select one or more files and use the buttons above the list, or right-click a fi
 If more people would be able to open the files in the new folder, or if a person who uploaded a file
 could not open it any more, the program lists their names and asks you to confirm.
 
+.. _documents/attach:
+
+Attach files to a record
+------------------------
+
+A file can be attached to an invoice, an order, a project, a contact or another record without
+downloading it first.
+
+#. Select one or more files and click :guilabel:`Attach to Record` above the list, or right-click a
+   file.
+#. Choose the kind of record. The most common ones are at the top of the list.
+#. Select the record. You need the right to change it.
+
+The files then appear among the attachments of the record. If it had no main attachment yet, the
+file becomes that, so it is displayed next to the form.
+
+- A file in a folder, a file of another record and a file added by somebody else stay where they are,
+  and the record gets its own copy.
+- A file of your own in :guilabel:`Files without a folder` moves to the record, and its public links
+  end.
+- A file whose content the record already has is left out, and a message tells you so.
+
+Either all the selected files are attached or none of them. Nothing is read from the files: to get a
+vendor bill, :ref:`create it from the file <documents/vendor-bill>`.
+
+.. _documents/vendor-bill:
+
+Create a vendor bill from a file
+--------------------------------
+
+With the *Invoicing* or *Accounting* app and the right to create vendor bills, select a PDF, a
+picture (JPEG, PNG or WebP) or an XML file, and click :guilabel:`Create Vendor Bill`. A draft vendor
+bill is made with its own copy of the file, and the original stays where it is.
+
+- An electronic invoice, as an XML file or inside a PDF, is read, and the bill is filled in from it.
+  For other files, enter the data on the draft.
+- With several files selected, one draft is made from each file. A window shows the progress and any
+  file that was refused, and :guilabel:`Open Bills` opens the new drafts.
+- If there is already a bill of the file, of the same content, or of another file that came with the
+  same e-mail, the program asks before it makes another one.
+
+Nothing is posted: check the draft and confirm it as usual, see
+:doc:`../finance/accounting/vendor_bills`. The :guilabel:`Details` of the file show the bills made
+from it.
+
 .. _documents/model-folders:
 
 Model folders
@@ -121,6 +168,124 @@ With :guilabel:`Settings` in the menu of a model folder, or :menuselection:`New 
 Model Folders`, a manager can switch it off, or show it only to the members of some groups. This
 only hides the folder in the Documents app: whoever may read the record can still open its files
 there.
+
+.. _documents/inbox:
+
+Inbox
+=====
+
+Scanned letters, bills and other files that somebody has to deal with can wait in a queue. An inbox
+is a normal folder with a mark: new files in it wait until someone processes them.
+
+Mark a folder as an inbox
+-------------------------
+
+The :guilabel:`Owner` of a folder opens its menu and clicks :guilabel:`Mark as Inbox`:
+
+- tick the option about the subfolders to mark also the subfolders that you own;
+- tick :guilabel:`Let these files wait too` if the files that are already in the folder have to be
+  processed as well.
+
+:guilabel:`Remove Inbox Mark` ends it. Then nothing in the folder waits any more, and all files stay
+where they are.
+
+Process the files
+-----------------
+
+:menuselection:`Documents --> Inbox` shows the waiting files of every inbox that you can edit, the
+oldest first. With several inboxes, choose one above the queue. The open file is displayed in the
+middle, and the actions are next to it. On a phone, tap a file to open it.
+
+.. screenshot:: productivity-documents-inbox
+   :menu: Documents ‣ Inbox
+   :shows: The Inbox screen: the queue of waiting files on the left, the preview of the open PDF in the middle, and on the right the name of the file, its folder, the time since when it waits, and the actions Create Vendor Bill, Create and Open, Move, Attach to Record and Done.
+   :highlight: The queue and the actions (red frames).
+   :data: Common folder "Incoming mail" marked as an inbox, with four waiting PDF files.
+   :module: document_management
+   :notes: English UI, light theme, 1440px width.
+
+- :guilabel:`Create Vendor Bill` makes a draft bill and goes on to the next file.
+  :guilabel:`Create and Open` also opens the bill. See :ref:`documents/vendor-bill`.
+- :guilabel:`Move` puts the file into another folder.
+- :guilabel:`Attach to Record` attaches it to a record, see :ref:`documents/attach`.
+- :guilabel:`Move to Trash` deletes what nobody needs.
+- :guilabel:`Done` only takes the file out of the queue. It stays in the folder. Click
+  :guilabel:`Undo` in the message to take this back.
+- :guilabel:`Next` skips the file, and it goes on waiting.
+
+After each of these actions, except :guilabel:`Next`, the file leaves the queue for everybody. To let
+a file wait again, select it in the folder and click :guilabel:`Back to the Queue`: it goes to the
+end. If a colleague has processed a file in the meantime, the program tells you who it was and does
+nothing twice.
+
+.. _documents/email:
+
+E-mail address of a folder
+==========================
+
+A common folder can have its own e-mail address. The attachments of the e-mails that are sent there
+become files of the folder. If the folder is an :ref:`inbox <documents/inbox>`, they wait there, so
+vendors can for example send their bills directly to it.
+
+Set the address
+---------------
+
+You need the :guilabel:`Manager` right of the app and the :guilabel:`Owner` role of the folder. The
+database also needs an :ref:`alias domain <email-outbound-alias-domain>`; if there is none yet, the
+window tells you.
+
+#. Open the menu of the folder and click :guilabel:`E-mail Address`.
+#. Enter the first part of the :guilabel:`Address`. It can have letters without accents, digits,
+   dots, hyphens and underscores.
+#. Choose under :guilabel:`Who can send?` between :guilabel:`Colleagues` and :guilabel:`Colleagues and
+   known contacts`.
+#. Under :guilabel:`These can always send too`, list other addresses, or whole domains such as
+   `@example.com`, with a comma between them.
+#. Click :guilabel:`Save`, and send an e-mail to the address to try it.
+
+.. screenshot:: productivity-documents-email
+   :menu: Documents ‣ Documents ‣ (menu of a folder) ‣ E-mail Address
+   :shows: The E-mail Address window of a folder with the address and its domain, the copy button, the choice of who can send, the list of other senders that can always send, and the Remove Address button.
+   :highlight: The address and the choice of who can send (red frames).
+   :data: Common folder "Incoming mail", address "bills@eyssen.example", colleagues and known contacts, one more domain.
+   :module: document_management
+   :notes: English UI, light theme, crop to the dialog.
+
+:guilabel:`Remove Address` in the same window takes the address away. What was received stays in the
+folder.
+
+What becomes of an e-mail
+-------------------------
+
+- Each attachment becomes a file. Pictures that belong to the text of the e-mail, such as a logo in
+  the signature, are left out.
+- An e-mail without an attachment is kept whole, as an EML file. Automatic answers and replies that
+  belong to the conversation of a record are not.
+- The subject becomes the description of the files. If the sender is a known contact, it becomes
+  their :guilabel:`Linked Contact`.
+- The :guilabel:`Details` of a file show who sent it and what came with the same e-mail.
+
+The files appear in the folder a moment after the e-mail has arrived. The sender gets no answer, and
+no access to the folder.
+
+Received e-mails
+----------------
+
+Editors and owners of the folder open :guilabel:`Received Mails` in its menu to see the e-mails of
+the last 30 days and the files made from them.
+
+An e-mail from any other sender is :guilabel:`Held`: its attachments are not in the folder until
+somebody decides about it. The Inbox also shows how many e-mails wait for a decision. Choose:
+
+- :guilabel:`Accept`: the attachments come into the folder;
+- :guilabel:`Accept, and Always from This Sender`: the sender is also added to those who can always
+  send. Only those who can set the address see this;
+- :guilabel:`Discard`: the e-mail does not come into the folder. Until it disappears from the list,
+  :guilabel:`Accept After All` brings it back.
+
+The owners of the folder are notified of the e-mails that wait. Held e-mails are deleted after 30
+days. If an e-mail could not be processed, it stays in the list with the reason, and with
+:guilabel:`Try Again`.
 
 Tags
 ====
